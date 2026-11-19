@@ -1006,3 +1006,14 @@ text size, by the app's rules (TOKENS §3.4, §12). Layout only: copy, values an
   it shows, and no animation reads the page's layout in every frame.
 - **The tax line goes** (§83): "Prices exclude taxes and fees." no longer shows under the reward cards' prices. The
   switch is off; the copy key stays in case it comes back.
+
+## 86. Android: no glass at all, a plain rim (the user, 19 Nov 2026, handoff 13)
+
+- On Android the pages still stuttered after handoff 12 (desktop was smooth). Tested with a software GPU standing in for
+  a phone's: the bottom bar's blur was most of the GPU work while scrolling, the masked sweep rims came next.
+- **No glass anywhere,** the bottom bar included: its translucent colour is laid over the page colour, so it looks the
+  same over a plain page and nothing shows through. The lens keeps its lift, magnified row, rim and fringe, without
+  refracting the screen behind it. The scrim behind a sheet has no blur.
+- **The rim is one colour,** the mean of its sweep, drawn as a plain border: no conic gradient, no mask.
+- **Looping animations pause while the page scrolls** (the HOT badges, Home's earn card, the nav icons' pop, Earn's
+  floating HOT) and resume 150 ms after the last scroll. At rest they look and move as before.

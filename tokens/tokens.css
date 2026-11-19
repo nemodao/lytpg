@@ -281,6 +281,7 @@
   --font-title-l: 400 var(--hsb-loyalty-kit-title-size)/var(--hsb-loyalty-kit-title-line) var(--hsb-font);
   /* tokGap */
   /* logicTiming */
+  --scroll-idle: 150ms; /* LOGIC-TIMING: looping animations resume this long after the last scroll 150ms (spec §86 (the user, 19 Nov 2026)) */
   --spinner-turn: 800ms; /* LOGIC-TIMING: load-more spinner turn 800ms (EX-0-11, in lytpg before the redesign (9c0ae17)) */
   --spinner-turn-reduced: 2400ms; /* LOGIC-TIMING: load-more spinner turn, reduced motion 2400ms (EX-0-11, in lytpg before the redesign (9c0ae17)) */
   --nav-hot-float: 2400ms; /* LOGIC-TIMING: Earn tab HOT float 2400ms (EX-0-11, in lytpg before the redesign (9c0ae17)) */

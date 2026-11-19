@@ -67,6 +67,16 @@ addEventListener('scroll', () => {
   if (!headerFrame) headerFrame = requestAnimationFrame(() => { headerFrame = 0; watchHeader(); });
 }, { passive: true });
 
+// While the page scrolls, every looping animation pauses (components.css [data-scrolling]) and resumes --scroll-idle after
+// the last scroll: on Android each running animation kept the GPU redrawing during the scroll (spec §86, 19 Nov 2026).
+let scrollIdle = 0;
+const SCROLL_IDLE_MS = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--scroll-idle')); // tokens.css
+addEventListener('scroll', () => {
+  if (!scrollIdle) document.documentElement.setAttribute('data-scrolling', '');
+  clearTimeout(scrollIdle);
+  scrollIdle = setTimeout(() => { scrollIdle = 0; document.documentElement.removeAttribute('data-scrolling'); }, SCROLL_IDLE_MS);
+}, { passive: true });
+
 // Capsule tabs (Earn, Coins; TOKENS 8.3): a plain pill under the selected tab, no lens (the user, 19 Nov 2026: glass only
 // on the bottom bar). The pages redraw on a tab change, so the pill is drawn first where the last selected tab was and
 // then slides to the new one ("% / Price" switch motion, TOKENS 9.1 Menus; the curve is in components.css). A page that

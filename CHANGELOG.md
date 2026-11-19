@@ -3,6 +3,18 @@
 One entry per handoff to developers, newest first. Each entry says what changed for the user, which files changed,
 and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
 
+## Handoff 13 — Android: no glass, a plain rim, animations pause on scroll (19 Nov 2026)
+
+**Full description for developers: `HANDOFF-13.md`.** Spec §86.
+
+- Android still stuttered after handoff 12. No glass anywhere: the bottom bar and Close lay their colour over the page
+  colour instead of blurring, the lens no longer refracts the screen (no SVG filters), the sheet scrim has no blur.
+  The rim is one colour (the sweep's mean) drawn as a border, without a conic gradient or a mask. Looping animations
+  pause while the page scrolls (new logic-timing token `--scroll-idle`, 150 ms).
+- Files: `shared/components.css`, `shared/components.js`, `shared/nav.js`, `shared/nav-lens.js`, `shared/rim.js`,
+  `tokens/tokens.json`, `tokens/tokens.css`, `spec.md`.
+- `DATA.md` unchanged; `STATES.md` unchanged. Copy, events and states unchanged.
+
 ## Handoff 12 — Brand 2026 colours; glass only on the bottom bar; smoother pages (19 Nov 2026)
 
 **Full description for developers: `HANDOFF-12.md`.** Spec §84, §85.

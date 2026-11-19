@@ -1,11 +1,10 @@
 // Glass lens on the bottom bar (TOKENS 8.2), ported from the app's approved tab bar. Touching the bar lifts the selected
 // pill into a clear lens: a tap travels to the tapped tab and drops in, a hold or a drag grows it fully and it follows
 // the finger, and release snaps to the nearest tab. Inside the lens a copy of the row shows at 118%, in the brand colour.
-// Items never scale or change colour themselves. Chromium also refracts what is behind the lens; Safari magnifies only.
+// Items never scale or change colour themselves. No refraction of the screen behind (removed 19 Nov 2026: heavy on Android).
 // In this handoff a tab is a separate page, so the page changes once the lens has dropped in. API: where the bar stays
 // mounted across routes, route at once and let the lens finish.
 import { tokMs, tokSpring } from './tokens.js';
-const FILTERS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lensBD" x="0" y="0" width="100" height="100" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">  <feImage class="lbd" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3ClinearGradient%20id%3D%27g%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23c10000%27/%3E%3Cstop%20offset%3D%27.04%27%20stop-color%3D%27%23b30000%27/%3E%3Cstop%20offset%3D%27.08%27%20stop-color%3D%27%23a70000%27/%3E%3Cstop%20offset%3D%27.12%27%20stop-color%3D%27%239d0000%27/%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%23800000%27/%3E%3Cstop%20offset%3D%27.88%27%20stop-color%3D%27%23620000%27/%3E%3Cstop%20offset%3D%27.92%27%20stop-color%3D%27%23580000%27/%3E%3Cstop%20offset%3D%27.96%27%20stop-color%3D%27%234c0000%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%233e0000%27/%3E%3C/linearGradient%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20fill%3D%27url%28%23g%29%27/%3E%3C/svg%3E" x="0" y="0" width="100" height="100" preserveAspectRatio="none" result="mx"/>  <feImage class="lbd" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3ClinearGradient%20id%3D%27g%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2300b300%27/%3E%3Cstop%20offset%3D%27.05%27%20stop-color%3D%27%2300a500%27/%3E%3Cstop%20offset%3D%27.1%27%20stop-color%3D%27%23009800%27/%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%23008000%27/%3E%3Cstop%20offset%3D%27.9%27%20stop-color%3D%27%23006700%27/%3E%3Cstop%20offset%3D%27.95%27%20stop-color%3D%27%23005a00%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23004d00%27/%3E%3C/linearGradient%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20fill%3D%27url%28%23g%29%27/%3E%3C/svg%3E" x="0" y="0" width="100" height="100" preserveAspectRatio="none" result="my"/>  <feComposite in="mx" in2="my" operator="arithmetic" k2="1" k3="1" result="map"/>  <feDisplacementMap id="lbdMap" in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G" result="warp"/>  <feGaussianBlur in="warp" stdDeviation="1.8" result="smear"/>  <feImage class="lbd" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.5%27%20cy%3D%27.5%27%20r%3D%27.5%27%3E%3Cstop%20offset%3D%27.6%27%20stop-color%3D%27%23000%27%20stop-opacity%3D%270%27/%3E%3Cstop%20offset%3D%27.85%27%20stop-color%3D%27%23000%27%20stop-opacity%3D%27.8%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23000%27/%3E%3C/radialGradient%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20fill%3D%27url%28%23g%29%27/%3E%3C/svg%3E" x="0" y="0" width="100" height="100" preserveAspectRatio="none" result="ring"/>  <feComposite in="smear" in2="ring" operator="in" result="smearRing"/>  <feMerge><feMergeNode in="warp"/><feMergeNode in="smearRing"/></feMerge></filter><filter id="lensRow" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">  <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3ClinearGradient%20id%3D%27g%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23e60000%27/%3E%3Cstop%20offset%3D%27.04%27%20stop-color%3D%27%23b90000%27/%3E%3Cstop%20offset%3D%27.08%27%20stop-color%3D%27%23990000%27/%3E%3Cstop%20offset%3D%27.12%27%20stop-color%3D%27%23800000%27/%3E%3Cstop%20offset%3D%27.88%27%20stop-color%3D%27%23800000%27/%3E%3Cstop%20offset%3D%27.92%27%20stop-color%3D%27%23670000%27/%3E%3Cstop%20offset%3D%27.96%27%20stop-color%3D%27%23460000%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%231a0000%27/%3E%3C/linearGradient%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20fill%3D%27url%28%23g%29%27/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="mx"/>  <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20fill%3D%27%23008000%27/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="my"/>  <feComposite in="mx" in2="my" operator="arithmetic" k2="1" k3="1" result="map"/>  <feDisplacementMap in="SourceGraphic" in2="map" scale=".2" xChannelSelector="R" yChannelSelector="G" result="warp"/>  <feGaussianBlur in="warp" stdDeviation=".012 .02" result="smear"/>  <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3ClinearGradient%20id%3D%27g%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23000%27/%3E%3Cstop%20offset%3D%27.05%27%20stop-color%3D%27%23000%27%20stop-opacity%3D%27.8%27/%3E%3Cstop%20offset%3D%27.12%27%20stop-color%3D%27%23000%27%20stop-opacity%3D%270%27/%3E%3Cstop%20offset%3D%27.88%27%20stop-color%3D%27%23000%27%20stop-opacity%3D%270%27/%3E%3Cstop%20offset%3D%27.95%27%20stop-color%3D%27%23000%27%20stop-opacity%3D%27.8%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23000%27/%3E%3C/linearGradient%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20fill%3D%27url%28%23g%29%27/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="ends"/>  <feComposite in="smear" in2="ends" operator="in" result="smearEnds"/>  <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3ClinearGradient%20id%3D%27g%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23000%27/%3E%3Cstop%20offset%3D%27.1%27%20stop-color%3D%27%23000%27/%3E%3Cstop%20offset%3D%27.16%27%20stop-color%3D%27%23000%27%20stop-opacity%3D%270%27/%3E%3Cstop%20offset%3D%27.84%27%20stop-color%3D%27%23000%27%20stop-opacity%3D%270%27/%3E%3Cstop%20offset%3D%27.9%27%20stop-color%3D%27%23000%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23000%27/%3E%3C/linearGradient%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20fill%3D%27url%28%23g%29%27/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="outer"/>  <feComponentTransfer in="outer" result="inner"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>  <feComposite in="SourceGraphic" in2="inner" operator="in" result="mid"/>  <feComposite in="warp" in2="outer" operator="in" result="warpEnds"/>  <feMerge><feMergeNode in="mid"/><feMergeNode in="warpEnds"/><feMergeNode in="smearEnds"/></feMerge></filter></svg>`;
 const POSITION = { down: tokSpring('lens-finger-down'), snap: tokSpring('lens-snap') };
 const LIFT = { up: tokSpring('lens-lift'), sink: tokSpring('lens-sink') };
 const SQUASH = tokSpring('lens-squash');
@@ -29,13 +28,10 @@ const lenses = new Set();
 // `bar` is the row and `item` its tabs. Only the bottom bar has a lens since 19 Nov 2026 (the user: glass only on the
 // bottom bar); Earn's and Coins' tabs slide a plain pill (components.js mountTabs). `speed` stays for a slower bar.
 export function mountLens(box, onChoose, { bar: barSelector = '.nav__tabs', item = '.nav__tab', inset = 4, speed = 1 } = {}) {
-  if (!document.getElementById('lensBD')) document.body.insertAdjacentHTML('beforeend', FILTERS);
   const bar = box.querySelector(barSelector);
   const pill = bar.querySelector('.nav__sel');
   const lens = box.querySelector('.nav__lens');
   const items = [...bar.querySelectorAll(item)];
-  const map = document.getElementById('lbdMap');
-  const filter = document.getElementById('lensBD');
   const S = { x: 0, vx: 0, tx: 0, p: 0, vp: 0, tp: 0, q: 0, vq: 0, k: 1, full: true, ang: 315, down: false, raf: 0, last: 0, release: 0, sel: 0, fAcc: 0, fc: new Array(RIM_POINTS).fill(RIM_IDLE), hold: 0, id: null, from: 0, done: null };
   for (const old of lenses) if (!old.bar.isConnected) { old.stop.abort(); lenses.delete(old); }
   const stop = new AbortController();
@@ -50,7 +46,6 @@ export function mountLens(box, onChoose, { bar: barSelector = '.nav__tabs', item
   };
   const local = (event) => event.clientX - G.rect.left;
   const nearest = (cx) => G.left.reduce((best, x, i) => (Math.abs(x + G.w / 2 - cx) < Math.abs(G.left[best] + G.w / 2 - cx) ? i : best), 0);
-  const filterSize = { w: 0, h: 0 };
 
   function draw() {
     const w = G.w; const p = Math.max(0, S.p);
@@ -65,18 +60,6 @@ export function mountLens(box, onChoose, { bar: barSelector = '.nav__tabs', item
     lens.style.opacity = String(Math.min(1, p * 1.4));
     box.style.transform = p > 0.001 ? `scale(${1 + 0.025 * Math.min(p, 0.4 + 0.6 * S.k)})` : '';
     S.geo = { lx, lw, liftE };
-    if (p > 0.01) { // the backdrop filter is sized to the lens; the pull is half its width. Whole pixels, and only when
-      // they change: each change redraws the filter.
-      const fw = Math.round(lw); const fh = Math.max(1, Math.round(barH - inset * 2 + 2 * liftE));
-      if (fw !== filterSize.w || fh !== filterSize.h) {
-        filterSize.w = fw; filterSize.h = fh;
-        filter.setAttribute('width', fw); filter.setAttribute('height', fh);
-        filter.querySelectorAll('.lbd').forEach((image) => { image.setAttribute('width', fw); image.setAttribute('height', fh); });
-        map.setAttribute('scale', (fw * 0.5).toFixed(1));
-      }
-    }
-    // The refraction filters run only while the lens shows (components.css .is-lens-up).
-    if (box.classList.contains('is-lens-up') !== p > 0.001) box.classList.toggle('is-lens-up', p > 0.001);
     if (box.classList.contains('is-lensing') !== p > 0.4) box.classList.toggle('is-lensing', p > 0.4);
   }
 

@@ -2,6 +2,9 @@
 
 .section-title { font: var(--font-role-section); letter-spacing: var(--letter-spacing-role-section); }
 
+/* Looping animations pause while the page scrolls (components.js sets data-scrolling; spec §86). */
+[data-scrolling] *, [data-scrolling] *::before, [data-scrolling] *::after { animation-play-state: paused !important; }
+
 /* ---- Materials (TOKENS 4.0, R3). Two surfaces; every neutral surface takes the 4.0b sweep rim, painted by shared/rim.js
    on ::before as a ring that takes no room. The brand card and the tab bar keep their own 126deg rim, drawn here. ---- */
 .card--brand::before, .nav__exit::before, .nav__tabs::before {
@@ -10,13 +13,13 @@
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-/* The 4.0b sweep rim on every neutral surface (shared/rim.js sets --rim and .rim): a ring over the box's edge that
-   takes no room. Dark: the same ring, its own sweep. */
+/* The 4.0b rim on every neutral surface (shared/rim.js sets --rim and .rim): a ring over the box's edge that takes no
+   room. Dark: the same ring, its own colour. */
+/* Since 19 Nov 2026 the ring is one colour, the sweep's mean (rim.js), drawn as a border: the conic sweep cut by a mask
+   made every surface a separate GPU pass, too heavy on Android. */
 .rim::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: var(--rim-width, var(--hsb-rim-shared-width)); pointer-events: none;
-  background: var(--rim);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  border: var(--rim-width, var(--hsb-rim-shared-width)) solid var(--rim);
 }
 /* A block on the page takes the box colour; .sunk--inset on a card, sheet or dialog takes the page colour. */
 .sunk { position: relative; background: var(--sunk-page); }
@@ -347,7 +350,7 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 .sheet__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-8); }
 
 /* ---- Bottom sheet (7.14). shared/sheet.js adds the drag and the slide out. ---- */
-.scrim { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: var(--ui-overlay-scrim); -webkit-backdrop-filter: blur(var(--scrim-blur)); backdrop-filter: blur(var(--scrim-blur)); animation: scrim-in var(--hsb-motion-sheet-scrim-in-dur) var(--hsb-motion-sheet-scrim-in-ease); }
+.scrim { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: var(--ui-overlay-scrim); animation: scrim-in var(--hsb-motion-sheet-scrim-in-dur) var(--hsb-motion-sheet-scrim-in-ease); }
 .scrim.is-closing { opacity: 0; transition: opacity var(--hsb-sheet-scrim-out-dur) var(--hsb-sheet-scrim-out-ease); }
 .scrim.no-enter, .scrim.no-enter .sheet { animation: none; }
 .has-sheet { overflow: hidden; }
@@ -452,10 +455,11 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
   display: flex; align-items: stretch; gap: var(--spacing-8); pointer-events: none;
 }
 .sheet-open .app { position: relative; z-index: 41; }
+/* No blur (the user, 19 Nov 2026: Android stuttered; the bar's blur was most of the GPU work on scroll). The bar's
+   translucent colour is laid over the page colour, so it reads as before over a plain page and nothing shows through. */
 .nav__exit, .nav__tabs {
   position: relative; pointer-events: auto; border-radius: var(--radius-pill);
-  background: var(--ui-nav-surface); box-shadow: var(--shadow-tab-bar);
-  -webkit-backdrop-filter: var(--bar-blur); backdrop-filter: var(--bar-blur);
+  background: linear-gradient(var(--ui-nav-surface) 0 0), var(--hsb-color-bg); box-shadow: var(--shadow-tab-bar);
 }
 /* Exit: a circle the bar's height, in the bar's shadow. The X is red and heavier than other line icons. Dark mode: a
    faint red sheen around it, part of the button's own background, not a filter or a shadow outside it (spec §48, §56). */
@@ -475,16 +479,13 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 /* The same for a selected tab in a loading skeleton (Earn, Coins). */
 .is-unsettled .tab[aria-selected="true"] { color: var(--ui-text-primary); }
 /* The lens (8.2): clear glass, bright rim, a soap-bubble fringe anchored top-left. Inside it a copy of the row at 118%,
-   on the bar's colour, cut to the bar's shape; behind it the screen is refracted (Chromium only). */
+   on the bar's colour, cut to the bar's shape. No refraction of the screen behind it since 19 Nov 2026 (it was a
+   Chromium-only SVG filter, heavy on Android). */
 .nav__lens {
   position: absolute; z-index: 3; left: 0; top: var(--spacing-4); bottom: var(--spacing-4); overflow: hidden; opacity: 0; pointer-events: none; border-radius: var(--radius-pill);
   background: var(--lens-fill); box-shadow: var(--lens-shadow);
 }
-/* The refraction runs only while the lens is up (.is-lens-up, nav-lens.js): at rest the lens is clear and the filters cost
-   a redraw on every scrolled frame (19 Nov 2026). */
-.nav__box.is-lens-up .nav__lens { -webkit-backdrop-filter: url(#lensBD); backdrop-filter: url(#lensBD); }
 .nav__mag { position: absolute; z-index: 0; left: 0; right: 0; top: calc(var(--lift, 0px) - var(--spacing-4)); height: var(--barh, 0px); overflow: hidden; background: var(--lens-backing); font-style: normal; clip-path: inset(0 var(--cr, 0px) 0 var(--cl, 0px) round var(--rl, 0px) var(--rr, 0px) var(--rr, 0px) var(--rl, 0px)); }
-.nav__box.is-lens-up .nav__mag { filter: url(#lensRow); }
 .nav__lrow { position: absolute; top: 0; left: calc(-1 * var(--lx, 0px)); width: var(--barw, 0px); height: 100%; padding: var(--spacing-4); display: grid; grid-template-columns: repeat(var(--tabs), 1fr); gap: var(--spacing-2); transform-origin: var(--ox, 50%) 50%; transform: scale(var(--mag, 1)); }
 .nav__lrow .nav__tab { color: var(--ui-text-brand); font: var(--font-role-tab-on); }
 /* Light: the screen behind the lens is shaded a little, so the bar keeps its colour and stands out. */

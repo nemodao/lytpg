@@ -34,7 +34,7 @@ function closeSheen() {
   const at = tok('loyalty-kit-close-sheen-at').split(/\s+/);
   const stops = tok('loyalty-kit-close-sheen-falloff').split(/\s+/)
     .map((share, i) => `color-mix(in srgb, var(--ui-nav-exit-glow) ${share}, transparent) ${at[i]}`);
-  return `radial-gradient(${tok('loyalty-kit-close-sheen-shape')}, var(--ui-nav-exit-glow), ${stops.join(', ')}, transparent), var(--ui-nav-surface)`;
+  return `radial-gradient(${tok('loyalty-kit-close-sheen-shape')}, var(--ui-nav-exit-glow), ${stops.join(', ')}, transparent), linear-gradient(var(--ui-nav-surface) 0 0), var(--hsb-color-bg)`; // solid, no blur (19 Nov 2026)
 }
 
 export function mountNav(ui, common, active) {

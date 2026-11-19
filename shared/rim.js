@@ -74,13 +74,21 @@ function sweep(w, h, mode, set = 'shared') {
   return `conic-gradient(from 0deg at 50% 50%, ${stops.join(', ')})`;
 }
 
+// Since 19 Nov 2026 the ring is drawn in one colour (components.css .rim::before, a border; the conic sweep cut by a mask
+// was too heavy on Android): the mean of the sweep's stops, which are evenly spaced along the edge.
+function meanColour(gradient) {
+  const stops = [...gradient.matchAll(/rgb\((\d+) (\d+) (\d+)\)/g)].map((m) => m.slice(1, 4).map(Number));
+  const mean = [0, 1, 2].map((j) => Math.round(stops.reduce((sum, c) => sum + c[j], 0) / stops.length));
+  return `rgb(${mean.join(' ')})`;
+}
+
 // Which anchor set: switch bars (the capsule tab tracks) take switchBar, everything else shared (TOKENS 4.0b).
 const SWITCH_BAR = '.tabs';
 const setOf = (el) => (el.matches(SWITCH_BAR) ? 'switchBar' : 'shared');
 
 const modeOf = (el) => (el.closest('[data-mode]')?.getAttribute('data-mode') === 'dark' ? 'dark' : 'light');
 const painted = new WeakMap(); // element -> "w x h mode" last painted
-const sweeps = new Map(); // "w x h mode set" -> its conic-gradient
+const sweeps = new Map(); // "w x h mode set" -> its ring colour
 
 function paint(el) {
   const w = Math.round(el.offsetWidth); const h = Math.round(el.offsetHeight);
@@ -95,8 +103,8 @@ function paint(el) {
   const key = `${w}x${h}${mode}${set}`;
   if (painted.get(el) === key) return;
   painted.set(el, key);
-  // One sweep per size and mode, kept: a page redraw (a tab change) rebuilds every surface at the same sizes.
-  if (!sweeps.has(key)) sweeps.set(key, sweep(w, h, mode, set));
+  // One colour per size and mode, kept: a page redraw (a tab change) rebuilds every surface at the same sizes.
+  if (!sweeps.has(key)) sweeps.set(key, meanColour(sweep(w, h, mode, set)));
   el.style.setProperty('--rim', sweeps.get(key));
   el.style.setProperty('--rim-width', `var(--hsb-rim-${set === 'switchBar' ? 'switch-bar' : 'shared'}-width)`);
   if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
