@@ -65,7 +65,7 @@
       "tzMinutes": 420,
       "expiryDays": 180,
       "ended": false,
-      "termsUrl": "https://example.com/files/view?fileCode=sample-newbie-terms"
+      "termsUrl": "../assets/docs/terms-sample.pdf"
     },
     "totalPoints": 10000,
     "earnedPoints": 3000,

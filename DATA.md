@@ -190,11 +190,11 @@ Example file: `mock/newbie.json` (`default`)
 | `program.tzMinutes` | number | `420` | The task's time zone, minutes east of UTC (420 = GMT+7). Every date and time on the page uses it, not the device's. |
 | `program.expiryDays` | number or null | `180` | pointExpirationWindow: days the coins can be used after they arrive ("Coins can be used for N days"). null hides the rule. |
 | `program.ended` | boolean | `false` | true after the end (the API sends the page up to 7 days after it): the "ended on" line instead of the dates and days left. |
-| `program.termsUrl` | URL or null | `"https://example.com/files/view?fileCode=sa…` | Terms & Conditions document; null hides the button (intent `terms`, data-url). |
-| `totalPoints` | number | `10000` | totalPoint: sum of the points of the tasks sent. |
-| `earnedPoints` | number | `3000` | earnedPoint: sum of the points of the done tasks (clawed back not counted). |
+| `program.termsUrl` | URL or null | `"../assets/docs/terms-sample.pdf"` | Terms & Conditions document (a PDF), opened in a bottom sheet as on Earn; null hides the button. The mock points at a sample PDF. |
+| `totalPoints` | number | `10000` | totalPoint: sum of the points of the tasks sent. Not shown on the page (the totals card was removed, 26 Nov). |
+| `earnedPoints` | number | `3000` | earnedPoint: sum of the points of the done tasks (clawed back not counted). Not shown on the page. |
 | `tasks[].event` | "signup" | "kyc" | "ftd" | `"signup"` | eventType: one card per task sent, always in the order signup, kyc, ftd. A task not sent is not drawn. |
-| `tasks[].status` | "todo" | "processing" | "done" | "clawed_back" | "not_eligible" | "expired" | `"done"` | Shown as sent, never worked out by the page: todo = a button (signed in: Verify / Deposit; signed out: Sign up on signup, Log in on the others; signup is never todo when signed in), processing = "Crediting", done = +points with received date and use-by date, clawed_back = "Taken back", not_eligible and expired = dimmed with a tag. |
+| `tasks[].status` | "todo" | "processing" | "done" | "clawed_back" | "not_eligible" | "expired" | `"done"` | Shown as sent, never worked out by the page: todo = a button (signed in: Verify / Deposit; signed out: Sign up on signup, Log in on the others; signup is never todo when signed in), processing = "Crediting", done = coin +points with received date and use-by date, clawed_back = "Taken back", not_eligible and expired = dimmed with a tag. |
 | `tasks[].points` | number | `3000` | point: coins earned (done, clawed_back) or to earn (the others). |
 | `tasks[].issuedAt` | ISO 8601 UTC or null | `"2027-01-05T03:31:00Z"` | issueTime: when the coins arrived; done only, else null. |
 | `tasks[].expiresAt` | ISO 8601 UTC or null | `"2027-07-04T16:59:59Z"` | pointExpirationTime: last moment the coins can be used; done only, else null. |

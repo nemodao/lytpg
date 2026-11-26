@@ -25,7 +25,5 @@
   "intent.signup.title": "Opens Sign up",
   "intent.signup.body": "Clicking this button will open the app's sign-up screen (/sign-up). The app does not bring the user back here afterwards.",
   "intent.login.title": "Opens Log in",
-  "intent.login.body": "Clicking this button will open the app's log-in screen (/login). The app does not bring the user back here afterwards.",
-  "intent.terms.title": "Opens the Terms & Conditions",
-  "intent.terms.body": "Clicking this button will open the campaign's Terms & Conditions document (program.termsUrl) in the app's own webview."
+  "intent.login.body": "Clicking this button will open the app's log-in screen (/login). The app does not bring the user back here afterwards."
 }

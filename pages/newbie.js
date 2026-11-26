@@ -36,27 +36,18 @@ const notAvailable = () => `
     <a class="btn btn--primary btn--lg btn--block" href="${ui.href('dashboard.html')}">${ui.t('nb.off.cta')}</a>
   </section>`;
 
-// The campaign: when it runs, how many days are left (or that it ended), and coins to earn against coins earned.
-function summaryCard() {
+// The campaign: when it runs and how many days are left, or that it ended. A plain line above the tasks, no card.
+function periodLine() {
   const { program } = page;
+  if (program.ended) {
+    return `<p class="nb-ended t-note num">${ui.icon('info', 'icon--sm')}<span>${ui.t('nb.ended', { date: dateText(lastDay(program)) })}</span></p>`;
+  }
   const left = daysLeft(program);
-  const when = program.ended
-    ? `<p class="nb-ended t-note num">${ui.icon('info', 'icon--sm')}<span>${ui.t('nb.ended', { date: dateText(lastDay(program)) })}</span></p>`
-    : `<div class="nb-period"><p class="t-caption c-2 num grow">${ui.t('nb.period', { from: dateText(program.periodFrom), to: dateText(lastDay(program)) })}</p>${
-      badge('yellow', left <= 0 ? ui.t('nb.lastDay') : left === 1 ? ui.t('nb.daysLeft.one') : ui.t('nb.daysLeft', { days: ui.num(left) }))}</div>`;
-  const share = page.totalPoints > 0 ? Math.min(100, Math.round((page.earnedPoints / page.totalPoints) * 100)) : 0;
-  return `
-    <section class="card nb-summary">
-      ${when}
-      <div class="nb-figures">
-        <div><p class="t-caption c-2">${ui.t('nb.total')}</p><p class="today__value num">${coin('coin--sm')}${ui.num(page.totalPoints)}</p></div>
-        <div><p class="t-caption c-2">${ui.t('nb.earned')}</p><p class="today__value num">${coin('coin--sm')}${ui.num(page.earnedPoints)}</p></div>
-      </div>
-      <span class="nb-bar" role="presentation"><i style="width:${share}%"></i></span>
-    </section>`;
+  return `<div class="nb-period"><p class="t-caption c-2 num grow">${ui.t('nb.period', { from: dateText(program.periodFrom), to: dateText(lastDay(program)) })}</p>${
+    badge('yellow', left <= 0 ? ui.t('nb.lastDay') : left === 1 ? ui.t('nb.daysLeft.one') : ui.t('nb.daysLeft', { days: ui.num(left) }))}</div>`;
 }
 
-// One task. The mark shows its step (a tick once done); the right side shows what the status asks for: a button to do
+// One task, in its own card. The mark shows its step (a tick once done); the right side shows what the status asks for: a button to do
 // it, or a tag. Not eligible and expired tasks are dimmed.
 const ACTION = { kyc: ['kyc', 'nb.cta.kyc'], ftd: ['deposit', 'nb.cta.ftd'] };
 function action(task) {
@@ -72,7 +63,9 @@ function action(task) {
   return `<button class="btn btn--primary btn--sm" type="button" data-intent="${intent}">${ui.t(key)}</button>`;
 }
 // Right side: the button, or the coins once received. Other statuses show a tag under the line.
-const side = (task) => action(task) || (task.status === 'done' ? `<span class="nb-earned num">${ui.signed(task.points)}</span>` : '');
+// Coin amounts show the coin, never the word.
+const coins = (text) => `<span class="nb-coins num">${coin('coin--xs')}${text}</span>`;
+const side = (task) => action(task) || (task.status === 'done' ? `<span class="nb-earned">${coins(ui.signed(task.points))}</span>` : '');
 const TAG = {
   processing: () => badge('blue', ui.t('nb.status.processing')),
   clawed_back: () => badge('red', ui.t('nb.status.clawedBack')),
@@ -85,13 +78,13 @@ function line(task) {
   if (task.status === 'done' && task.issuedAt && task.expiresAt) {
     return ui.t('nb.done.body', { date: `${dateText(task.issuedAt)}, ${timeText(task.issuedAt)}`, expiry: dateText(task.expiresAt) });
   }
-  return ui.tHtml('nb.reward', { points: ui.num(task.points) });
+  return ui.tHtml('nb.reward', { points: coins(ui.num(task.points)) });
 }
 const taskRow = (task, index) => {
   const dim = task.status === 'not_eligible' || task.status === 'expired';
   const done = task.status === 'done';
   return `
-    <div class="list__row nb-task${dim ? ' nb-task--dim' : ''}${done ? ' nb-task--done' : ''}" data-event="${task.event}" data-status="${task.status}">
+    <section class="card nb-task${dim ? ' nb-task--dim' : ''}${done ? ' nb-task--done' : ''}" data-event="${task.event}" data-status="${task.status}">
       <span class="nb-task__mark">${done ? ui.icon('check') : index + 1}</span>
       <span class="grow stack stack--tight">
         <span class="t-row">${ui.t(`nb.task.${task.event}`)}</span>
@@ -99,15 +92,15 @@ const taskRow = (task, index) => {
         ${TAG[task.status] ? `<span class="nb-task__tag">${TAG[task.status]()}</span>` : ''}
       </span>
       <span class="nb-task__side">${side(task)}</span>
-    </div>`;
+    </section>`;
 };
 
 function rulesCard() {
   const { program } = page;
   const rules = [ui.t('nb.rule.once'), program.expiryDays ? ui.md('nb.rule.expiry', { days: ui.num(program.expiryDays) }) : ''].filter(Boolean);
-  // API: `program.termsUrl` null hides the button. The app opens the document in its own webview.
+  // API: `program.termsUrl` null hides the button. The button opens the document in a bottom sheet, as on Earn.
   const terms = program.termsUrl
-    ? `<button class="text-btn" type="button" data-intent="terms" data-url="${ui.esc(program.termsUrl)}">${ui.t('tt.terms')}${ui.icon('right', 'icon--sm')}</button>`
+    ? `<button class="text-btn" type="button" data-action="open-terms" aria-haspopup="dialog">${ui.t('tt.terms')}${ui.icon('right', 'icon--sm')}</button>`
     : '';
   return `
     <section class="card">
@@ -116,27 +109,63 @@ function rulesCard() {
     </section>`;
 }
 
+// Terms & Conditions sheet, the same as Earn's: the document (a PDF) in a frame. Check in the real app that its webview
+// shows a PDF inside an iframe (Earn has the same note, spec §40).
+let termsOpen = false;
+const termsSheet = () => `
+  <div class="scrim" data-action="close-sheet">
+    <div class="sheet sheet--doc" role="dialog" aria-modal="true" aria-label="${ui.t('tt.terms')}">
+      <span class="sheet__grab"></span>
+      <div class="sheet__head">
+        <h2 class="t-title-s grow">${ui.t('tt.terms')}</h2>
+        <button class="header-action" type="button" data-action="close-terms" aria-label="${ui.t('common.close')}">${ui.icon('close')}</button>
+      </div>
+      <div class="doc" data-theme="light" data-mode="light">
+        <p class="doc__loading t-body c-3">${ui.t('tt.terms.loading')}</p>
+        <iframe class="doc__frame" src="${ui.esc(page.program.termsUrl)}" title="${ui.t('tt.terms')}"></iframe>
+      </div>
+    </div>
+  </div>`;
+
 function render() {
   if (showStatus(ui, common, app, header, 'page', skeleton())) return;
   if (!page.newbieTask) { app.innerHTML = notAvailable(); return; }
   app.innerHTML = `
     ${header}
-    ${summaryCard()}
-    <section class="card">
-      <h2 class="t-card">${ui.t('nb.tasks')}</h2>
-      <div class="list">${page.tasks.map(taskRow).join('')}</div>
-    </section>
-    ${rulesCard()}`;
+    ${periodLine()}
+    <div class="nb-tasks">${page.tasks.map(taskRow).join('')}</div>
+    ${rulesCard()}
+    ${termsOpen && page.program.termsUrl ? termsSheet() : ''}`;
 }
 
-// Loading: the summary and three task rows as grey placeholders.
+app.addEventListener('click', (event) => {
+  const target = event.target.closest('[data-action]');
+  if (!target) return;
+  const action = target.dataset.action;
+  if (action === 'open-terms') termsOpen = true;
+  else if (action === 'close-terms') termsOpen = false;
+  else if (action === 'close-sheet') {
+    if (event.target !== target) return; // taps inside the sheet do not close it
+    termsOpen = false;
+  } else return;
+  render();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && termsOpen) { termsOpen = false; render(); }
+});
+
+// Loading: the dates line and three task cards as grey placeholders.
 const skeleton = () => {
   const bar = (size) => `<span class="skeleton__bar skeleton__bar--${size}"></span>`;
   const row = `<div class="nb-skeleton-row"><span class="skeleton__dot"></span><div class="grow stack stack--tight">${bar('m')}${bar('l')}</div></div>`;
   return `
     <div class="skeleton" role="status" aria-label="${ui.t('common.loading')}">
-      <section class="card skeleton__card">${bar('m')}${bar('full')}${bar('l')}</section>
-      <section class="card skeleton__card">${bar('s')}${row}${row}${row}</section>
+      ${bar('l')}
+      <div class="nb-tasks">
+        <section class="card skeleton__card">${row}</section>
+        <section class="card skeleton__card">${row}</section>
+        <section class="card skeleton__card">${row}</section>
+      </div>
     </div>`;
 };
 

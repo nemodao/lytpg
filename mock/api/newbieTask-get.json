@@ -12,7 +12,7 @@
       "tzMinutes": 420,
       "pointExpirationWindow": 180,
       "ended": false,
-      "termsUrl": "https://example.com/files/view?fileCode=sample-newbie-terms"
+      "termsUrl": "../assets/docs/terms-sample.pdf"
     },
     "totalPoint": 10000,
     "earnedPoint": 3000,
