@@ -58,12 +58,14 @@ export function toProgram(task, signin) {
 // tradingTask/get -> common.accounts. Account ids are numbers in the API and text in the UI.
 // `group`: the full MT5 group name (e.g. Direct\VIP1), used as sent; the page decides which groups are tiers (spec §51).
 // `lifetimeDeposit`: approved deposits into that account, USD (0 when none).
+// `active`: false when the account has never been funded (`activateTime` = 0); a backend without the field reads active.
 export const toAccounts = (task) =>
   (task?.accounts ?? []).map((account) => ({
     id: String(account.id),
     eligible: account.eligible === true,
     group: account.group ?? null,
     lifetimeDeposit: account.lifetimeDeposit ?? null,
+    active: account.activateTime !== 0,
     rates: account.rates ?? [], // { type, value, ptsPerLot }: used as sent
   }));
 

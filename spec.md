@@ -1017,3 +1017,27 @@ text size, by the app's rules (TOKENS §3.4, §12). Layout only: copy, values an
 - **The rim is one colour,** the mean of its sweep, drawn as a plain border: no conic gradient, no mask.
 - **Looping animations pause while the page scrolls** (the HOT badges, Home's earn card, the nav icons' pop, Earn's
   floating HOT) and resume 150 ms after the last scroll. At rest they look and move as before.
+
+## 87. A trading account that was never funded (the user, 26 Nov 2026, handoff 14)
+
+- Backend: `tradingTask/get` sends `accounts[].activateTime` (ms; `0` = the account was never funded, e.g. a live
+  account just opened), and a not-yet-activated account now gets its MT5 group, so it can be eligible. Checked on UAT
+  with a client who deposited into one account and opened a second one.
+- Before: such an account looked like any other (tier, "Eligible", upgrade row, rates) and the card ended with
+  `Trade with account …`, an account with nothing to trade with.
+- **Now (option B of the review, the user's choice):** an eligible account with `activateTime = 0`
+  - its tag reads `Not active` (yellow) instead of `Eligible`, in the account field and in the account sheet; the tier
+    tag stays;
+  - under the account field one card in the upgrade row's tint: the money-bag art, `This account is not active yet`,
+    `Deposit into this account to start trading and earning coins.` and the button `Deposit to account {account}`. It
+    takes the place of the upgrade row and of the trade button. The rates table stays, so the user sees what the
+    account will earn;
+  - the button opens the app's Deposit screen for that account (intent `deposit` with the account, as the tier sheet's
+    button), event `loyalty_deposit_click` with `source` = `inactive`.
+- Only reachable after a first deposit into another account: before that Earn shows "How to start" and no account card.
+- **The default account** (spec §55) leaves never-funded accounts out when a funded account is on a tier, so the pages
+  do not open on a new, empty account. The user can still pick it.
+- An ineligible account is unchanged (warning and `Switch to an eligible account`), funded or not. A backend that does
+  not send `activateTime` reads every account as funded.
+- Released on its own: on PRD on Saturday 28 Nov 2026; later fixes wait for the following weekend (the user).
+

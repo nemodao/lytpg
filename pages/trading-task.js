@@ -58,8 +58,16 @@ const account = (id) => accounts.find((item) => item.id === id) || accounts[0];
 // 10. Number, tier and eligible tag shrink by one ratio to the floor (fit.js, TOKENS §3.4); past that the number takes line 1
 //     and the tags line 2.
 const accountLines = (item) => `<span class="grow account-lines"><span class="account-name"><span class="num">${ui.esc(item.id)}</span>${tierBadge(item)}</span>${eligibleBadge(item)}</span>`;
-const eligibleBadge = (item) =>
-  item.eligible ? badge('green', ui.t('badge.eligible')) : badge('neutral', ui.t('badge.notEligible'));
+// An eligible account that has never been funded reads "Not active" instead of "Eligible" (spec §87).
+const eligibleBadge = (item) => {
+  if (inactive(item)) return badge('yellow', ui.t('badge.inactive'));
+  return item.eligible ? badge('green', ui.t('badge.eligible')) : badge('neutral', ui.t('badge.notEligible'));
+};
+// An eligible account that has never been funded (API `activateTime` = 0, a newly opened account): nothing to trade
+// with yet, so one card with Deposit into it takes the place of the upgrade row and the trade button (spec §87). Only
+// reachable once the user has made a first deposit into another account: before that, Earn shows "How to start" and no
+// account card.
+const inactive = (item) => item.eligible && item.active === false;
 
 // Account tiers (spec §51): TIERS and sameGroup live in shared/tiers.js (the user's tier is also sent with events).
 // The four tiers in order, each with its rates from the API (null when the programme has none for it).
@@ -192,12 +200,27 @@ function accountsCard() {
         ${single ? '' : `<p class="t-note c-2 num">${ui.t('tt.accounts.summary', { eligible: eligibleCount, total: accounts.length })}</p>`}
       </div>
       ${selector}
-      ${selected.eligible ? upgradeRow(selected) : ''}
+      ${inactive(selected) ? inactiveCard(selected) : selected.eligible ? upgradeRow(selected) : ''}
       ${selected.eligible
         ? rates(selected)
         : notice(ui, { icon: 'alert', tone: 'warning', text: ui.t('tt.accounts.ineligible') })}
-      ${tradeButton()}
+      ${inactive(selected) ? '' : tradeButton()}
     </section>`;
+}
+
+// Inactive account (spec §87), under the account field: the upgrade row's tint holding art, two lines and Deposit into
+// that account (API: the app's Deposit screen for that account, `data-account`, like the tier sheet's button). Once the
+// programme has ended there is nothing to earn: the card is not shown, like the trade button.
+function inactiveCard(item) {
+  if (ended) return '';
+  return `
+    <div class="inactive-card">
+      <div class="inactive-card__head">
+        <img class="upgrade-row__art" src="../assets/images/earn/money-bag.webp" alt="">
+        <span class="grow stack stack--tight"><span class="t-row">${ui.t('tt.inactive.title')}</span><span class="t-caption c-2">${ui.t('tt.inactive.body')}</span></span>
+      </div>
+      <button class="btn btn--primary btn--lg btn--block" type="button" data-intent="deposit" data-account="${ui.esc(item.id)}" data-track="loyalty_deposit_click" data-track-source="inactive">${ui.t('tt.inactive.cta', { account: ui.esc(item.id) })}</button>
+    </div>`;
 }
 
 // Under the account field: the way to a higher tier, or, on the top tier, a quiet look at it (no border, muted, since

@@ -3,6 +3,18 @@
 One entry per handoff to developers, newest first. Each entry says what changed for the user, which files changed,
 and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
 
+## Handoff 14 — A trading account that was never funded (26 Nov 2026)
+
+**Full description for developers: `HANDOFF-14.md`.** Spec §87.
+
+- Earn: an eligible account with `activateTime = 0` (never funded) is tagged `Not active` and shows one card with
+  `Deposit to account …` in place of the upgrade row and the trade button; its rates stay. The default account skips
+  never-funded accounts when a funded one is on a tier. New event source `loyalty_deposit_click` `source=inactive`.
+- Files: `pages/trading-task.js`, `pages/trading-task.css`, `shared/tiers.js`, `shared/api-adapter.js`,
+  `copy/en.json`, `copy/id.json`, `copy/zh.json`, `mock/common.json`, `mock/trading-task.json`,
+  `mock/api/tradingTask-get.json`, `TRACKING.md`, `tools/build-data-contract.py`, `spec.md`.
+- `DATA.md` changed (`accounts[].active`); `STATES.md` changed (new state `account-inactive`). 4 new copy keys.
+
 ## Handoff 13 — Android: no glass, a plain rim, animations pause on scroll (19 Nov 2026)
 
 **Full description for developers: `HANDOFF-13.md`.** Spec §86.

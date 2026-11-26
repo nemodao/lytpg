@@ -217,6 +217,10 @@
 .upgrade-row--top .t-row { color: var(--ui-text-secondary); }
 .upgrade-row > .icon:last-child { flex: none; color: var(--ui-icon-tertiary); }
 
+/* Inactive account (spec §87): the upgrade row's tint holding art, two lines and the Deposit button. */
+.inactive-card { display: flex; flex-direction: column; gap: var(--spacing-12); padding: var(--spacing-12) var(--spacing-16) var(--spacing-16); border-radius: var(--radius-box); background: var(--upgrade-row); }
+.inactive-card__head { display: flex; align-items: center; gap: var(--spacing-8); }
+
 /* Tier sheet. Its parts keep their height: the sheet scrolls as a whole (the table would otherwise shrink, since it
    scrolls sideways). */
 .sheet--upgrade > * { flex-shrink: 0; }

@@ -36,6 +36,7 @@
         "eligible": true,
         "group": "Direct\\VIP1",
         "lifetimeDeposit": 2350.0,
+        "activateTime": 1781000000000,
         "rates": [
           {
             "type": "symbol_group",
@@ -74,6 +75,7 @@
         "eligible": true,
         "group": "Direct\\MIVIP",
         "lifetimeDeposit": 6200.0,
+        "activateTime": 1781086400000,
         "rates": [
           {
             "type": "symbol",
@@ -117,6 +119,7 @@
         "eligible": true,
         "group": "Direct\\VIP1",
         "lifetimeDeposit": 1200.0,
+        "activateTime": 1781172800000,
         "rates": [
           {
             "type": "symbol_group",
@@ -155,6 +158,7 @@
         "eligible": true,
         "group": "Direct\\Mini400",
         "lifetimeDeposit": 80.0,
+        "activateTime": 1781259200000,
         "rates": [
           {
             "type": "symbol_group",
@@ -193,6 +197,7 @@
         "eligible": true,
         "group": "Direct\\Mini10",
         "lifetimeDeposit": 450.0,
+        "activateTime": 1781345600000,
         "rates": [
           {
             "type": "symbol_group",
@@ -231,6 +236,7 @@
         "eligible": false,
         "group": "1F\\Direct\\Mini10",
         "lifetimeDeposit": 300.0,
+        "activateTime": 1781432000000,
         "rates": []
       }
     ],

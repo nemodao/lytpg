@@ -27,12 +27,15 @@ export function highestTier(accounts = []) {
 // agree; a new session starts again from the default.
 // Default: the eligible account on the highest tier; among several on that tier, the account the app trades with
 // (`currentId`, API `selectedAccountId`) if it is one of them, else the first in the API's order. No account on a tier:
-// the app's account, as before.
+// the app's account, as before. Accounts never funded (`active` false, spec §87) count only when no funded account is
+// on a tier, so the pages do not open on a new, empty account.
 const CHOSEN_KEY = 'hsb-loyalty-account-v1';
 export function defaultAccountId(accounts = [], currentId = null) {
-  const top = Math.max(-1, ...accounts.map(tierIndex));
+  const funded = accounts.filter((item) => item.active !== false && tierIndex(item) >= 0);
+  const pool = funded.length ? funded : accounts;
+  const top = Math.max(-1, ...pool.map(tierIndex));
   if (top < 0) return currentId;
-  const best = accounts.filter((item) => tierIndex(item) === top);
+  const best = pool.filter((item) => tierIndex(item) === top);
   return (best.find((item) => item.id === currentId) ?? best[0]).id;
 }
 // `previewId`: PREVIEW ONLY, a state that shows one account in particular (as if the user had picked it).
