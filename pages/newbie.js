@@ -48,7 +48,7 @@ function periodLine() {
 }
 
 // One task, in its own card. The mark shows its step (a tick once done); the right side shows what the status asks for: a button to do
-// it, or a tag. Not eligible and expired tasks are dimmed.
+// it, the coins once received, or a status tag. Not eligible and expired tasks are dimmed.
 const ACTION = { kyc: ['kyc', 'nb.cta.kyc'], ftd: ['deposit', 'nb.cta.ftd'] };
 function action(task) {
   if (task.status !== 'todo' || page.program.ended) return '';
@@ -62,16 +62,30 @@ function action(task) {
   const [intent, key] = ACTION[task.event];
   return `<button class="btn btn--primary btn--sm" type="button" data-intent="${intent}">${ui.t(key)}</button>`;
 }
-// Right side: the button, or the coins once received. Other statuses show a tag under the line.
 // Coin amounts show the coin, never the word.
 const coins = (text) => `<span class="nb-coins num">${coin('coin--xs')}${text}</span>`;
-const side = (task) => action(task) || (task.status === 'done' ? `<span class="nb-earned">${coins(ui.signed(task.points))}</span>` : '');
 const TAG = {
   processing: () => badge('blue', ui.t('nb.status.processing')),
   clawed_back: () => badge('red', ui.t('nb.status.clawedBack')),
   not_eligible: () => badge('neutral', ui.t('nb.status.notEligible')),
   expired: () => badge('neutral', ui.t('nb.status.expired')),
 };
+// The finger (the tour's hand) taps the button of the next thing to do: the first task to do in order, never sign-up
+// (signed out too, where KYC and first deposit show Log in). None once the campaign has ended.
+const NUDGE_AFTER = 1; // seconds before the finger comes in
+let nudged = false; // the finger comes in on the first render only; later renders keep it tapping
+const nextTask = () => (page.program.ended ? null : page.tasks.find((task) => task.status === 'todo' && task.event !== 'signup' && action(task)));
+const nudge = (button) => `
+  <span class="join__cta nb-nudge above${nudged ? ' join__cta--nudged' : ''}" style="--nudge-after:${NUDGE_AFTER}s">
+    ${button}<img class="join__finger" src="../assets/tour/finger.webp" alt="">
+  </span>`;
+// Right side: the button, the coins once received, or the status tag.
+function side(task) {
+  const button = action(task);
+  if (button) return task === nextTask() ? nudge(button) : button;
+  if (task.status === 'done') return `<span class="nb-earned">${coins(ui.signed(task.points))}</span>`;
+  return TAG[task.status] ? TAG[task.status]() : '';
+}
 function line(task) {
   if (task.status === 'processing') return ui.t('nb.processing.body');
   if (task.status === 'clawed_back') return ui.t('nb.clawedBack.body');
@@ -83,33 +97,36 @@ function line(task) {
 const taskRow = (task, index) => {
   const dim = task.status === 'not_eligible' || task.status === 'expired';
   const done = task.status === 'done';
+  const next = task === nextTask();
   return `
-    <section class="card nb-task${dim ? ' nb-task--dim' : ''}${done ? ' nb-task--done' : ''}" data-event="${task.event}" data-status="${task.status}">
+    <section class="card nb-task${dim ? ' nb-task--dim' : ''}${done ? ' nb-task--done' : ''}${next ? ' nb-task--next' : ''}" data-event="${task.event}" data-status="${task.status}">
       <span class="nb-task__mark">${done ? ui.icon('check') : index + 1}</span>
       <span class="grow stack stack--tight">
         <span class="t-row">${ui.t(`nb.task.${task.event}`)}</span>
         <span class="t-caption c-2 num">${line(task)}</span>
-        ${TAG[task.status] ? `<span class="nb-task__tag">${TAG[task.status]()}</span>` : ''}
       </span>
       <span class="nb-task__side">${side(task)}</span>
     </section>`;
 };
 
+// Under the tasks: how long the coins last, and the Terms & Conditions. No card when there is neither.
 function rulesCard() {
   const { program } = page;
-  const rules = [ui.t('nb.rule.once'), program.expiryDays ? ui.md('nb.rule.expiry', { days: ui.num(program.expiryDays) }) : ''].filter(Boolean);
+  const expiry = program.expiryDays ? `<p class="t-note c-2">${ui.md('nb.rule.expiry', { days: ui.num(program.expiryDays) })}</p>` : '';
   // API: `program.termsUrl` null hides the button. The button opens the document in a bottom sheet, as on Earn.
   const terms = program.termsUrl
     ? `<button class="text-btn" type="button" data-action="open-terms" aria-haspopup="dialog">${ui.t('tt.terms')}${ui.icon('right', 'icon--sm')}</button>`
     : '';
+  if (!expiry && !terms) return '';
   return `
     <section class="card">
-      <ul class="nb-rules t-note c-2">${rules.map((rule) => `<li>${rule}</li>`).join('')}</ul>
+      ${expiry}
       ${terms}
     </section>`;
 }
 
-// Terms & Conditions sheet, the same as Earn's: the document (a PDF) in a frame. Check in the real app that its webview
+// Terms & Conditions sheet, like Earn's but with no close button: a tap outside or a drag down closes it. The document
+// (a PDF) sits in a frame. Check in the real app that its webview
 // shows a PDF inside an iframe (Earn has the same note, spec §40).
 let termsOpen = false;
 const termsSheet = () => `
@@ -118,7 +135,6 @@ const termsSheet = () => `
       <span class="sheet__grab"></span>
       <div class="sheet__head">
         <h2 class="t-title-s grow">${ui.t('tt.terms')}</h2>
-        <button class="header-action" type="button" data-action="close-terms" aria-label="${ui.t('common.close')}">${ui.icon('close')}</button>
       </div>
       <div class="doc" data-theme="light" data-mode="light">
         <p class="doc__loading t-body c-3">${ui.t('tt.terms.loading')}</p>
@@ -136,6 +152,7 @@ function render() {
     <div class="nb-tasks">${page.tasks.map(taskRow).join('')}</div>
     ${rulesCard()}
     ${termsOpen && page.program.termsUrl ? termsSheet() : ''}`;
+  nudged = true;
 }
 
 app.addEventListener('click', (event) => {
@@ -143,7 +160,6 @@ app.addEventListener('click', (event) => {
   if (!target) return;
   const action = target.dataset.action;
   if (action === 'open-terms') termsOpen = true;
-  else if (action === 'close-terms') termsOpen = false;
   else if (action === 'close-sheet') {
     if (event.target !== target) return; // taps inside the sheet do not close it
     termsOpen = false;

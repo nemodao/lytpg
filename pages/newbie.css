@@ -12,8 +12,11 @@
 .nb-task { flex-direction: row; align-items: center; gap: var(--spacing-12); }
 .nb-task__mark { flex: none; display: grid; place-items: center; width: var(--size-icon-lg); height: var(--size-icon-lg); border-radius: var(--radius-pill); background: var(--brand-mark); color: var(--on-brand); font: var(--font-role-small-em); }
 .nb-task__side { flex: none; display: flex; align-items: center; }
-/* The status tag sits under the line, so a long one ("Tidak memenuhi syarat") never squeezes the task's name. */
-.nb-task__tag { display: flex; margin-top: var(--spacing-2); }
+/* The next thing to do: its card sits above the cards after it, so the finger under its button is not covered. */
+.nb-task--next { z-index: 1; }
+.nb-nudge { display: inline-flex; }
+/* A smaller finger than Earn's, its tip just over the button's lower edge: the card under it keeps its own button clear. */
+.nb-nudge .join__finger { width: var(--size-control-sm); left: calc(50% - var(--size-control-sm) * 0.9); top: calc(100% - var(--spacing-6)); }
 .nb-task--done .nb-task__mark { background: var(--accent-success); color: var(--color-neutral-0); }
 .nb-task--done .nb-task__mark .icon { width: var(--size-tick); height: var(--size-tick); stroke-width: 2.6; }
 .nb-earned { color: var(--ui-text-green); font: var(--font-role-label-em); }
@@ -22,8 +25,6 @@
 /* Not eligible or expired: nothing left to do, so the task steps back. */
 .nb-task--dim .nb-task__mark { background: var(--control-fill); color: var(--ui-text-tertiary); }
 .nb-task--dim .t-row, .nb-task--dim .t-caption { color: var(--ui-text-tertiary); }
-
-.nb-rules { display: flex; flex-direction: column; gap: var(--spacing-6); margin: 0; padding-left: var(--spacing-16); }
 
 /* Not available: the message and the way back. */
 .nb-off { align-items: center; text-align: center; padding-block: var(--spacing-24); }
