@@ -152,6 +152,24 @@ FIELDS = {
         'details[].recipient.address': ('Address.', ''),
         'details[].recipient.postalCode': ('Postal code.', ''),
     },
+    'newbie': {
+        'newbieTask': ('false: nothing to show (no task for the client group, not started, more than 7 days after the end, blacklisted, or every task hidden). The answer then has no other field; the page says the campaign is not available, and the entry points (not decided yet) are hidden.', ''),
+        'now': ('serverTime of newbieTask/get: the time the statuses were worked out at (on UAT it may be simulated with currentTime). "Days left" counts from its day.', 'ISO 8601 UTC'),
+        'program.taskId': ('The Newbie task id. Tracking only, never shown.', ''),
+        'program.periodFrom': ('Campaign start, shown in the task\'s time zone.', 'ISO 8601 UTC'),
+        'program.periodTo': ('Campaign end, an open end: the last day shown is the day of periodTo minus 1 second, in the task\'s time zone.', 'ISO 8601 UTC'),
+        'program.tzMinutes': ('The task\'s time zone, minutes east of UTC (420 = GMT+7). Every date and time on the page uses it, not the device\'s.', ''),
+        'program.expiryDays': ('pointExpirationWindow: days the coins can be used after they arrive ("Coins can be used for N days"). null hides the rule.', 'number or null'),
+        'program.ended': ('true after the end (the API sends the page up to 7 days after it): the "ended on" line instead of the dates and days left.', ''),
+        'program.termsUrl': ('Terms & Conditions document; null hides the button (intent `terms`, data-url).', 'URL or null'),
+        'totalPoints': ('totalPoint: sum of the points of the tasks sent.', ''),
+        'earnedPoints': ('earnedPoint: sum of the points of the done tasks (clawed back not counted).', ''),
+        'tasks[].event': ('eventType: one card per task sent, always in the order signup, kyc, ftd. A task not sent is not drawn.', '"signup" | "kyc" | "ftd"'),
+        'tasks[].status': ('Shown as sent, never worked out by the page: todo = a button (signed in: Verify / Deposit; signed out: Sign up on signup, Log in on the others; signup is never todo when signed in), processing = "Crediting", done = +points with received date and use-by date, clawed_back = "Taken back", not_eligible and expired = dimmed with a tag.', '"todo" | "processing" | "done" | "clawed_back" | "not_eligible" | "expired"'),
+        'tasks[].points': ('point: coins earned (done, clawed_back) or to earn (the others).', ''),
+        'tasks[].issuedAt': ('issueTime: when the coins arrived; done only, else null.', 'ISO 8601 UTC or null'),
+        'tasks[].expiresAt': ('pointExpirationTime: last moment the coins can be used; done only, else null.', 'ISO 8601 UTC or null'),
+    },
 }
 SOURCES = [
     ('common', 'mock/common.json', None, 'Shared by all pages — `fetchCommon()`'),
@@ -160,6 +178,7 @@ SOURCES = [
     ('point-balance', 'mock/point-balance.json', 'default', 'Coins — `fetchPage(\'point-balance\')`'),
     ('redemptions', 'mock/redemptions.json', 'default', 'Redemption history — `fetchPage(\'redemptions\')` (list) and `fetchOrder(ref)` (one order, shape of `details[]`)'),
     ('store', 'mock/store.json', 'default', 'Reward Store and its reward page — `fetchPage(\'store\')`: the whole catalog (spec §59)'),
+    ('newbie', 'mock/newbie.json', 'default', 'Newbie tasks — `fetchPage(\'newbie\')`: newbieTask/get or guest/newbieTask/get read by `toNewbie` (Newbie spec, Story 9)'),
 ]
 TYPES = {'str': 'string', 'int': 'number', 'float': 'number', 'bool': 'boolean', 'NoneType': 'null', 'list': 'array', 'dict': 'object'}
 

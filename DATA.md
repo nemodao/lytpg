@@ -175,3 +175,26 @@ Example file: `mock/store.json` (`default`)
 | `rewards[].description` | string or null | `"256GB, Desert Titanium"` | As dashboard rewards[].description. |
 | `rewards[].badge` | "hot" | "new" | null | `"hot"` | As dashboard rewards[].badge. |
 | `rewards[].showOnHome` | boolean | `true` | As dashboard rewards[].showOnHome (not used by the store). |
+
+## Newbie tasks — `fetchPage('newbie')`: newbieTask/get or guest/newbieTask/get read by `toNewbie` (Newbie spec, Story 9)
+
+Example file: `mock/newbie.json` (`default`)
+
+| Field | Type | Example | Meaning |
+|---|---|---|---|
+| `newbieTask` | boolean | `true` | false: nothing to show (no task for the client group, not started, more than 7 days after the end, blacklisted, or every task hidden). The answer then has no other field; the page says the campaign is not available, and the entry points (not decided yet) are hidden. |
+| `now` | ISO 8601 UTC | `"2027-01-06T03:15:00Z"` | serverTime of newbieTask/get: the time the statuses were worked out at (on UAT it may be simulated with currentTime). "Days left" counts from its day. |
+| `program.taskId` | number | `4101` | The Newbie task id. Tracking only, never shown. |
+| `program.periodFrom` | ISO 8601 UTC | `"2026-12-31T17:00:00Z"` | Campaign start, shown in the task's time zone. |
+| `program.periodTo` | ISO 8601 UTC | `"2027-06-30T17:00:00Z"` | Campaign end, an open end: the last day shown is the day of periodTo minus 1 second, in the task's time zone. |
+| `program.tzMinutes` | number | `420` | The task's time zone, minutes east of UTC (420 = GMT+7). Every date and time on the page uses it, not the device's. |
+| `program.expiryDays` | number or null | `180` | pointExpirationWindow: days the coins can be used after they arrive ("Coins can be used for N days"). null hides the rule. |
+| `program.ended` | boolean | `false` | true after the end (the API sends the page up to 7 days after it): the "ended on" line instead of the dates and days left. |
+| `program.termsUrl` | URL or null | `"https://example.com/files/view?fileCode=sa…` | Terms & Conditions document; null hides the button (intent `terms`, data-url). |
+| `totalPoints` | number | `10000` | totalPoint: sum of the points of the tasks sent. |
+| `earnedPoints` | number | `3000` | earnedPoint: sum of the points of the done tasks (clawed back not counted). |
+| `tasks[].event` | "signup" | "kyc" | "ftd" | `"signup"` | eventType: one card per task sent, always in the order signup, kyc, ftd. A task not sent is not drawn. |
+| `tasks[].status` | "todo" | "processing" | "done" | "clawed_back" | "not_eligible" | "expired" | `"done"` | Shown as sent, never worked out by the page: todo = a button (signed in: Verify / Deposit; signed out: Sign up on signup, Log in on the others; signup is never todo when signed in), processing = "Crediting", done = +points with received date and use-by date, clawed_back = "Taken back", not_eligible and expired = dimmed with a tag. |
+| `tasks[].points` | number | `3000` | point: coins earned (done, clawed_back) or to earn (the others). |
+| `tasks[].issuedAt` | ISO 8601 UTC or null | `"2027-01-05T03:31:00Z"` | issueTime: when the coins arrived; done only, else null. |
+| `tasks[].expiresAt` | ISO 8601 UTC or null | `"2027-07-04T16:59:59Z"` | pointExpirationTime: last moment the coins can be used; done only, else null. |

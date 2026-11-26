@@ -1,0 +1,34 @@
+<!doctype html>
+<!--
+  Loyalty · Newbie tasks (Newbie spec, Story 9). Opened on its own route for now: the entry point (Home or Earn) is not
+  decided yet.
+  States (combine with commas):
+    Page: loading, error, not-available
+    Signed in: all-done, clawed-back, not-eligible, two-tasks, no-terms, last-day, big-numbers
+    Campaign ended: ended
+    Signed out: guest, guest-ended
+  API answers instead of mock: ?source=api (signed in), ?source=api&guest=1 (signed out).
+  Theme: ?theme=dark|light (default follows the device). Language: ?lang=en|id|zh
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Loyalty · Newbie tasks</title>
+  <script src="../shared/theme.js"></script>
+  <link rel="stylesheet" href="../tokens/hsb-tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="newbie.css">
+</head>
+<body data-page="newbie">
+  <main class="app" id="app"></main>
+  <script type="module" src="newbie.js"></script>
+  <!-- DEMO ONLY: start. Review aids, not part of the product. Strip this block (and the demo/ folder) before handoff:
+       the state switcher and the "Internal Explanation" messages on buttons. -->
+  <script type="module" src="../demo/preview.js"></script>
+  <script type="module" src="../demo/intents.js"></script>
+  <!-- DEMO ONLY: end -->
+</body>
+</html>

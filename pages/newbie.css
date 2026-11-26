@@ -1,0 +1,32 @@
+/* Newbie tasks (Newbie spec, Story 9). Shared parts (card, list rows, badges, buttons, skeleton) come from
+   shared/components.css; only the page's own pieces are here. */
+
+/* Campaign: its dates and days left on one line, then coins to earn and coins earned, then how far along. */
+.nb-summary { gap: var(--spacing-12); }
+.nb-period { display: flex; align-items: center; gap: var(--spacing-8); }
+.nb-ended { display: flex; align-items: flex-start; gap: var(--spacing-6); color: var(--ui-text-secondary); }
+.nb-ended .icon { flex: none; margin-top: var(--spacing-2); }
+.nb-figures { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-12); }
+.nb-bar { display: block; height: var(--spacing-4); border-radius: var(--radius-pill); background: var(--track); overflow: hidden; }
+.nb-bar i { display: block; height: 100%; border-radius: inherit; background: var(--brand-gradient); }
+
+/* One task: step mark, name and one line, then a button or a tag. */
+.nb-task { display: flex; align-items: center; gap: var(--spacing-12); }
+.nb-task__mark { flex: none; display: grid; place-items: center; width: var(--size-icon-lg); height: var(--size-icon-lg); border-radius: var(--radius-pill); background: var(--brand-mark); color: var(--on-brand); font: var(--font-role-small-em); }
+.nb-task__side { flex: none; display: flex; align-items: center; }
+/* The status tag sits under the line, so a long one ("Tidak memenuhi syarat") never squeezes the task's name. */
+.nb-task__tag { display: flex; margin-top: var(--spacing-2); }
+.nb-task--done .nb-task__mark { background: var(--accent-success); color: var(--color-neutral-0); }
+.nb-task--done .nb-task__mark .icon { width: var(--size-tick); height: var(--size-tick); stroke-width: 2.6; }
+.nb-earned { color: var(--ui-text-green); font: var(--font-role-label-em); }
+/* Not eligible or expired: nothing left to do, so the task steps back. */
+.nb-task--dim .nb-task__mark { background: var(--control-fill); color: var(--ui-text-tertiary); }
+.nb-task--dim .t-row, .nb-task--dim .t-caption { color: var(--ui-text-tertiary); }
+
+.nb-rules { display: flex; flex-direction: column; gap: var(--spacing-6); margin: 0; padding-left: var(--spacing-16); }
+
+/* Not available: the message and the way back. */
+.nb-off { align-items: center; text-align: center; padding-block: var(--spacing-24); }
+.nb-off__icon { display: grid; place-items: center; width: var(--size-control-lg); height: var(--size-control-lg); border-radius: var(--radius-pill); background: var(--ui-surface-soft); color: var(--ui-icon-secondary); }
+
+.nb-skeleton-row { display: flex; align-items: center; gap: var(--spacing-12); padding-block: var(--spacing-8); }

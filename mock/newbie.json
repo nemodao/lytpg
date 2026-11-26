@@ -1,0 +1,357 @@
+{
+  "stateGroups": [
+    {
+      "title": "Page",
+      "states": [
+        "loading",
+        "error",
+        "not-available"
+      ],
+      "descriptions": {
+        "loading": "P1. Waiting for the answer: the header and three grey placeholder cards.",
+        "error": "P2. The call failed (success false or no network): the shared error view with “Try again”.",
+        "not-available": "P3. newbieTask = false: nothing to show (no task for the client group, not started, more than 7 days after the end, or blacklisted). Opened directly, the page says the campaign is not available and offers Back to Home; the entry points are hidden."
+      }
+    },
+    {
+      "title": "Signed in, campaign running",
+      "states": [
+        "all-done",
+        "clawed-back",
+        "not-eligible",
+        "two-tasks",
+        "no-terms",
+        "last-day",
+        "big-numbers"
+      ],
+      "descriptions": {
+        "all-done": "L2. All three tasks done: earned = total.",
+        "clawed-back": "L3. Sign-up coins taken back, KYC not eligible (dimmed), first deposit to do.",
+        "not-eligible": "L4. KYC and first deposit not eligible: dimmed cards with “Not eligible”.",
+        "two-tasks": "L5. Only two tasks sent (sign-up is not in tasks): only two cards.",
+        "no-terms": "L6. termsUrl null: no Terms & Conditions button.",
+        "last-day": "L7. serverTime on the last day in the task's time zone (GMT+7) while still the day before in UTC: “Last day today”.",
+        "big-numbers": "N1. Large coin amounts with separators; sign-up received at 01:30 GMT+7 (18:30 UTC the day before)."
+      }
+    },
+    {
+      "title": "Campaign ended",
+      "states": [
+        "ended"
+      ],
+      "descriptions": {
+        "ended": "E1. program.ended (within 7 days of the end): the ended line; tasks not done are expired (dimmed), done ones stay."
+      }
+    },
+    {
+      "title": "Signed out (guest API)",
+      "states": [
+        "guest",
+        "guest-ended"
+      ],
+      "descriptions": {
+        "guest": "G1. Three tasks to do: Sign up on the sign-up card, Log in on the others.",
+        "guest-ended": "G2. Signed out after the end: every card expired, no buttons."
+      }
+    }
+  ],
+  "default": {
+    "newbieTask": true,
+    "now": "2027-01-06T03:15:00Z",
+    "program": {
+      "taskId": 4101,
+      "periodFrom": "2026-12-31T17:00:00Z",
+      "periodTo": "2027-06-30T17:00:00Z",
+      "tzMinutes": 420,
+      "expiryDays": 180,
+      "ended": false,
+      "termsUrl": "https://example.com/files/view?fileCode=sample-newbie-terms"
+    },
+    "totalPoints": 10000,
+    "earnedPoints": 3000,
+    "tasks": [
+      {
+        "event": "signup",
+        "status": "done",
+        "points": 3000,
+        "issuedAt": "2027-01-05T03:31:00Z",
+        "expiresAt": "2027-07-04T16:59:59Z"
+      },
+      {
+        "event": "kyc",
+        "status": "processing",
+        "points": 3000,
+        "issuedAt": null,
+        "expiresAt": null
+      },
+      {
+        "event": "ftd",
+        "status": "todo",
+        "points": 4000,
+        "issuedAt": null,
+        "expiresAt": null
+      }
+    ]
+  },
+  "states": {
+    "loading": {
+      "common": {
+        "view": "loading"
+      }
+    },
+    "error": {
+      "common": {
+        "view": "error"
+      }
+    },
+    "not-available": {
+      "page": {
+        "newbieTask": false
+      }
+    },
+    "all-done": {
+      "page": {
+        "earnedPoints": 10000,
+        "tasks": [
+          {
+            "event": "signup",
+            "status": "done",
+            "points": 3000,
+            "issuedAt": "2027-01-05T03:31:00Z",
+            "expiresAt": "2027-07-04T16:59:59Z"
+          },
+          {
+            "event": "kyc",
+            "status": "done",
+            "points": 3000,
+            "issuedAt": "2027-01-08T09:12:00Z",
+            "expiresAt": "2027-07-07T16:59:59Z"
+          },
+          {
+            "event": "ftd",
+            "status": "done",
+            "points": 4000,
+            "issuedAt": "2027-01-10T14:40:00Z",
+            "expiresAt": "2027-07-09T16:59:59Z"
+          }
+        ]
+      }
+    },
+    "clawed-back": {
+      "page": {
+        "earnedPoints": 0,
+        "tasks": [
+          {
+            "event": "signup",
+            "status": "clawed_back",
+            "points": 3000,
+            "issuedAt": null,
+            "expiresAt": null
+          },
+          {
+            "event": "kyc",
+            "status": "not_eligible",
+            "points": 3000,
+            "issuedAt": null,
+            "expiresAt": null
+          },
+          {
+            "event": "ftd",
+            "status": "todo",
+            "points": 4000,
+            "issuedAt": null,
+            "expiresAt": null
+          }
+        ]
+      }
+    },
+    "not-eligible": {
+      "page": {
+        "earnedPoints": 3000,
+        "tasks": [
+          {
+            "event": "signup",
+            "status": "done",
+            "points": 3000,
+            "issuedAt": "2027-01-05T03:31:00Z",
+            "expiresAt": "2027-07-04T16:59:59Z"
+          },
+          {
+            "event": "kyc",
+            "status": "not_eligible",
+            "points": 3000,
+            "issuedAt": null,
+            "expiresAt": null
+          },
+          {
+            "event": "ftd",
+            "status": "not_eligible",
+            "points": 4000,
+            "issuedAt": null,
+            "expiresAt": null
+          }
+        ]
+      }
+    },
+    "two-tasks": {
+      "page": {
+        "totalPoints": 7000,
+        "earnedPoints": 3000,
+        "tasks": [
+          {
+            "event": "kyc",
+            "status": "done",
+            "points": 3000,
+            "issuedAt": "2027-01-05T03:31:00Z",
+            "expiresAt": "2027-07-04T16:59:59Z"
+          },
+          {
+            "event": "ftd",
+            "status": "todo",
+            "points": 4000,
+            "issuedAt": null,
+            "expiresAt": null
+          }
+        ]
+      }
+    },
+    "no-terms": {
+      "page": {
+        "program": {
+          "termsUrl": null
+        }
+      }
+    },
+    "last-day": {
+      "page": {
+        "now": "2027-06-29T18:00:00Z"
+      }
+    },
+    "ended": {
+      "page": {
+        "now": "2027-07-03T03:00:00Z",
+        "program": {
+          "ended": true
+        },
+        "tasks": [
+          {
+            "event": "signup",
+            "status": "done",
+            "points": 3000,
+            "issuedAt": "2027-01-05T03:31:00Z",
+            "expiresAt": "2027-07-04T16:59:59Z"
+          },
+          {
+            "event": "kyc",
+            "status": "expired",
+            "points": 3000,
+            "issuedAt": null,
+            "expiresAt": null
+          },
+          {
+            "event": "ftd",
+            "status": "expired",
+            "points": 4000,
+            "issuedAt": null,
+            "expiresAt": null
+          }
+        ]
+      }
+    },
+    "guest": {
+      "common": {
+        "guest": true
+      },
+      "page": {
+        "earnedPoints": 0,
+        "tasks": [
+          {
+            "event": "signup",
+            "status": "todo",
+            "points": 3000,
+            "issuedAt": null,
+            "expiresAt": null
+          },
+          {
+            "event": "kyc",
+            "status": "todo",
+            "points": 3000,
+            "issuedAt": null,
+            "expiresAt": null
+          },
+          {
+            "event": "ftd",
+            "status": "todo",
+            "points": 4000,
+            "issuedAt": null,
+            "expiresAt": null
+          }
+        ]
+      }
+    },
+    "guest-ended": {
+      "common": {
+        "guest": true
+      },
+      "page": {
+        "now": "2027-07-03T03:00:00Z",
+        "program": {
+          "ended": true
+        },
+        "earnedPoints": 0,
+        "tasks": [
+          {
+            "event": "signup",
+            "status": "expired",
+            "points": 3000,
+            "issuedAt": null,
+            "expiresAt": null
+          },
+          {
+            "event": "kyc",
+            "status": "expired",
+            "points": 3000,
+            "issuedAt": null,
+            "expiresAt": null
+          },
+          {
+            "event": "ftd",
+            "status": "expired",
+            "points": 4000,
+            "issuedAt": null,
+            "expiresAt": null
+          }
+        ]
+      }
+    },
+    "big-numbers": {
+      "page": {
+        "totalPoints": 100000,
+        "earnedPoints": 30000,
+        "tasks": [
+          {
+            "event": "signup",
+            "status": "done",
+            "points": 30000,
+            "issuedAt": "2027-01-04T18:30:00Z",
+            "expiresAt": "2027-07-03T16:59:59Z"
+          },
+          {
+            "event": "kyc",
+            "status": "processing",
+            "points": 30000,
+            "issuedAt": null,
+            "expiresAt": null
+          },
+          {
+            "event": "ftd",
+            "status": "todo",
+            "points": 40000,
+            "issuedAt": null,
+            "expiresAt": null
+          }
+        ]
+      }
+    }
+  }
+}

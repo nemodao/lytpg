@@ -255,3 +255,40 @@ export const toActivity = (answer) =>
     if (item.type === 'coin' && item.points > 0) return [{ type: 'coin', client, points: item.points, at: item.at }];
     return [];
   });
+
+// Newbie Task (Story 9 of the Newbie spec, https://nemodao.github.io/lytpg_newbie/): newbieTask/get (signed in) and
+// guest/newbieTask/get (signed out, clientGroup "direct_client") answer in the same shape, so one adapter reads both.
+// Envelope and datetimes as tradingTask/get: every datetime ISO 8601 UTC with "Z", shown in the task's own time zone
+// (`program.tzMinutes`). The page never works out a status: it shows `tasks[].status` as sent. An event missing from
+// `tasks` is not drawn. `newbieTask` false comes alone: the page is not drawn.
+export const NEWBIE_EVENTS = ['signup', 'kyc', 'ftd'];
+export const NEWBIE_STATUSES = ['todo', 'processing', 'done', 'clawed_back', 'not_eligible', 'expired'];
+export function toNewbie(result) {
+  if (result?.newbieTask !== true) return { newbieTask: false };
+  const program = result.program ?? {};
+  return {
+    newbieTask: true,
+    now: result.serverTime, // the time the statuses were worked out at (UAT may simulate it): "days left" counts from it
+    program: {
+      taskId: program.taskId ?? null, // tracking only
+      periodFrom: program.periodFrom,
+      periodTo: program.periodTo, // open end: the last day shown is the day of periodTo minus 1 second
+      tzMinutes: program.tzMinutes ?? 420,
+      expiryDays: program.pointExpirationWindow ?? null,
+      ended: program.ended === true,
+      termsUrl: program.termsUrl ?? null,
+    },
+    totalPoints: result.totalPoint ?? 0,
+    earnedPoints: result.earnedPoint ?? 0,
+    // Closed lists (spec): an event or a status this version does not know is left out rather than drawn wrong.
+    tasks: (result.tasks ?? [])
+      .filter((task) => NEWBIE_EVENTS.includes(task.eventType) && NEWBIE_STATUSES.includes(task.status))
+      .map((task) => ({
+        event: task.eventType,
+        status: task.status,
+        points: task.point ?? 0,
+        issuedAt: task.issueTime ?? null, // done only
+        expiresAt: task.pointExpirationTime ?? null, // done only
+      })),
+  };
+}

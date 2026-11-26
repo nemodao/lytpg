@@ -2,7 +2,7 @@
 // UI-shaped mock files, key by key. Run from the project root:  node mock/api/check.mjs
 // It fails if the adapter stops producing a field the pages read, or produces a different value for the sample data.
 import { readFileSync } from 'node:fs';
-import { toAccounts, toBalance, toDashboardPage, toOrder, toOrdersPage, toPointBalancePage, toRewards, toActivity, toProgram, toTiers, toTradingTaskPage, joinRequirementFrom } from '../../shared/api-adapter.js';
+import { toNewbie, toAccounts, toBalance, toDashboardPage, toOrder, toOrdersPage, toPointBalancePage, toRewards, toActivity, toProgram, toTiers, toTradingTaskPage, joinRequirementFrom } from '../../shared/api-adapter.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const api = (name) => read(`./${name}.json`).result;
@@ -59,6 +59,13 @@ if (toTradingTaskPage(guestTask, null).today.status !== 'not_started') problems.
 // A user without a trading task.
 if (toProgram({ tradingTask: false }, null).tradingTask !== false) problems.push('toProgram: tradingTask false not kept');
 if (toAccounts({ tradingTask: false }).length !== 0) problems.push('toAccounts: expected no accounts without a task');
+
+// Newbie Task (Newbie spec, Story 9): both endpoints answer one shape; the signed-in sample is the page's default.
+if (JSON.stringify(toNewbie(api('newbieTask-get'))) !== JSON.stringify(mock('newbie'))) problems.push('newbie: toNewbie(newbieTask-get) differs from mock/newbie.json default');
+const guestNewbie = toNewbie(api('guest-newbieTask-get'));
+if (!guestNewbie.newbieTask || guestNewbie.tasks.some((item) => item.status !== 'todo' || item.issuedAt) || guestNewbie.earnedPoints !== 0) problems.push('newbie guest: expected every task todo, nothing earned');
+if (JSON.stringify(toNewbie({ newbieTask: false })) !== '{"newbieTask":false}') problems.push('newbie: newbieTask false should come alone');
+if (toNewbie({ ...api('newbieTask-get'), tasks: [{ eventType: 'bonus', status: 'todo', point: 1 }, { eventType: 'kyc', status: 'odd', point: 1 }] }).tasks.length !== 0) problems.push('newbie: unknown events or statuses should be left out');
 
 if (problems.length) { console.error('Adapter check FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
 console.log('Adapter check passed: sample API answers convert to the shapes the pages read.');

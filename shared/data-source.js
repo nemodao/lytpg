@@ -8,7 +8,7 @@
 //   fetchOrder(ref)    -> one reward order, for Redemption history (spec §52)
 //
 // `page` is 'dashboard' | 'trading-task' | 'point-balance' | 'redemptions' | 'store' (the Reward Store and its reward
-// page, spec §59). The shapes are documented field by field in
+// page, spec §59) | 'newbie' (Newbie Task, its own API: newbieFromApi below). The shapes are documented field by field in
 // DATA.md.
 //
 // Two sources:
@@ -18,7 +18,7 @@
 // TO CONNECT THE REAL API: make `USE_API` true and replace the body of `request()` with the real call. Everything
 // else in this file, in the adapter and in the pages stays as it is.
 
-import { joinRequirementFrom, toAccounts, toActivity, toBalance, toDashboardPage, toOrder, toOrdersPage, toPointBalancePage, toProgram, toRewards, toTiers, toTradingTaskPage } from './api-adapter.js';
+import { joinRequirementFrom, toNewbie, toAccounts, toActivity, toBalance, toDashboardPage, toOrder, toOrdersPage, toPointBalancePage, toProgram, toRewards, toTiers, toTradingTaskPage } from './api-adapter.js';
 
 const USE_API = new URLSearchParams(location.search).get('source') === 'api';
 // API: Plan B (spec §61): true while the in-webview Reward Store stands in for Tada. Not sent by the loyalty API: a
@@ -155,7 +155,20 @@ function rewardsList() {
     .catch(() => []);
 }
 
+// API: Newbie Task (Story 9 of the Newbie spec). Signed in: POST /app/point/newbieTask/get { clientId, timestamp } with
+// the app token, as every loyalty call. Signed out (no token): POST /app/point/guest/newbieTask/get { clientGroup,
+// timestamp }, x-auth-key only. clientGroup is required; these pages serve HSB only, so it is always "direct_client"
+// (MiTrade builds its own page). UAT only: `currentTime` (Unix seconds) pretends the current time. Both answer the
+// same shape, read by toNewbie. A failed call (success false) is the page's error view; `newbieTask` false is not an
+// error: the page shows its "not available" message.
+// Here: mock/api/newbieTask-get.json, or guest-newbieTask-get.json.
+const NEWBIE_CLIENT_GROUP = 'direct_client';
+const newbieFromApi = () => (GUEST
+  ? result('guest/newbieTask/get', { clientGroup: NEWBIE_CLIENT_GROUP })
+  : result('newbieTask/get')).then(toNewbie);
+
 async function pageFromApi(page) {
+  if (page === 'newbie') return newbieFromApi(); // its own API: no trading task, no catalog
   if (GUEST && page === 'point-balance') return toPointBalancePage(null, null, null, null); // nothing to ask for
   if (GUEST && page === 'redemptions') return { orders: [], total: 0 }; // guests never reach it
   if (page === 'store') return { rewards: await rewardsList() }; // the Reward Store and its reward page (spec §59)
