@@ -2,7 +2,7 @@
 // what newbieTask/get (signed in) or guest/newbieTask/get (signed out) sends, through shared/data-source.js; it never
 // works out a status itself. Opened on its own route for now: the entry point is not decided yet.
 import { load } from '../shared/app.js';
-import { appHeader, badge, coin, showStatus } from '../shared/components.js';
+import { appHeader, coin, showStatus } from '../shared/components.js';
 
 const { common, page, ui } = await load('newbie');
 const app = document.getElementById('app');
@@ -31,8 +31,8 @@ const notAvailable = () => `
     <a class="btn btn--primary btn--lg btn--block" href="${ui.href('dashboard.html')}">${ui.t('nb.off.cta')}</a>
   </section>`;
 
-// One task, in its own card. The mark shows its step (a tick once done); the right side shows what the status asks for: a button to do
-// it, the coins once received, or a status tag. Not eligible and expired tasks are dimmed.
+// One task, in its own card: its picture, its name (and a line or two), and the reward box on the right. Not eligible and
+// expired tasks are dimmed.
 const ACTION = { kyc: ['kyc', 'nb.cta.kyc'], ftd: ['deposit', 'nb.cta.ftd'] };
 function action(task) {
   if (task.status !== 'todo' || page.program.ended) return '';
@@ -48,12 +48,6 @@ function action(task) {
 }
 // Coin amounts show the coin, never the word.
 const coins = (text) => `<span class="nb-coins num">${coin('coin--xs')}${text}</span>`;
-const TAG = {
-  processing: () => badge('blue', ui.t('nb.status.processing')),
-  clawed_back: () => badge('red', ui.t('nb.status.clawedBack')),
-  not_eligible: () => badge('neutral', ui.t('nb.status.notEligible')),
-  expired: () => badge('neutral', ui.t('nb.status.expired')),
-};
 // The finger (the tour's hand) taps the button of the next thing to do: the first task to do in order, never sign-up
 // (signed out too, where KYC and first deposit show Log in). None once the campaign has ended.
 const NUDGE_AFTER = 1; // seconds before the finger comes in
@@ -63,33 +57,53 @@ const nudge = (button) => `
   <span class="join__cta nb-nudge above${nudged ? ' join__cta--nudged' : ''}" style="--nudge-after:${NUDGE_AFTER}s">
     ${button}<img class="join__finger" src="../assets/tour/finger.webp" alt="">
   </span>`;
-// Right side: the button, the coins once received, or the status tag.
-function side(task) {
+// The reward box, a card inside the card on the right: the coins on top, and under them what the status asks for: the
+// button to do it, "Completed", or the status tag.
+// Statuses read as a coloured line with an icon, not a tag: a long one ("Tidak memenuhi syarat") wraps cleanly in the box.
+const STATUS_LINE = {
+  done: ['check', 'green', 'nb.status.done'],
+  processing: ['clock', 'brand', 'nb.status.processing'],
+  clawed_back: ['alert', 'red', 'nb.status.clawedBack'],
+  not_eligible: ['info', 'muted', 'nb.status.notEligible'],
+  expired: ['clock', 'muted', 'nb.status.expired'],
+};
+const status = (task) => {
+  const [icon, tone, key] = STATUS_LINE[task.status] || [];
+  return key ? `<span class="nb-status nb-status--${tone}">${ui.icon(icon, 'icon--sm')}<span>${ui.t(key)}</span></span>` : '';
+};
+function reward(task) {
   const button = action(task);
-  if (button) return task === nextTask() ? nudge(button) : button;
-  if (task.status === 'done') return `<span class="nb-earned">${coins(ui.signed(task.points))}</span>`;
-  return TAG[task.status] ? TAG[task.status]() : '';
+  const below = button ? (task === nextTask() ? nudge(button) : button) : status(task);
+  return `
+    <span class="nb-reward">
+      ${coins(ui.num(task.points))}
+      ${below}
+    </span>`;
 }
-function line(task) {
-  if (task.status === 'processing') return ui.t('nb.processing.body');
-  if (task.status === 'clawed_back') return ui.t('nb.clawedBack.body');
+// Under the task's name: when the coins came and until when they can be used (one line each), or what the status means.
+// To do, not eligible and expired tasks have no line: the box says it all.
+function lines(task) {
+  if (task.status === 'processing') return [ui.t('nb.processing.body')];
+  if (task.status === 'clawed_back') return [ui.t('nb.clawedBack.body')];
   if (task.status === 'done' && task.issuedAt && task.expiresAt) {
-    return ui.t('nb.done.body', { date: `${dateText(task.issuedAt)}, ${timeText(task.issuedAt)}`, expiry: dateText(task.expiresAt) });
+    return [ui.t('nb.done.received', { date: `${dateText(task.issuedAt)}, ${timeText(task.issuedAt)}` }), ui.t('nb.done.expiry', { expiry: dateText(task.expiresAt) })];
   }
-  return ui.tHtml('nb.reward', { points: coins(ui.num(task.points)) });
+  return [];
 }
-const taskRow = (task, index) => {
+// The task's picture on the left. PLACEHOLDER: line icons until the 3D art (assets/images/newbie/<event>.webp) arrives.
+const ART_PLACEHOLDER = { signup: 'star', kyc: 'lock', ftd: 'ewallet' };
+const art = (task) => `<span class="nb-task__art nb-task__art--placeholder">${ui.icon(ART_PLACEHOLDER[task.event])}</span>`;
+const taskRow = (task) => {
   const dim = task.status === 'not_eligible' || task.status === 'expired';
-  const done = task.status === 'done';
   const next = task === nextTask();
   return `
-    <section class="card nb-task${dim ? ' nb-task--dim' : ''}${done ? ' nb-task--done' : ''}${next ? ' nb-task--next' : ''}" data-event="${task.event}" data-status="${task.status}">
-      <span class="nb-task__mark">${done ? ui.icon('check') : index + 1}</span>
-      <span class="grow stack stack--tight">
+    <section class="card nb-task${dim ? ' nb-task--dim' : ''}${next ? ' nb-task--next' : ''}" data-event="${task.event}" data-status="${task.status}">
+      ${art(task)}
+      <span class="grow stack stack--tight nb-task__text">
         <span class="t-row">${ui.t(`nb.task.${task.event}`)}</span>
-        <span class="t-caption c-2 num">${line(task)}</span>
+        ${lines(task).map((text) => `<span class="t-caption c-2 num">${text}</span>`).join('')}
       </span>
-      <span class="nb-task__side">${side(task)}</span>
+      ${reward(task)}
     </section>`;
 };
 
