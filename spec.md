@@ -1044,9 +1044,11 @@ text size, by the app's rules (TOKENS §3.4, §12). Layout only: copy, values an
 
 ## 88. Tier card on Home (the user, 27 Nov 2026, new package)
 
-- Under the Coin Balance card, a card with the account's tier: its mark in the tier's tint, `Your tier` and its name,
-  on the right `Next tier` and its name in the brand colour (`Top tier` on Platinum), then the four tiers as the same
-  stepper as Earn's tier sheet (shared `tierLadder`). The next tier follows the same rule as Earn (§76, shared
+- Under the Coin Balance card, a card with the account's tier: `Your tier` and its name (no mark), on the right
+  `Next tier` and its name in the brand colour (`Top tier` on Platinum), then the four tiers as one segmented bar,
+  the same as in Earn's tier sheet (shared `tierLadder`; it replaces the dot stepper there too): each segment holds
+  its tier's name; the tiers below are filled with the brand with a tick before the name; the account's tier is a
+  larger raised block with a soft brand glow; later tiers stay on the grey track. The next tier follows the same rule as Earn (§76, shared
   `targetTier`: the highest tier the lifetime deposit already reaches, else the next).
 - Same account and the same conditions as the tier label on the balance (§55): not for guests, without a trading
   task, once ended, before the first deposit, or when the account is on no tier.
