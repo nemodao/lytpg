@@ -311,7 +311,7 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 .balance-tier--edge { position: absolute; z-index: 3; top: calc(var(--size-tag) / -2); left: var(--spacing-card); }
 /* The tier tints are see-through: on the card's edge the card's border showed through the pill and looked broken. The
    tint now sits on a solid page-colour base, so the pill is opaque. */
-.balance-tier--edge { background: linear-gradient(var(--tier-surface), var(--tier-surface)), var(--hsb-color-bg); }
+.balance-tier.balance-tier--edge { background: linear-gradient(var(--tier-surface), var(--tier-surface)), var(--hsb-color-bg); } /* outranks .tier--<key>, declared after */
 /* The tier's badge before its name in the label. */
 .balance-tier { gap: var(--spacing-4); }
 .balance-tier .tier-icon { height: var(--size-icon-sm); width: auto; flex: none; }
@@ -688,9 +688,9 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 .tierbar__step:last-child { border-radius: 0 var(--radius-pill) var(--radius-pill) 0; }
 .tierbar__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tierbar__step .icon { flex: none; width: var(--size-tick); height: var(--size-tick); stroke-width: 2.6; }
-/* Badges on the account's tier (20px) and the tiers ahead (16px); the tiers passed keep the tick. */
-.tierbar .tier-icon { flex: none; width: auto; height: var(--size-icon-sm); }
-.tierbar__step--current .tier-icon { height: var(--hsb-icon-size); }
+/* Badges on the account's tier (16px) and the tiers ahead (14px, the tick's size); the tiers passed keep the tick. */
+.tierbar .tier-icon { flex: none; width: auto; height: var(--size-tick); }
+.tierbar__step--current .tier-icon { height: var(--size-icon-sm); }
 /* One flat brand fill across the done tiers (a gradient per segment would stripe); the gradient is the current tier's. */
 .tierbar__step--done { background: var(--brand-mark); color: var(--brand-ink); }
 .tierbar__step--current {
