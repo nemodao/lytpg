@@ -99,6 +99,16 @@ export function mountTabs(box) {
 addEventListener('resize', () => document.querySelectorAll('.tabs-box').forEach((box) => mountTabs(box)));
 document.fonts?.ready.then(() => document.querySelectorAll('.tabs-box').forEach((box) => mountTabs(box)));
 
+// Earn's two tabs at the top of Earn and of Missions (27 Nov): Trade to Earn (trading-task.html) and Missions
+// (newbie.html). Each tab is a link to its page. Shown only while the user has missions (`common.missions`).
+export const earnTabs = (ui, active) => {
+  const tab = (id, file, key) => `<a class="tab" role="tab" aria-selected="${id === active}" href="${ui.href(file)}" data-track="loyalty_tab_click" data-track-tab="${id}">${ui.t(key)}</a>`;
+  return `
+    <nav class="tabs-box earn-tabs" aria-label="${ui.t('nav.earn')}">
+      <div class="tabs" role="tablist"><i class="nav__sel"></i>${tab('trade', 'trading-task.html', 'earn.tab.trade')}${tab('missions', 'newbie.html', 'earn.tab.missions')}</div>
+    </nav>`;
+};
+
 // The logo loader in its chip (TOKENS 9.4): an action the user started and must wait for.
 // API: the app is switching the trading account (`switchAccount`, the `trade-account` intent). Replaces the spinner in
 // components/atoms/Button for that wait; presses are blocked by the dim.

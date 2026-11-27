@@ -91,8 +91,13 @@ const GUEST = USE_API && new URLSearchParams(location.search).get('guest') === '
 const TASK_ENDPOINT = GUEST ? 'guest/tradingTask/get' : 'tradingTask/get';
 const taskGet = () => result(TASK_ENDPOINT);
 
+// API: whether the user has missions (Earn's Missions tab, Home's Missions shortcut): newbieTask/get (guest/… signed
+// out) answers newbieTask true. A failed call hides the entry points; the Missions page shows its own error.
+const missionsFromApi = () => newbieFromApi().then((answer) => answer.newbieTask === true, () => false);
+
 async function commonFromApi() {
   const activity = activityList(); // asked for at once, alongside the other calls
+  const missions = missionsFromApi();
   if (GUEST) {
     const [taskAnswer, ui] = await Promise.all([request(TASK_ENDPOINT), uiOnly()]);
     const task = taskAnswer.result;
@@ -107,6 +112,7 @@ async function commonFromApi() {
       tiers: [],
       activity: await activity, // the recent activity API needs no token (spec §53)
       tour: ui.tour,
+      missions: await missions,
     };
   }
   const [taskAnswer, summary, user, ui] = await Promise.all([request('tradingTask/get'), result('coin/summary'), signin(), uiOnly()]);
@@ -122,6 +128,7 @@ async function commonFromApi() {
     tiers: toTiers(task),
     activity: await activity,
     tour: ui.tour,
+    missions: await missions,
   };
 }
 

@@ -1,12 +1,16 @@
 // Newbie tasks (Newbie spec, Story 9): the campaign and up to three tasks (sign up, KYC, first deposit). The page reads
 // what newbieTask/get (signed in) or guest/newbieTask/get (signed out) sends, through shared/data-source.js; it never
-// works out a status itself. Opened on its own route for now: the entry point is not decided yet.
+// works out a status itself. Opened from Home's Missions shortcut or from Earn's Missions tab (27 Nov).
 import { load } from '../shared/app.js';
-import { appHeader, coin, showStatus } from '../shared/components.js';
+import { appHeader, coin, earnTabs, mountTabs, showStatus } from '../shared/components.js';
+import { mountNav } from '../shared/nav.js';
+import { initTracking } from '../shared/tracking.js';
 
 const { common, page, ui } = await load('newbie');
 const app = document.getElementById('app');
-const header = appHeader(ui, { title: ui.t('nb.title'), back: ui.href('dashboard.html') });
+initTracking('missions', common);
+// Missions is Earn's second tab (27 Nov): no back button, Earn's tabs under the header, the bottom bar on Earn.
+const header = `${appHeader(ui, { title: ui.t('nb.title') })}${earnTabs(ui, 'missions')}`;
 
 // Datetimes come in UTC ("Z") and show in the task's own time zone, `program.tzMinutes` (420 = GMT+7), not the
 // device's: the same day for everyone.
@@ -58,12 +62,12 @@ function action(task) {
   // Signed out: sign up on the sign-up task, log in on the others (the guest API sends every task as todo).
   if (common.guest) {
     const [intent, key] = task.event === 'signup' ? ['signup', 'nb.cta.signup'] : ['login', 'nb.cta.login'];
-    return `<button class="btn btn--primary btn--sm" type="button" data-intent="${intent}">${ui.t(key)}</button>`;
+    return `<button class="btn btn--primary btn--sm" type="button" data-intent="${intent}" data-track="loyalty_${intent}_click" data-track-source="missions">${ui.t(key)}</button>`;
   }
   // Signed in, sign-up is never todo (the account exists): no button for it.
   if (!ACTION[task.event]) return '';
   const [intent, key] = ACTION[task.event];
-  return `<button class="btn btn--primary btn--sm" type="button" data-intent="${intent}">${ui.t(key)}</button>`;
+  return `<button class="btn btn--primary btn--sm" type="button" data-intent="${intent}" data-track="loyalty_${intent}_click" data-track-source="missions">${ui.t(key)}</button>`;
 }
 // Coin amounts show the coin, never the word.
 const coins = (text) => `<span class="nb-coins num">${coin('coin--xs')}${text}</span>`;
@@ -160,8 +164,8 @@ const termsSheet = () => `
   </div>`;
 
 function render() {
-  if (showStatus(ui, common, app, header, 'page', skeleton())) return;
-  if (!page.newbieTask) { app.innerHTML = notAvailable(); return; }
+  if (showStatus(ui, common, app, header, 'page', skeleton())) { mountTabs(app.querySelector('.earn-tabs')); return; }
+  if (!page.newbieTask) { app.innerHTML = notAvailable(); mountTabs(app.querySelector('.earn-tabs')); return; }
   app.innerHTML = `
     ${header}
     ${hero()}
@@ -169,6 +173,7 @@ function render() {
     ${rulesCard()}
     ${termsOpen && page.program.termsUrl ? termsSheet() : ''}`;
   nudged = true;
+  mountTabs(app.querySelector('.earn-tabs'));
 }
 
 app.addEventListener('click', (event) => {
@@ -202,3 +207,4 @@ const skeleton = () => {
 };
 
 render();
+mountNav(ui, common, 'earn');

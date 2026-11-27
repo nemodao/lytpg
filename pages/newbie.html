@@ -1,7 +1,6 @@
 <!doctype html>
 <!--
-  Loyalty · Missions (Newbie spec, Story 9). Opened on its own route for now: the entry point (Home or Earn) is not
-  decided yet.
+  Loyalty · Missions (Newbie spec, Story 9). Earn's second tab: opened from Earn's tabs or Home's Missions shortcut.
   States (combine with commas):
     Page: loading, error, not-available
     Signed in: all-done, clawed-back, not-eligible, two-tasks, no-terms, big-numbers
@@ -26,9 +25,10 @@
   <main class="app" id="app"></main>
   <script type="module" src="newbie.js"></script>
   <!-- DEMO ONLY: start. Review aids, not part of the product. Strip this block (and the demo/ folder) before handoff:
-       the state switcher and the "Internal Explanation" messages on buttons. -->
+       the state switcher, the "Internal Explanation" messages on buttons and the analytics event list. -->
   <script type="module" src="../demo/preview.js"></script>
   <script type="module" src="../demo/intents.js"></script>
+  <script type="module" src="../demo/tracking-log.js"></script>
   <!-- DEMO ONLY: end -->
 </body>
 </html>

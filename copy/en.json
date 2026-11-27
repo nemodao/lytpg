@@ -320,6 +320,8 @@
   "reward.short.body": "You need {need} more coins for this reward. Trade more to collect them.",
   "reward.short.cta": "Learn how to earn coins",
   "reward.soon.login": "Log in",
+  "earn.tab.trade": "Trade to Earn",
+  "earn.tab.missions": "Missions",
   "nb.title": "Missions",
   "nb.hero.title": "Unlock up to {total} coins",
   "nb.hero.body": "Finish the missions below to open your vault.",

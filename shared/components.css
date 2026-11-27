@@ -224,6 +224,8 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 .tab { position: relative; flex: 1; height: var(--size-strip); padding: 0 var(--spacing-8); border-radius: var(--radius-pill); font: var(--font-role-small); color: var(--tab-inactive); text-align: center; }
 .tab[aria-selected="true"] { background: var(--capsule-pill); box-shadow: var(--capsule-pill-shadow); font: var(--font-role-small-em); color: var(--ui-text-brand); }
 .tabs-box .tab[aria-selected="true"] { background: none; box-shadow: none; }
+/* Earn's tabs (Trade to Earn, Missions) are links to their pages. */
+.earn-tabs .tab { display: grid; place-items: center; text-decoration: none; }
 .tabs .nav__sel { background: var(--capsule-pill); box-shadow: var(--capsule-pill-shadow); transition: transform var(--hsb-motion-switch-move-dur) var(--hsb-motion-switch-move-ease), width var(--hsb-motion-switch-move-dur) var(--hsb-motion-switch-move-ease); }
 
 /* ---- App header: Loyalty's own (the user, 3 Nov), the app's 7.26b pill on scroll but always centred ---- */

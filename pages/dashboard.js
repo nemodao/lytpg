@@ -79,6 +79,25 @@ const earnCard = () => {
   </a>`;
 };
 
+// Shortcuts island above the rewards (27 Nov): Trade to Earn (Earn) and Missions, each a picture and its name. Trade to
+// Earn shows with a trading task, Missions while the user has missions (`common.missions`); no island without either.
+function earnLinks() {
+  const links = [
+    hasTask && ['trade', 'trading-task.html', 'home/coin-cup.webp', 'earn.tab.trade'],
+    common.missions && ['missions', 'newbie.html', 'newbie/vault.webp', 'earn.tab.missions'],
+  ].filter(Boolean);
+  if (!links.length) return '';
+  return `
+    <nav class="card earn-links" aria-label="${ui.t('nav.earn')}">
+      ${links.map(([target, file, art, key]) => `
+      <a class="earn-link" href="${ui.href(file)}" data-track="loyalty_card_click" data-track-target="${target}">
+        <img class="earn-link__art" src="../assets/images/${art}" alt="">
+        <span class="t-row">${ui.t(key)}</span>
+        ${ui.icon('right', 'icon--sm earn-link__go')}
+      </a>`).join('')}
+    </nav>`;
+}
+
 // Last card under the grid: the rest of the catalogue is in Tada (intent `redeem`, the store). Gated like every Redeem.
 // The line names the user's balance when there is one, as a reason to go and look. Without a grid above it, its title
 // does not say "something else".
@@ -152,6 +171,7 @@ if (showStatus(ui, common, app, header, 'page', homeSkeleton)) {
     ${balanceBlock(ui, common, { href: balanceHref })}
     ${checkInCard()}
     ${feed.html()}
+    ${earnLinks()}
     ${rewards.length ? `
     <div class="rewards-head">
       <h2 class="section-title">${ui.t('rewards.title')}</h2>

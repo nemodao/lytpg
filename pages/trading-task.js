@@ -5,7 +5,7 @@ import { createActivityFeed } from '../shared/activity-feed.js';
 import { createDateFilter } from '../shared/date-filter.js';
 import { initTracking, trackView } from '../shared/tracking.js';
 import { TIERS, chosenAccountId, rememberAccount, sameGroup } from '../shared/tiers.js';
-import { appHeader, badge, coin, joinPanel, mountTabs, notice, rateRangeLine, rulesList, showStatus, waitChip, watchAccountTags } from '../shared/components.js';
+import { appHeader, badge, coin, earnTabs, joinPanel, mountTabs, notice, rateRangeLine, rulesList, showStatus, waitChip, watchAccountTags } from '../shared/components.js';
 import { tokMs, tokNum } from '../shared/tokens.js';
 
 const { common, page, ui } = await load('trading-task');
@@ -18,6 +18,8 @@ const ended = program.ended;
 const app = document.getElementById('app');
 
 // Decorative sky behind the top of the page: a halo and rays of light spreading out from the cup (CSS only).
+// Earn's tabs (Trade to Earn, Missions) open the hero, on its sky, while the user has missions (27 Nov).
+const tabs = common.missions ? earnTabs(ui, 'trade') : '';
 const heroBg = '<div class="hero-bg" data-theme="dark" data-mode="dark" aria-hidden="true"><div class="hero-rays"></div></div>';
 
 // Rewards close behind the cup, in an arc that frames it: name, x and y of its centre from the cup's centre (px), width
@@ -443,6 +445,7 @@ function render() {
     ${appHeader(ui, { title: ui.t('task.title') })}
     <div class="hero${ended ? ' hero--ended' : heroPlayed ? ' hero--settled' : ' hero--burst'}">
       ${heroBg}
+      ${tabs}
       ${ended ? '' : giftField()}
       <div class="today-cup-wrap">
         ${ended ? '' : '<span class="hero-glow" aria-hidden="true"></span>'}
@@ -458,7 +461,7 @@ function render() {
   feed.start(app);
   nudged = true;
   heroPlayed = true;
-  mountTabs(app.querySelector('.tabs-box'));
+  app.querySelectorAll('.tabs-box').forEach((box) => mountTabs(box)); // Earn's tabs at the top, and How it works / History
   watchAccountTags(app);
   // API: `waitChip()` while the app switches the account. PREVIEW ONLY: ?pending=1 shows it.
   if (new URLSearchParams(location.search).get('pending') === '1' && !document.querySelector('.wait')) document.body.insertAdjacentHTML('beforeend', waitChip(ui));
@@ -612,7 +615,7 @@ function watchSky() {
 }
 addEventListener('scroll', watchSky, { passive: true });
 // Loading or failed to load: the header on its sky and a placeholder, nothing else (spec §44).
-if (!showStatus(ui, common, app, `${appHeader(ui, { title: ui.t('task.title') })}<div class="hero hero--loading">${heroBg}${common.view === 'loading' ? cup : ''}</div>`, 'page', earnSkeleton)) {
+if (!showStatus(ui, common, app, `${appHeader(ui, { title: ui.t('task.title') })}<div class="hero hero--loading">${heroBg}${tabs}${common.view === 'loading' ? cup : ''}</div>`, 'page', earnSkeleton)) {
   render();
   // Opened from the tier label on Home or Coins (?focus=account, spec §55): bring the account field into view.
   if (new URLSearchParams(location.search).get('focus') === 'account') app.querySelector('[data-account-card]')?.scrollIntoView({ block: 'start' });

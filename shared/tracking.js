@@ -50,7 +50,7 @@ export function trackView(name, params = {}, key = '') {
   track(name, params);
 }
 
-// Call once per page, before anything is tracked. `page` is 'home' | 'earn' | 'coins' | 'orders' | 'store' | 'reward'.
+// Call once per page, before anything is tracked. `page` is 'home' | 'earn' | 'missions' | 'coins' | 'orders' | 'store' | 'reward'.
 // `extra`: parameters this page adds to all of its events (Redemption history, the store: `view`; the store and the
 // reward page: `entry`; the reward page: the reward's own parameters).
 // `redeem_mode` (every page): 'store' while the Reward Store stands in for Tada (Plan B, `common.rewardStore`), else

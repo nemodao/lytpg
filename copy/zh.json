@@ -320,6 +320,8 @@
   "reward.short.body": "兑换此奖励还需 {need} 金币。多交易即可攒够。",
   "reward.short.cta": "了解如何赚取金币",
   "reward.soon.login": "登录",
+  "earn.tab.trade": "交易赚币",
+  "earn.tab.missions": "任务",
   "nb.title": "任务",
   "nb.hero.title": "最高解锁 {total} 金币",
   "nb.hero.body": "完成下方任务，打开你的金库。",

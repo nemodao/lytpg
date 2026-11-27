@@ -36,6 +36,7 @@ File: `mock/dashboard.json` · page: `pages/dashboard.html`
 | Rewards grid | `big-prices` ("Big prices") | Some rewards cost a lot of coins (99,999 to 12,500,000). When one price and its Redeem do not fit on one row (about 6 digits and up), Redeem moves under the price, at the right, on every card of the grid; the number is never cut. | `page.rewards = [9 items]` |
 | Daily check-in (future) | `check-in` | Shows the daily check-in card (future feature, not launched). | `page.checkIn.enabled = true` |
 | Redemption mode | `plan-b` ("Plan B: Reward Store") · shared | Plan B (spec §59, §61): Redeem opens the in-webview Reward Store and a reward card opens that reward's page, for everyone; the recent activity shows coin entries only. Off: Redeem goes to Tada (users who need KYC or a deposit get the How to start sheet). | `common.rewardStore = true` |
+| Missions | `no-missions` | newbieTask false: no Missions shortcut in the island (Trade to Earn alone). | `common.missions = false` |
 
 ## Daily Trading (Earn tab)
 
@@ -66,6 +67,7 @@ File: `mock/trading-task.json` · page: `pages/trading-task.html`
 | Account tier | `tier-reached-far` ("Tier: deposit reached, tiers skipped") | Selected account is still Micro (Direct\Mini400) but has $50,000 deposited, past every threshold up to Platinum: the row and the sheet point to Platinum (“$50,000 of $5,000 deposited”, the upgrade is on its way), not to Standard (spec §76). | `common.accounts = [4 items]`<br>`page.previewAccountId = "50000234"` |
 | Account tier | `tier-unknown` ("Tier: unknown group") | Selected account's MT5 group is not one of the four tiers (1F\Direct\Mini10, matched exactly): no tier label and no upgrade row. | `common.accounts = [4 items]`<br>`page.previewAccountId = "50000234"` |
 | Redemption mode | `plan-b` ("Plan B: Reward Store") · shared | Plan B (spec §59, §61): Redeem opens the in-webview Reward Store and a reward card opens that reward's page, for everyone; the recent activity shows coin entries only. Off: Redeem goes to Tada (users who need KYC or a deposit get the How to start sheet). | `common.rewardStore = true` |
+| Missions | `no-missions` | newbieTask false: no Missions tab: Earn without the tab bar. | `common.missions = false` |
 
 ## Coin Balance (Coins tab)
 

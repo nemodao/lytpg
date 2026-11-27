@@ -104,6 +104,15 @@
       "descriptions": {
         "plan-b": "Plan B (spec §59, §61): Redeem opens the in-webview Reward Store and a reward card opens that reward's page, for everyone; the recent activity shows coin entries only. Off: Redeem goes to Tada (users who need KYC or a deposit get the How to start sheet)."
       }
+    },
+    {
+      "title": "Missions",
+      "states": [
+        "no-missions"
+      ],
+      "descriptions": {
+        "no-missions": "newbieTask false: no Missions shortcut in the island (Trade to Earn alone)."
+      }
     }
   ],
   "default": {
@@ -377,6 +386,11 @@
         "balance": {
           "available": 9876543210
         }
+      }
+    },
+    "no-missions": {
+      "common": {
+        "missions": false
       }
     }
   }
