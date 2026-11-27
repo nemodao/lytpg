@@ -124,13 +124,12 @@ File: `mock/newbie.json` · page: `pages/newbie.html`
 | Page | `loading` | P1. Waiting for the answer: the header and three grey placeholder cards. | `common.view = "loading"` |
 | Page | `error` | P2. The call failed (success false or no network): the shared error view with “Try again”. | `common.view = "error"` |
 | Page | `not-available` | P3. newbieTask = false: nothing to show (no task for the client group, not started, more than 7 days after the end, or blacklisted). Opened directly, the page says the campaign is not available and offers Back to Home; the entry points are hidden. | `page.newbieTask = false` |
-| Signed in, campaign running | `all-done` | L2. All three tasks done: earned = total. | `page.earnedPoints = 10000`<br>`page.tasks = [3 items]` |
+| Signed in, campaign running | `all-done` | L2. All three tasks done. | `page.earnedPoints = 10000`<br>`page.tasks = [3 items]` |
 | Signed in, campaign running | `clawed-back` | L3. Sign-up coins taken back, KYC not eligible (dimmed), first deposit to do. | `page.earnedPoints = 0`<br>`page.tasks = [3 items]` |
 | Signed in, campaign running | `not-eligible` | L4. KYC and first deposit not eligible: dimmed cards with “Not eligible”. | `page.earnedPoints = 3000`<br>`page.tasks = [3 items]` |
 | Signed in, campaign running | `two-tasks` | L5. Only two tasks sent (sign-up is not in tasks): only two cards. | `page.totalPoints = 7000`<br>`page.earnedPoints = 3000`<br>`page.tasks = [2 items]` |
 | Signed in, campaign running | `no-terms` | L6. termsUrl null: no Terms & Conditions button. | `page.program.termsUrl = null` |
-| Signed in, campaign running | `last-day` | L7. serverTime on the last day in the task's time zone (GMT+7) while still the day before in UTC: “Last day today”. | `page.now = "2027-06-29T18:00:00Z"` |
 | Signed in, campaign running | `big-numbers` | N1. Large coin amounts with separators; sign-up received at 01:30 GMT+7 (18:30 UTC the day before). | `page.totalPoints = 100000`<br>`page.earnedPoints = 30000`<br>`page.tasks = [3 items]` |
-| Campaign ended | `ended` | E1. program.ended (within 7 days of the end): the ended line; tasks not done are expired (dimmed), done ones stay. | `page.now = "2027-07-03T03:00:00Z"`<br>`page.program.ended = true`<br>`page.tasks = [3 items]` |
+| Campaign ended | `ended` | E1. program.ended (within 7 days of the end): tasks not done are expired (dimmed), done ones stay. | `page.now = "2027-07-03T03:00:00Z"`<br>`page.program.ended = true`<br>`page.tasks = [3 items]` |
 | Signed out (guest API) | `guest` · shared | G1. Three tasks to do: Sign up on the sign-up card, Log in on the others. | `common.guest = true`<br>`page.earnedPoints = 0`<br>`page.tasks = [3 items]` |
 | Signed out (guest API) | `guest-ended` | G2. Signed out after the end: every card expired, no buttons. | `common.guest = true`<br>`page.now = "2027-07-03T03:00:00Z"`<br>`page.program.ended = true`<br>`page.earnedPoints = 0`<br>`page.tasks = [3 items]` |

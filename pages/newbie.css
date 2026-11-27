@@ -1,10 +1,6 @@
 /* Newbie tasks (Newbie spec, Story 9). Shared parts (card, list rows, badges, buttons, skeleton) come from
    shared/components.css; only the page's own pieces are here. */
 
-/* Campaign: its dates and days left on one plain line above the task cards. */
-.nb-period { display: flex; align-items: center; gap: var(--spacing-8); }
-.nb-ended { display: flex; align-items: flex-start; gap: var(--spacing-6); color: var(--ui-text-secondary); }
-.nb-ended .icon { flex: none; margin-top: var(--spacing-2); }
 
 /* The task cards sit closer together than the page's sections: they read as one group. */
 .nb-tasks { display: flex; flex-direction: column; gap: var(--spacing-12); }

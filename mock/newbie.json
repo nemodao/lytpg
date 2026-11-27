@@ -21,16 +21,14 @@
         "not-eligible",
         "two-tasks",
         "no-terms",
-        "last-day",
         "big-numbers"
       ],
       "descriptions": {
-        "all-done": "L2. All three tasks done: earned = total.",
+        "all-done": "L2. All three tasks done.",
         "clawed-back": "L3. Sign-up coins taken back, KYC not eligible (dimmed), first deposit to do.",
         "not-eligible": "L4. KYC and first deposit not eligible: dimmed cards with “Not eligible”.",
         "two-tasks": "L5. Only two tasks sent (sign-up is not in tasks): only two cards.",
         "no-terms": "L6. termsUrl null: no Terms & Conditions button.",
-        "last-day": "L7. serverTime on the last day in the task's time zone (GMT+7) while still the day before in UTC: “Last day today”.",
         "big-numbers": "N1. Large coin amounts with separators; sign-up received at 01:30 GMT+7 (18:30 UTC the day before)."
       }
     },
@@ -40,7 +38,7 @@
         "ended"
       ],
       "descriptions": {
-        "ended": "E1. program.ended (within 7 days of the end): the ended line; tasks not done are expired (dimmed), done ones stay."
+        "ended": "E1. program.ended (within 7 days of the end): tasks not done are expired (dimmed), done ones stay."
       }
     },
     {
@@ -220,11 +218,6 @@
         "program": {
           "termsUrl": null
         }
-      }
-    },
-    "last-day": {
-      "page": {
-        "now": "2027-06-29T18:00:00Z"
       }
     },
     "ended": {

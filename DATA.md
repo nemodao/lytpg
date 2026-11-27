@@ -183,13 +183,13 @@ Example file: `mock/newbie.json` (`default`)
 | Field | Type | Example | Meaning |
 |---|---|---|---|
 | `newbieTask` | boolean | `true` | false: nothing to show (no task for the client group, not started, more than 7 days after the end, blacklisted, or every task hidden). The answer then has no other field; the page says the campaign is not available, and the entry points (not decided yet) are hidden. |
-| `now` | ISO 8601 UTC | `"2027-01-06T03:15:00Z"` | serverTime of newbieTask/get: the time the statuses were worked out at (on UAT it may be simulated with currentTime). "Days left" counts from its day. |
+| `now` | ISO 8601 UTC | `"2027-01-06T03:15:00Z"` | serverTime of newbieTask/get: the time the statuses were worked out at (on UAT it may be simulated with currentTime). Not shown. |
 | `program.taskId` | number | `4101` | The Newbie task id. Tracking only, never shown. |
-| `program.periodFrom` | ISO 8601 UTC | `"2026-12-31T17:00:00Z"` | Campaign start, shown in the task's time zone. |
-| `program.periodTo` | ISO 8601 UTC | `"2027-06-30T17:00:00Z"` | Campaign end, an open end: the last day shown is the day of periodTo minus 1 second, in the task's time zone. |
+| `program.periodFrom` | ISO 8601 UTC | `"2026-12-31T17:00:00Z"` | Campaign start. Not shown (the dates line was removed, 27 Nov). |
+| `program.periodTo` | ISO 8601 UTC | `"2027-06-30T17:00:00Z"` | Campaign end, an open end (the last day is the day of periodTo minus 1 second). Not shown. |
 | `program.tzMinutes` | number | `420` | The task's time zone, minutes east of UTC (420 = GMT+7). Every date and time on the page uses it, not the device's. |
 | `program.expiryDays` | number or null | `180` | pointExpirationWindow: days the coins can be used after they arrive ("Coins can be used for N days"). null hides the rule. |
-| `program.ended` | boolean | `false` | true after the end (the API sends the page up to 7 days after it): the "ended on" line instead of the dates and days left. |
+| `program.ended` | boolean | `false` | true after the end (the API sends the page up to 7 days after it): no buttons and no finger; tasks not done come as expired. |
 | `program.termsUrl` | URL or null | `"../assets/docs/terms-sample.pdf"` | Terms & Conditions document (a PDF), opened in a bottom sheet as on Earn; null hides the button. The mock points at a sample PDF. |
 | `totalPoints` | number | `10000` | totalPoint: sum of the points of the tasks sent. Not shown on the page (the totals card was removed, 26 Nov). |
 | `earnedPoints` | number | `3000` | earnedPoint: sum of the points of the done tasks (clawed back not counted). Not shown on the page. |

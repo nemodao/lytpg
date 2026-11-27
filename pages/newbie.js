@@ -12,16 +12,11 @@ const header = appHeader(ui, { title: ui.t('nb.title'), back: ui.href('dashboard
 // device's: the same day for everyone.
 const tz = page.program?.tzMinutes ?? 420;
 const local = (iso) => new Date(Date.parse(iso) + tz * 60000); // read with getUTC*
-const dayKey = (iso) => local(iso).toISOString().slice(0, 10);
 const dateText = (iso) => {
   const day = local(iso);
   return ui.t('date.format', { day: day.getUTCDate(), month: ui.list('months')[day.getUTCMonth()], year: day.getUTCFullYear() });
 };
 const timeText = (iso) => local(iso).toISOString().slice(11, 16);
-// `periodTo` is an open end: the campaign's last day is the day of periodTo minus one second.
-const lastDay = (program) => new Date(Date.parse(program.periodTo) - 1000).toISOString();
-// Calendar days in the task's time zone from the day of `now` (the server's time) to the last day: 0 on the last day.
-const daysLeft = (program) => Math.round((Date.parse(dayKey(lastDay(program))) - Date.parse(dayKey(page.now))) / 86400000);
 
 // "Not available" (newbieTask false): the backend has nothing to show this user. The entry points are hidden then, so
 // only a direct link lands here: say so and offer the way back.
@@ -35,17 +30,6 @@ const notAvailable = () => `
     </div>
     <a class="btn btn--primary btn--lg btn--block" href="${ui.href('dashboard.html')}">${ui.t('nb.off.cta')}</a>
   </section>`;
-
-// The campaign: when it runs and how many days are left, or that it ended. A plain line above the tasks, no card.
-function periodLine() {
-  const { program } = page;
-  if (program.ended) {
-    return `<p class="nb-ended t-note num">${ui.icon('info', 'icon--sm')}<span>${ui.t('nb.ended', { date: dateText(lastDay(program)) })}</span></p>`;
-  }
-  const left = daysLeft(program);
-  return `<div class="nb-period"><p class="t-caption c-2 num grow">${ui.t('nb.period', { from: dateText(program.periodFrom), to: dateText(lastDay(program)) })}</p>${
-    badge('yellow', left <= 0 ? ui.t('nb.lastDay') : left === 1 ? ui.t('nb.daysLeft.one') : ui.t('nb.daysLeft', { days: ui.num(left) }))}</div>`;
-}
 
 // One task, in its own card. The mark shows its step (a tick once done); the right side shows what the status asks for: a button to do
 // it, the coins once received, or a status tag. Not eligible and expired tasks are dimmed.
@@ -148,7 +132,6 @@ function render() {
   if (!page.newbieTask) { app.innerHTML = notAvailable(); return; }
   app.innerHTML = `
     ${header}
-    ${periodLine()}
     <div class="nb-tasks">${page.tasks.map(taskRow).join('')}</div>
     ${rulesCard()}
     ${termsOpen && page.program.termsUrl ? termsSheet() : ''}`;
@@ -170,13 +153,12 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && termsOpen) { termsOpen = false; render(); }
 });
 
-// Loading: the dates line and three task cards as grey placeholders.
+// Loading: three task cards as grey placeholders.
 const skeleton = () => {
   const bar = (size) => `<span class="skeleton__bar skeleton__bar--${size}"></span>`;
   const row = `<div class="nb-skeleton-row"><span class="skeleton__dot"></span><div class="grow stack stack--tight">${bar('m')}${bar('l')}</div></div>`;
   return `
     <div class="skeleton" role="status" aria-label="${ui.t('common.loading')}">
-      ${bar('l')}
       <div class="nb-tasks">
         <section class="card skeleton__card">${row}</section>
         <section class="card skeleton__card">${row}</section>
