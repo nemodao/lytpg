@@ -120,8 +120,8 @@ await run('home: guest', 'dashboard.html?state=guest', ['.balance .card-link'], 
   ['loyalty_login_prompt_view', { from: 'balance' }],
   ['loyalty_join_card_view', { source: 'redeem', from: 'balance' }],
 ]);
-await run('home: tier label (highest tier by default)', 'dashboard.html', ['stay', '.balance-tier'], [
-  ['loyalty_tier_badge_click', { tier: 'platinum', target: undefined }],
+await run('home: tier card (highest tier by default)', 'dashboard.html', ['stay', '.tier-card'], [
+  ['loyalty_card_click', { target: 'tier', tier: 'platinum' }],
 ]);
 await run('home: page error', 'dashboard.html?state=error', [], [['loyalty_error_view', { error_scope: 'page' }]]);
 await run('home: tour', 'dashboard.html', [], [

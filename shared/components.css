@@ -674,8 +674,8 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 /* The four tiers as one segmented bar (tierLadder): a grey pill split into four, each segment holding its tier's name;
    the tiers below are filled with the brand, the account's tier is a larger raised block with a soft brand glow that
    stands above and below the bar. Earn's tier sheet and Home's tier card. */
-.tierbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: var(--size-control-sm); align-items: center; height: var(--size-control-sm); margin: var(--spacing-8) 0; padding: 0; list-style: none; border-radius: var(--radius-pill); background: var(--track); }
-.tierbar__step { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); min-width: 0; height: var(--size-control-sm); padding-inline: var(--spacing-2); font: var(--font-role-meta); color: var(--ui-text-secondary); }
+.tierbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: var(--hsb-button-xs-height); align-items: center; height: var(--hsb-button-xs-height); margin: var(--spacing-4) 0; padding: 0; list-style: none; border-radius: var(--radius-pill); background: var(--track); }
+.tierbar__step { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); min-width: 0; height: var(--hsb-button-xs-height); padding-inline: var(--spacing-2); font: var(--font-role-meta); color: var(--ui-text-secondary); }
 .tierbar__step + .tierbar__step { border-left: var(--size-stroke) solid var(--ui-line-soft); }
 .tierbar__step:first-child { border-radius: var(--radius-pill) 0 0 var(--radius-pill); }
 .tierbar__step:last-child { border-radius: 0 var(--radius-pill) var(--radius-pill) 0; }
@@ -684,8 +684,8 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 /* One flat brand fill across the done tiers (a gradient per segment would stripe); the gradient is the current tier's. */
 .tierbar__step--done { background: var(--brand-mark); color: var(--brand-ink); }
 .tierbar__step--current {
-  z-index: 1; height: var(--size-control-lg); margin-inline: calc(var(--spacing-4) * -1); border: 0;
-  color: var(--brand-ink); font: var(--font-role-label-em);
+  z-index: 1; height: var(--size-control-sm); margin-inline: calc(var(--spacing-4) * -1); border: 0;
+  color: var(--brand-ink); font: var(--font-role-small-em);
   /* Only gradients set it off from the flat tiers before it (no 3D): a soft light over the top of the brand gradient,
      and the colour deepening towards its edge all round (a soft inner shade of deeper lime), so its border never melts
      into the done tiers next to it; the brand glow outside. */
@@ -703,11 +703,12 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 }
 .tierbar__step--current + .tierbar__step { border-left: 0; }
 
-/* Home's tier card (tierCard), under the balance: "Your tier" and its name, "Next tier" and its name in the brand colour
-   on the right, then the tier bar. The whole card opens Earn on the account. */
+/* Home's tier card (tierCard), under the balance: one line with "Your tier" and its name, and "Next tier" and its name
+   in the brand colour on the right, then the compact tier bar. The whole card opens Earn on the account. */
 .tier-card { color: var(--ui-text-primary); text-decoration: none; }
 .balance + .tier-card { margin-top: calc(var(--spacing-12) - var(--spacing-section)); } /* one group with the balance */
-.tier-card__head { display: flex; align-items: center; gap: var(--spacing-12); }
-.tier-card__name { font: var(--font-role-section); letter-spacing: var(--letter-spacing-role-section); }
-.tier-card__next { align-items: flex-end; text-align: right; }
+.tier-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--spacing-12); }
+/* "Your tier Standard" and "Next tier VIP" on one line, label then name. */
+.tier-card__item { display: inline-flex; align-items: baseline; gap: var(--spacing-6); min-width: 0; }
+.tier-card__name { font: var(--font-role-label-em); }
 .tier-card__target { font: var(--font-role-label-em); color: var(--ui-text-brand); }

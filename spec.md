@@ -1044,8 +1044,9 @@ text size, by the app's rules (TOKENS §3.4, §12). Layout only: copy, values an
 
 ## 88. Tier card on Home (the user, 27 Nov 2026, new package)
 
-- Under the Coin Balance card, a card with the account's tier: `Your tier` and its name (no mark), on the right
-  `Next tier` and its name in the brand colour (`Top tier` on Platinum), then the four tiers as one segmented bar,
+- Under the Coin Balance card, a card with the account's tier: one line with `Your tier` and its name (no mark), and
+  on the right `Next tier` and its name in the brand colour (`Top tier` on Platinum), then the four tiers as one compact
+  segmented bar (28px, the current tier 36px),
   the same as in Earn's tier sheet (shared `tierLadder`; it replaces the dot stepper there too): each segment holds
   its tier's name; the tiers below are filled with the brand with a tick before the name; the account's tier is a
   larger raised block, rounded on every corner (first and last tier too), with a gradient (a soft light over the
@@ -1056,3 +1057,5 @@ text size, by the app's rules (TOKENS §3.4, §12). Layout only: copy, values an
 - Same account and the same conditions as the tier label on the balance (§55): not for guests, without a trading
   task, once ended, before the first deposit, or when the account is on no tier.
 - Tapping it opens Earn on the account field (`?focus=account`), event `loyalty_card_click` `target=tier` with `tier`.
+- Home's Coin Balance card no longer carries the tier label (the tier card says it); the Coins page keeps its label on
+  the card's top edge.

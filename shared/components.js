@@ -346,10 +346,10 @@ export function tierCard(ui, common) {
   return `
   <a class="card tier-card" href="${href}${href.includes('?') ? '&' : '?'}focus=account" data-track="loyalty_card_click" data-track-target="tier" data-track-tier="${key}">
     <span class="tier-card__head">
-      <span class="grow stack stack--tight"><span class="t-caption c-2">${ui.t('tierCard.current')}</span><span class="tier-card__name">${ui.t(`tier.${key}`)}</span></span>
-      <span class="stack stack--tight tier-card__next">${target
-        ? `<span class="t-caption c-2">${ui.t('tierCard.next')}</span><span class="tier-card__target">${ui.t(`tier.${target.key}`)}</span>`
-        : `<span class="t-caption c-2">${ui.t('tierCard.top')}</span>`}</span>
+      <span class="tier-card__item"><span class="t-caption c-2">${ui.t('tierCard.current')}</span><span class="tier-card__name">${ui.t(`tier.${key}`)}</span></span>
+      ${target
+        ? `<span class="tier-card__item"><span class="t-caption c-2">${ui.t('tierCard.next')}</span><span class="tier-card__target">${ui.t(`tier.${target.key}`)}</span></span>`
+        : `<span class="t-caption c-2">${ui.t('tierCard.top')}</span>`}
     </span>
     ${tierLadder(ui, at)}
   </a>`;
@@ -381,7 +381,9 @@ export function watchAccountTags(root) {
 export function balanceBlock(ui, common, { href = '', card = false, history = '' } = {}) {
   const { available, expiring } = common.balance;
   if (expiring) trackView('loyalty_expiring_notice_view');
-  const tier = balanceTier(ui, common, card);
+  // The tier label hangs on the Coins card's top edge only; Home shows the tier in its own card under the balance
+  // (tierCard, 27 Nov 2026).
+  const tier = card ? balanceTier(ui, common, true) : '';
   return `
   <section class="balance card ${card ? 'card--soft' : ''}" data-tour="balance">
     ${card ? tier : ''}
@@ -391,7 +393,7 @@ export function balanceBlock(ui, common, { href = '', card = false, history = ''
     <div class="balance-row">
       ${coin('coin--lg')}
       <div class="grow">
-        <p class="balance-label"><span>${ui.t('balance.title')}</span>${card ? '' : tier}</p>
+        <p class="balance-label"><span>${ui.t('balance.title')}</span></p>
         <p class="balance-number num">${ui.num(available)}</p>
       </div>
       <div class="balance-side">
