@@ -1041,3 +1041,13 @@ text size, by the app's rules (TOKENS §3.4, §12). Layout only: copy, values an
   not send `activateTime` reads every account as funded.
 - Released on its own: on PRD on Saturday 28 Nov 2026; later fixes wait for the following weekend (the user).
 
+
+## 88. Tier card on Home (the user, 27 Nov 2026, new package)
+
+- Under the Coin Balance card, a card with the account's tier: its mark in the tier's tint, `Your tier` and its name,
+  on the right `Next tier` and its name in the brand colour (`Top tier` on Platinum), then the four tiers as the same
+  stepper as Earn's tier sheet (shared `tierLadder`). The next tier follows the same rule as Earn (§76, shared
+  `targetTier`: the highest tier the lifetime deposit already reaches, else the next).
+- Same account and the same conditions as the tier label on the balance (§55): not for guests, without a trading
+  task, once ended, before the first deposit, or when the account is on no tier.
+- Tapping it opens Earn on the account field (`?focus=account`), event `loyalty_card_click` `target=tier` with `tier`.

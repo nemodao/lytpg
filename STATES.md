@@ -36,6 +36,10 @@ File: `mock/dashboard.json` · page: `pages/dashboard.html`
 | Rewards grid | `big-prices` ("Big prices") | Some rewards cost a lot of coins (99,999 to 12,500,000). When one price and its Redeem do not fit on one row (about 6 digits and up), Redeem moves under the price, at the right, on every card of the grid; the number is never cut. | `page.rewards = [9 items]` |
 | Daily check-in (future) | `check-in` | Shows the daily check-in card (future feature, not launched). | `page.checkIn.enabled = true` |
 | Redemption mode | `plan-b` ("Plan B: Reward Store") · shared | Plan B (spec §59, §61): Redeem opens the in-webview Reward Store and a reward card opens that reward's page, for everyone; the recent activity shows coin entries only. Off: Redeem goes to Tada (users who need KYC or a deposit get the How to start sheet). | `common.rewardStore = true` |
+| Account tier (the tier card under the balance) | `tier-micro` ("Tier: Micro") | Micro, $50 deposited: the card reads Your tier Micro, Next tier Standard. | `common.accounts = [1 items]` |
+| Account tier (the tier card under the balance) | `tier-standard` ("Tier: Standard") | Standard, $450 deposited: Your tier Standard, Next tier VIP (as in the reference). | `common.accounts = [1 items]` |
+| Account tier (the tier card under the balance) | `tier-reached` ("Tier: deposit reached") | Still VIP with $5,200 deposited (past Platinum): Next tier Platinum, as Earn (spec §76). | `common.accounts = [1 items]` |
+| Account tier (the tier card under the balance) | `tier-unknown` ("Tier: unknown group") | MT5 group not one of the four tiers: no tier card (and no tier label on the balance). | `common.accounts = [1 items]` |
 
 ## Daily Trading (Earn tab)
 

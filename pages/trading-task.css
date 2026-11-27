@@ -224,22 +224,6 @@
 /* Tier sheet. Its parts keep their height: the sheet scrolls as a whole (the table would otherwise shrink, since it
    scrolls sideways). */
 .sheet--upgrade > * { flex-shrink: 0; }
-/* The four tiers as a stepper (7.10): the tiers below are filled green, the account's tier takes the brand fill and the
-   only tick (spec §51), later ones are grey. */
-.ladder { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; --dot: var(--size-icon-lg); --gap: var(--spacing-6); }
-.ladder__step { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-6); font: var(--font-role-meta); color: var(--ui-text-secondary); }
-/* Each connector runs from the previous dot's edge to this dot's edge (with a small gap), never behind a dot. */
-.ladder__step + .ladder__step::before {
-  content: ''; position: absolute; top: calc(var(--dot) / 2 - var(--spacing-2) / 2); height: var(--spacing-2); border-radius: var(--radius-pill);
-  left: calc(-50% + var(--dot) / 2 + var(--gap)); right: calc(50% + var(--dot) / 2 + var(--gap)); background: var(--track);
-}
-.ladder__step--done + .ladder__step::before { background: var(--accent-success); }
-.ladder__dot { display: grid; place-items: center; width: var(--dot); height: var(--dot); border-radius: var(--radius-pill); background: var(--control-fill); color: var(--color-neutral-0); }
-.ladder__dot .icon { width: var(--size-tick); height: var(--size-tick); stroke-width: 2.6; }
-.ladder__step--done .ladder__dot { background: var(--accent-success); }
-.ladder__step--current .ladder__dot { background: var(--brand-mark); color: var(--on-brand); }
-.ladder__step--current { font: var(--font-role-meta-em); color: var(--ui-text-primary); }
-.ladder__step--done { color: var(--ui-text-green); }
 
 /* Lifetime deposit against the next tier's threshold. */
 .upgrade-progress { display: flex; flex-direction: column; gap: var(--spacing-8); padding: var(--spacing-12); border-radius: var(--radius-box); background: var(--sunk-inset); }

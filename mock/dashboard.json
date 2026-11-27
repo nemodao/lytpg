@@ -104,6 +104,27 @@
       "descriptions": {
         "plan-b": "Plan B (spec §59, §61): Redeem opens the in-webview Reward Store and a reward card opens that reward's page, for everyone; the recent activity shows coin entries only. Off: Redeem goes to Tada (users who need KYC or a deposit get the How to start sheet)."
       }
+    },
+    {
+      "title": "Account tier (the tier card under the balance)",
+      "states": [
+        "tier-micro",
+        "tier-standard",
+        "tier-reached",
+        "tier-unknown"
+      ],
+      "labels": {
+        "tier-micro": "Tier: Micro",
+        "tier-standard": "Tier: Standard",
+        "tier-reached": "Tier: deposit reached",
+        "tier-unknown": "Tier: unknown group"
+      },
+      "descriptions": {
+        "tier-micro": "Micro, $50 deposited: the card reads Your tier Micro, Next tier Standard.",
+        "tier-standard": "Standard, $450 deposited: Your tier Standard, Next tier VIP (as in the reference).",
+        "tier-reached": "Still VIP with $5,200 deposited (past Platinum): Next tier Platinum, as Earn (spec §76).",
+        "tier-unknown": "MT5 group not one of the four tiers: no tier card (and no tier label on the balance)."
+      }
     }
   ],
   "default": {
@@ -377,6 +398,182 @@
         "balance": {
           "available": 9876543210
         }
+      }
+    },
+    "tier-micro": {
+      "common": {
+        "accounts": [
+          {
+            "id": "50000234",
+            "eligible": true,
+            "group": "Direct\\Mini400",
+            "lifetimeDeposit": 50,
+            "rates": [
+              {
+                "type": "symbol_group",
+                "value": "metal",
+                "ptsPerLot": 70
+              },
+              {
+                "type": "symbol_group",
+                "value": "index",
+                "ptsPerLot": 60
+              },
+              {
+                "type": "symbol_group",
+                "value": "energy",
+                "ptsPerLot": 55
+              },
+              {
+                "type": "symbol_group",
+                "value": "forex",
+                "ptsPerLot": 50
+              },
+              {
+                "type": "symbol_group",
+                "value": "stocks",
+                "ptsPerLot": 45
+              },
+              {
+                "type": "any",
+                "value": "other",
+                "ptsPerLot": 40
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tier-standard": {
+      "common": {
+        "accounts": [
+          {
+            "id": "50000234",
+            "eligible": true,
+            "group": "Direct\\Mini10",
+            "lifetimeDeposit": 450,
+            "rates": [
+              {
+                "type": "symbol_group",
+                "value": "metal",
+                "ptsPerLot": 85
+              },
+              {
+                "type": "symbol_group",
+                "value": "index",
+                "ptsPerLot": 75
+              },
+              {
+                "type": "symbol_group",
+                "value": "energy",
+                "ptsPerLot": 70
+              },
+              {
+                "type": "symbol_group",
+                "value": "forex",
+                "ptsPerLot": 65
+              },
+              {
+                "type": "symbol_group",
+                "value": "stocks",
+                "ptsPerLot": 60
+              },
+              {
+                "type": "any",
+                "value": "other",
+                "ptsPerLot": 55
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tier-reached": {
+      "common": {
+        "accounts": [
+          {
+            "id": "50000234",
+            "eligible": true,
+            "group": "Direct\\VIP1",
+            "lifetimeDeposit": 5200,
+            "rates": [
+              {
+                "type": "symbol_group",
+                "value": "metal",
+                "ptsPerLot": 100
+              },
+              {
+                "type": "symbol_group",
+                "value": "index",
+                "ptsPerLot": 90
+              },
+              {
+                "type": "symbol_group",
+                "value": "energy",
+                "ptsPerLot": 85
+              },
+              {
+                "type": "symbol_group",
+                "value": "forex",
+                "ptsPerLot": 80
+              },
+              {
+                "type": "symbol_group",
+                "value": "stocks",
+                "ptsPerLot": 75
+              },
+              {
+                "type": "any",
+                "value": "other",
+                "ptsPerLot": 70
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tier-unknown": {
+      "common": {
+        "accounts": [
+          {
+            "id": "50000234",
+            "eligible": true,
+            "group": "1F\\Direct\\Mini10",
+            "lifetimeDeposit": 800,
+            "rates": [
+              {
+                "type": "symbol_group",
+                "value": "metal",
+                "ptsPerLot": 100
+              },
+              {
+                "type": "symbol_group",
+                "value": "index",
+                "ptsPerLot": 90
+              },
+              {
+                "type": "symbol_group",
+                "value": "energy",
+                "ptsPerLot": 85
+              },
+              {
+                "type": "symbol_group",
+                "value": "forex",
+                "ptsPerLot": 80
+              },
+              {
+                "type": "symbol_group",
+                "value": "stocks",
+                "ptsPerLot": 75
+              },
+              {
+                "type": "any",
+                "value": "other",
+                "ptsPerLot": 70
+              }
+            ]
+          }
+        ]
       }
     }
   }

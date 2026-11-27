@@ -4,8 +4,8 @@ import { mountNav } from '../shared/nav.js';
 import { createActivityFeed } from '../shared/activity-feed.js';
 import { createDateFilter } from '../shared/date-filter.js';
 import { initTracking, trackView } from '../shared/tracking.js';
-import { TIERS, chosenAccountId, rememberAccount, sameGroup } from '../shared/tiers.js';
-import { appHeader, badge, coin, joinPanel, mountTabs, notice, rateRangeLine, rulesList, showStatus, waitChip, watchAccountTags } from '../shared/components.js';
+import { TIERS, chosenAccountId, rememberAccount, sameGroup, targetTier } from '../shared/tiers.js';
+import { appHeader, badge, coin, joinPanel, mountTabs, notice, rateRangeLine, rulesList, showStatus, tierLadder, waitChip, watchAccountTags } from '../shared/components.js';
 import { tokMs, tokNum } from '../shared/tokens.js';
 
 const { common, page, ui } = await load('trading-task');
@@ -74,12 +74,8 @@ const inactive = (item) => item.eligible && item.active === false;
 const tiers = TIERS.map((tier) => ({ ...tier, rates: (common.tiers ?? []).find((item) => sameGroup(item.group, tier.group))?.rates ?? null }));
 const tierAt = (item) => tiers.findIndex((tier) => sameGroup(item.group, tier.group));
 const tierName = (tier) => ui.t(`tier.${tier.key}`);
-// The tier the way up points to (spec §76): the highest tier above the account's that its lifetime deposit already
-// reaches (its group has not been changed yet), else the next one. Null on the top tier. Events keep the next tier.
-const targetTier = (item, at) => {
-  const above = tiers.slice(at + 1);
-  return above.filter((tier) => item.lifetimeDeposit != null && item.lifetimeDeposit >= tier.minDeposit).pop() ?? above[0] ?? null;
-};
+// The tier the way up points to (spec §76): targetTier in shared/tiers.js, given this page's tiers (with their rates).
+// Events keep the next tier.
 // Right after the account number, for eligible accounts only.
 const tierBadge = (item) => (item.eligible && tierAt(item) >= 0
   ? `<span class="badge tier tier--${tiers[tierAt(item)].key}">${tierName(tiers[tierAt(item)])}</span>`
@@ -229,7 +225,7 @@ function upgradeRow(item) {
   const at = tierAt(item);
   if (at < 0 || ended) return '';
   const next = tiers[at + 1];
-  const target = targetTier(item, at);
+  const target = targetTier(item, at, tiers);
   const title = next ? ui.t('upgrade.row.title') : ui.t('upgrade.row.topTitle', { tier: tierName(tiers[at]) });
   const body = !next ? ui.t('upgrade.row.topBody')
     : target.rates ? ui.t('upgrade.row.body', { tier: tierName(target), max: ui.num(maxRate(target.rates)) })
@@ -282,11 +278,7 @@ function upgradeSheet() {
   const item = account(selectedId);
   const at = tierAt(item);
   const next = tiers[at + 1];
-  const target = next ? targetTier(item, at) : null;
-  const ladder = tiers.map((tier, index) => {
-    const state = index < at ? 'done' : index === at ? 'current' : 'later';
-    return `<li class="ladder__step ladder__step--${state}"${state === 'current' ? ' aria-current="step"' : ''}><span class="ladder__dot">${state === 'current' ? ui.icon('check', 'icon--sm') : ''}</span><span class="ladder__name">${tierName(tier)}</span></li>`;
-  }).join('');
+  const target = next ? targetTier(item, at, tiers) : null;
   const table = tierTable(tiers[at].key);
   let body;
   if (next) {
@@ -326,7 +318,7 @@ function upgradeSheet() {
           </div>
         </div>
         <p class="t-label num">${ui.t('upgrade.account', { account: item.id })}</p>
-        <ol class="ladder">${ladder}</ol>
+        ${tierLadder(ui, at)}
         ${body}
       </div>
     </div>`;

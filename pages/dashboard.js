@@ -5,7 +5,7 @@ import { mountNav } from '../shared/nav.js';
 import { mountTour } from '../shared/tour.js';
 import { createActivityFeed } from '../shared/activity-feed.js';
 import { initTracking, priceRange, trackView } from '../shared/tracking.js';
-import { appHeader, balanceBlock, coin, mountJoinSheet, mountStoreLinks, redeemAttrs, showStatus, tourButton } from '../shared/components.js';
+import { appHeader, balanceBlock, coin, mountJoinSheet, tierCard, mountStoreLinks, redeemAttrs, showStatus, tourButton } from '../shared/components.js';
 import { refit } from '../shared/fit.js';
 
 const { common, page, ui } = await load('dashboard');
@@ -150,6 +150,7 @@ if (showStatus(ui, common, app, header, 'page', homeSkeleton)) {
   app.innerHTML = `
     ${header}
     ${balanceBlock(ui, common, { href: balanceHref })}
+    ${tierCard(ui, common)}
     ${checkInCard()}
     ${feed.html()}
     ${rewards.length ? `

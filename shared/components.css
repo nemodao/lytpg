@@ -670,3 +670,30 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 .tour__pop--gift { width: var(--size-icon-lg); height: var(--size-icon-lg); }
 .tour__pop--plus { width: auto; height: auto; font: var(--font-medium-semibold); color: var(--ui-text-green); }
 @keyframes tour-pop { 0% { opacity: 0; transform: translateY(var(--spacing-8)) scale(0.6); } 25% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(calc(var(--spacing-32) * -1)) scale(1); } }
+
+/* The four tiers as a stepper (7.10, tierLadder): the tiers below are filled green, the account's tier takes the brand
+   fill and the only tick (spec §51), later ones are grey. Earn's tier sheet and Home's tier card. */
+.ladder { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; --dot: var(--size-icon-lg); --gap: var(--spacing-6); }
+.ladder__step { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-6); font: var(--font-role-meta); color: var(--ui-text-secondary); }
+/* Each connector runs from the previous dot's edge to this dot's edge (with a small gap), never behind a dot. */
+.ladder__step + .ladder__step::before {
+  content: ''; position: absolute; top: calc(var(--dot) / 2 - var(--spacing-2) / 2); height: var(--spacing-2); border-radius: var(--radius-pill);
+  left: calc(-50% + var(--dot) / 2 + var(--gap)); right: calc(50% + var(--dot) / 2 + var(--gap)); background: var(--track);
+}
+.ladder__step--done + .ladder__step::before { background: var(--accent-success); }
+.ladder__dot { display: grid; place-items: center; width: var(--dot); height: var(--dot); border-radius: var(--radius-pill); background: var(--control-fill); color: var(--color-neutral-0); }
+.ladder__dot .icon { width: var(--size-tick); height: var(--size-tick); stroke-width: 2.6; }
+.ladder__step--done .ladder__dot { background: var(--accent-success); }
+.ladder__step--current .ladder__dot { background: var(--brand-mark); color: var(--on-brand); }
+.ladder__step--current { font: var(--font-role-meta-em); color: var(--ui-text-primary); }
+.ladder__step--done { color: var(--ui-text-green); }
+
+/* Home's tier card (tierCard), under the balance: the tier's mark in its tint, "Your tier" and its name, "Next tier" and
+   its name in the brand colour on the right, then the ladder. The whole card opens Earn on the account. */
+.tier-card { color: var(--ui-text-primary); text-decoration: none; }
+.balance + .tier-card { margin-top: calc(var(--spacing-12) - var(--spacing-section)); } /* one group with the balance */
+.tier-card__head { display: flex; align-items: center; gap: var(--spacing-12); }
+.tier-card__mark { flex: none; display: grid; place-items: center; width: var(--size-avatar); height: var(--size-avatar); border-radius: var(--radius-pill); }
+.tier-card__name { font: var(--font-role-section); letter-spacing: var(--letter-spacing-role-section); }
+.tier-card__next { align-items: flex-end; text-align: right; }
+.tier-card__target { font: var(--font-role-label-em); color: var(--ui-text-brand); }

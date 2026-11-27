@@ -1,5 +1,5 @@
 import { track, trackView } from './tracking.js';
-import { TIERS, chosenAccountId, tierIndex } from './tiers.js';
+import { TIERS, chosenAccountId, targetTier, tierIndex } from './tiers.js';
 import './bubble.js';
 import './sheet.js';
 import './rim.js';
@@ -318,6 +318,42 @@ export function rulesList(ui, common) {
 // tiers. Tapping it opens Earn on the account field (?focus=account).
 // `edge` (Coins, where the balance sits in a card): the badge hangs on the card's top edge instead, its middle on the
 // border, on the left above the coin; the line next to the label is too short there on a 375px screen.
+// The four tiers as a stepper (spec §51, TOKENS 7.10), the account's tier at `at`: the tiers below are done (green),
+// its own takes the brand fill and the only tick, later ones are grey. Earn's tier sheet and Home's tier card.
+export function tierLadder(ui, at) {
+  const steps = TIERS.map((tier, index) => {
+    const state = index < at ? 'done' : index === at ? 'current' : 'later';
+    return `<li class="ladder__step ladder__step--${state}"${state === 'current' ? ' aria-current="step"' : ''}><span class="ladder__dot">${state === 'current' ? ui.icon('check', 'icon--sm') : ''}</span><span class="ladder__name">${ui.t(`tier.${tier.key}`)}</span></li>`;
+  }).join('');
+  return `<ol class="ladder">${steps}</ol>`;
+}
+
+// Home's tier card, under the balance (the user, 27 Nov 2026): the account's tier and the next one (targetTier, as on
+// Earn), then the four tiers (tierLadder). Same account and same conditions as the tier label on the balance
+// (balanceTier): none for guests, without a trading task, once ended, before the first deposit, or when the account
+// is on no tier. Opens Earn on the account field, like that label.
+export function tierCard(ui, common) {
+  const { accounts = [], program } = common;
+  if (common.guest || program.tradingTask === false || program.ended || program.joinRequirement) return '';
+  const item = accounts.find((account) => account.id === chosenAccountId(accounts, common.selectedAccountId));
+  const at = tierIndex(item);
+  if (at < 0) return '';
+  const { key } = TIERS[at];
+  const target = targetTier(item, at);
+  const href = ui.href('trading-task.html');
+  return `
+  <a class="card tier-card" href="${href}${href.includes('?') ? '&' : '?'}focus=account" data-track="loyalty_card_click" data-track-target="tier" data-track-tier="${key}">
+    <span class="tier-card__head">
+      <span class="tier-card__mark tier--${key}">${ui.icon('trophy')}</span>
+      <span class="grow stack stack--tight"><span class="t-caption c-2">${ui.t('tierCard.current')}</span><span class="tier-card__name">${ui.t(`tier.${key}`)}</span></span>
+      <span class="stack stack--tight tier-card__next">${target
+        ? `<span class="t-caption c-2">${ui.t('tierCard.next')}</span><span class="tier-card__target">${ui.t(`tier.${target.key}`)}</span>`
+        : `<span class="t-caption c-2">${ui.t('tierCard.top')}</span>`}</span>
+    </span>
+    ${tierLadder(ui, at)}
+  </a>`;
+}
+
 function balanceTier(ui, common, edge = false) {
   const { accounts = [], program } = common;
   if (common.guest || program.tradingTask === false || program.ended || program.joinRequirement) return '';

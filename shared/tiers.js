@@ -14,6 +14,14 @@ export const sameGroup = (a, b) => String(a ?? '').toLowerCase() === String(b ??
 // An account's place among TIERS (0 = Micro … 3 = Platinum); -1 when it is not eligible or not on one of the four.
 export const tierIndex = (item) => (item?.eligible ? TIERS.findIndex((tier) => sameGroup(item.group, tier.group)) : -1);
 
+// The tier the way up points to (spec §76): the highest tier above `at` that the account's lifetime deposit already
+// reaches (its group has not been changed yet), else the next one. Null on the top tier. Earn's upgrade row and tier
+// sheet and Home's tier card use it. `tiers` defaults to TIERS (Earn passes its copy, which adds the rates).
+export const targetTier = (item, at, tiers = TIERS) => {
+  const above = tiers.slice(at + 1);
+  return above.filter((tier) => item.lifetimeDeposit != null && item.lifetimeDeposit >= tier.minDeposit).pop() ?? above[0] ?? null;
+};
+
 // The user's tier for analytics (user property `loyalty_tier`, TRACKING.md): a tier belongs to one trading account,
 // so a user with several takes the highest tier among their eligible accounts; 'none' when no eligible account is on
 // one of the four tiers.
