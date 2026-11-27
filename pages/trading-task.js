@@ -448,7 +448,7 @@ function render() {
       ${ended ? '' : giftField()}
       <div class="today-cup-wrap">
         ${ended ? '' : '<span class="hero-glow" aria-hidden="true"></span>'}
-        <img class="today-cup" src="../assets/images/earn/trade-box.webp" alt="">
+        <img class="today-cup" src="../assets/images/earn/trade-kv.webp" alt="">
       </div>
     </div>
     ${ended ? endedCard() : `${progressCard()}${feed.html()}${accountsCard()}${infoCard()}`}
@@ -596,7 +596,7 @@ const earnSkeleton = `
       <div class="text-btn">${bar('s')}</div>
     </section>
   </div>`;
-const cup = '<div class="today-cup-wrap"><img class="today-cup" src="../assets/images/earn/trade-box.webp" alt=""></div>';
+const cup = '<div class="today-cup-wrap"><img class="today-cup" src="../assets/images/earn/trade-kv.webp" alt=""></div>';
 // While the night sky is under the header, the pill and title stay on the sky, and the fade behind them takes the
 // sky's colour, turning into the page's as the sky's edge passes under it. The pill turns as soon as the card's top
 // reaches its middle: the card is in the page's colour, so a sky pill over it would be a dark blob in light mode.

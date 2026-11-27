@@ -85,7 +85,7 @@ const earnCard = () => {
 // Earn shows with a trading task, Missions while the user has missions (`common.missions`); no island without either.
 function earnLinks() {
   const links = [
-    hasTask && ['trade', 'trading-task.html', 'earn/trade-box-icon.webp', 'earn.tab.trade'],
+    hasTask && ['trade', 'trading-task.html', 'earn/trade-kv-icon.webp', 'earn.tab.trade'],
     common.missions && ['missions', 'newbie.html', 'newbie/vault.webp', 'earn.tab.missions'],
   ].filter(Boolean);
   if (!links.length) return '';
