@@ -90,9 +90,8 @@ function lines(task) {
   }
   return [];
 }
-// The task's picture on the left. PLACEHOLDER: line icons until the 3D art (assets/images/newbie/<event>.webp) arrives.
-const ART_PLACEHOLDER = { signup: 'star', kyc: 'lock', ftd: 'ewallet' };
-const art = (task) => `<span class="nb-task__art nb-task__art--placeholder">${ui.icon(ART_PLACEHOLDER[task.event])}</span>`;
+// The task's picture on the left: 3D art, one per event (assets/images/newbie/<event>.webp).
+const art = (task) => `<img class="nb-task__art" src="../assets/images/newbie/${task.event}.webp" alt="">`;
 const taskRow = (task) => {
   const dim = task.status === 'not_eligible' || task.status === 'expired';
   const next = task === nextTask();

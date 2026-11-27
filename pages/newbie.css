@@ -7,8 +7,6 @@
 /* One task per card: picture, name and lines, reward box. */
 .nb-task { flex-direction: row; align-items: center; gap: var(--spacing-12); }
 .nb-task__art { flex: none; width: var(--size-avatar); height: var(--size-avatar); object-fit: contain; }
-/* PLACEHOLDER until the 3D art arrives. */
-.nb-task__art--placeholder { display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--ui-surface-soft); color: var(--ui-icon-secondary); }
 .nb-task__text { min-width: 0; }
 /* The reward box: a card inside the card, a neutral shade off the card's own surface (not brand). Same width on
    every task so the boxes line up. */
