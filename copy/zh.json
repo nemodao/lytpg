@@ -91,7 +91,6 @@
   "rule.max": "每天最多可得 **{points} 金币**。",
   "tt.history": "记录",
   "tt.terms": "条款与条件",
-  "tt.terms.loading": "加载中…",
   "common.close": "关闭",
   "common.retry": "重试",
   "common.loading": "加载中",

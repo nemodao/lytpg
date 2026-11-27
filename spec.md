@@ -1041,3 +1041,29 @@ text size, by the app's rules (TOKENS §3.4, §12). Layout only: copy, values an
   not send `activateTime` reads every account as funded.
 - Released on its own: on PRD on Saturday 28 Nov 2026; later fixes wait for the following weekend (the user).
 
+
+## 88. Terms & Conditions opens in the app's own webview (the user, 27 Nov 2026)
+
+- Overrides the bottom sheet of §40 and §48. `Terms & Conditions` (Earn, under How it works; Missions, under the
+  rules) opens the document at `program.termsUrl` in the app's own in-app webview, as an e-voucher's link does (intent
+  `terms` with the address). This is how the app already works (the developer's build); the page has no sheet, no
+  frame and no PDF viewer for it.
+- Event unchanged: `loyalty_terms_open`, now on Missions too. `termsUrl` null or missing still hides the button.
+
+## 89. Missions and Earn's tabs (the user, 27 Nov 2026)
+
+- **Missions page** (Newbie spec, Story 9; approved as a whole on 27 Nov): the vault banner (what the missions are
+  worth; all done: what was unlocked; ended: that they are over; guests see the running text), one card per task (3D
+  art, name, received / use-by lines when done, a neutral reward box on the right with the coins over the button or
+  the status), a finger on the next task to do (never sign-up), how long the coins last and `Terms & Conditions`
+  (§88). No campaign dates or days left.
+- **Earn's tabs:** `Trade to Earn | Missions` is the header of Earn and of Missions while the user has missions
+  (`common.missions`, from newbieTask/get); without missions Earn keeps its title.
+- **First deposit decides the landing tab:** no first deposit yet (`program.joinRequirement` not none, guests too):
+  HOT on Missions, and Earn opens on Missions; after it: HOT on Trade to Earn, and Earn opens on it.
+- **One rule for "go to Earn":** the bottom bar's Earn, Home's `Earn more coins` card and the reward page's
+  `Earn more` all land where that rule says (shared/components.js `earnFile`). Links to one tab on purpose (Home's
+  shortcuts, the tabs, the tier label) name their page.
+- **Home:** a shortcuts island above `Redeem coins for rewards`: `Trade to Earn` (the trading terminal art) and
+  `Missions` (the vault), small cards straight on the page; each shows only when its page applies.
+- **Earn hero:** the trading terminal art replaces the cup; the HOT badge beside it is gone.

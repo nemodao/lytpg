@@ -44,7 +44,6 @@ const giftField = () => `<div class="hero-gifts" aria-hidden="true">${GIFTS.map(
 // PREVIEW ONLY: `previewAccountId` lets a state show one account in particular.
 let selectedId = chosenAccountId(common.accounts, page.selectedAccountId, page.previewAccountId);
 let sheetOpen = false;
-let termsOpen = false; // Terms & Conditions sheet
 let upgradeOpen = false; // tier sheet (spec §51)
 let nudged = false; // the join button's nudge plays on the first render only
 // Rules and history share one card, switched by tabs; rules show first (spec §15).
@@ -395,32 +394,13 @@ function infoCard() {
     </section>`;
 }
 
-// Terms & Conditions (spec §40): a text button after the rules opens the document in a bottom sheet.
-// API: `program.termsUrl` (new field) is the document's address, served by the backend; null or missing hides the
-// button. The document is a PDF (decided, spec §40). Check it in the real app: an in-app webview may not display a PDF
-// inside an iframe (Android shows nothing). If so, draw it with a PDF viewer library inside `.doc`, or have the app
-// open the PDF in its own viewer when the button is tapped.
+// Terms & Conditions (spec §40, §88): a text button after the rules. The app opens the document (a PDF) in its own
+// in-app webview, as it opens an e-voucher's link (intent `terms` with `data-url`); no sheet here.
+// API: `program.termsUrl` is the document's address, served by the backend; null or missing hides the button.
 const termsButton = () =>
   program.termsUrl
-    ? `<button class="text-btn" type="button" data-action="open-terms" aria-haspopup="dialog" data-track="loyalty_terms_open">${ui.t('tt.terms')}${ui.icon('right', 'icon--sm')}</button>`
+    ? `<button class="text-btn" type="button" data-intent="terms" data-url="${ui.esc(program.termsUrl)}" data-track="loyalty_terms_open">${ui.t('tt.terms')}${ui.icon('right', 'icon--sm')}</button>`
     : '';
-
-function termsSheet() {
-  return `
-    <div class="scrim" data-action="close-sheet">
-      <div class="sheet sheet--doc" role="dialog" aria-modal="true" aria-label="${ui.t('tt.terms')}">
-        <span class="sheet__grab"></span>
-        <div class="sheet__head">
-          <h2 class="t-title-s grow">${ui.t('tt.terms')}</h2>
-          <button class="header-action" type="button" data-action="close-terms" aria-label="${ui.t('common.close')}">${ui.icon('close')}</button>
-        </div>
-        <div class="doc" data-theme="light" data-mode="light">
-          <p class="doc__loading t-body c-3">${ui.t('tt.terms.loading')}</p>
-          <iframe class="doc__frame" src="${ui.esc(program.termsUrl)}" title="${ui.t('tt.terms')}"></iframe>
-        </div>
-      </div>
-    </div>`;
-}
 
 function sheet() {
   // Eligible accounts first (spec §4.3).
@@ -453,7 +433,6 @@ function render() {
     </div>
     ${ended ? endedCard() : `${progressCard()}${feed.html()}${accountsCard()}${infoCard()}`}
     ${sheetOpen ? sheet() : ''}
-    ${termsOpen ? termsSheet() : ''}
     ${upgradeOpen ? upgradeSheet() : ''}
     ${historyFilter.sheet()}`;
   feed.start(app);
@@ -482,8 +461,6 @@ app.addEventListener('click', (event) => {
   const action = target.dataset.action;
   if (historyFilter.handle(target, event)) { render(); return; }
   if (action === 'open-sheet') sheetOpen = true;
-  else if (action === 'open-terms') termsOpen = true;
-  else if (action === 'close-terms') termsOpen = false;
   else if (action === 'open-upgrade') upgradeOpen = true;
   else if (action === 'close-upgrade') upgradeOpen = false;
   else if (action === 'tab') tab = target.dataset.tab;
@@ -491,7 +468,6 @@ app.addEventListener('click', (event) => {
   else if (action === 'close-sheet') {
     if (event.target !== target) return; // taps inside the sheet do not close it
     sheetOpen = false;
-    termsOpen = false;
     upgradeOpen = false;
   } else return;
   render();
@@ -559,7 +535,7 @@ function watchHeroTouch() {
 watchHeroTouch();
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && (sheetOpen || termsOpen || upgradeOpen || historyFilter.isOpen())) { sheetOpen = false; termsOpen = false; upgradeOpen = false; historyFilter.close(); render(); }
+  if (event.key === 'Escape' && (sheetOpen || upgradeOpen || historyFilter.isOpen())) { sheetOpen = false; upgradeOpen = false; historyFilter.close(); render(); }
 });
 
 // Loading or failed to load: the header on its sky and a placeholder, nothing else (spec §44).

@@ -72,7 +72,7 @@ Never sent: trading account numbers, exact balances, names, any personal data.
 | `loyalty_tier_badge_click` | The tier label on the balance card is tapped (Home: next to "Coin Balance"; Coins: on the card's top edge) (goes to Earn, scrolled to the account field) | `tier`: `micro` \| `standard` \| `vip` \| `platinum` (the tier shown: the account chosen for the session, spec §55) | `balanceBlock` in `shared/components.js` |
 | `loyalty_upgrade_row_view` | The upgrade row under the account field on Earn is shown, once per page load for each tier (it changes with the selected account) | `tier`, `next_tier`: as below | `pages/trading-task.js` |
 | `loyalty_upgrade_open` | The upgrade row under the account field on Earn is tapped (opens the tier sheet) | `tier`: `micro` \| `standard` \| `vip` \| `platinum` (the selected account's); `next_tier`: the next one, or `none` on Platinum | `pages/trading-task.js` |
-| `loyalty_terms_open` | `Terms & Conditions` is tapped | | `pages/trading-task.js` |
+| `loyalty_terms_open` | `Terms & Conditions` is tapped (Earn, Missions; the app opens the document in its own webview) | | `pages/trading-task.js`, `pages/newbie.js` |
 | `loyalty_daily_cap_view` | The "reached today's maximum" message is shown | | `pages/trading-task.js` |
 
 ### D. Guided tour

@@ -133,9 +133,10 @@ const taskRow = (task) => {
 function rulesCard() {
   const { program } = page;
   const expiry = program.expiryDays ? `<p class="t-note c-2">${ui.md('nb.rule.expiry', { days: ui.num(program.expiryDays) })}</p>` : '';
-  // API: `program.termsUrl` null hides the button. The button opens the document in a bottom sheet, as on Earn.
+  // API: `program.termsUrl` null hides the button. As on Earn (spec §88), the app opens the document in its own in-app
+  // webview (intent `terms` with `data-url`).
   const terms = program.termsUrl
-    ? `<button class="text-btn" type="button" data-action="open-terms" aria-haspopup="dialog">${ui.t('tt.terms')}${ui.icon('right', 'icon--sm')}</button>`
+    ? `<button class="text-btn" type="button" data-intent="terms" data-url="${ui.esc(program.termsUrl)}" data-track="loyalty_terms_open">${ui.t('tt.terms')}${ui.icon('right', 'icon--sm')}</button>`
     : '';
   if (!expiry && !terms) return '';
   return `
@@ -145,24 +146,6 @@ function rulesCard() {
     </section>`;
 }
 
-// Terms & Conditions sheet, like Earn's but with no close button: a tap outside or a drag down closes it. The document
-// (a PDF) sits in a frame. Check in the real app that its webview
-// shows a PDF inside an iframe (Earn has the same note, spec §40).
-let termsOpen = false;
-const termsSheet = () => `
-  <div class="scrim" data-action="close-sheet">
-    <div class="sheet sheet--doc" role="dialog" aria-modal="true" aria-label="${ui.t('tt.terms')}">
-      <span class="sheet__grab"></span>
-      <div class="sheet__head">
-        <h2 class="t-title-s grow">${ui.t('tt.terms')}</h2>
-      </div>
-      <div class="doc" data-theme="light" data-mode="light">
-        <p class="doc__loading t-body c-3">${ui.t('tt.terms.loading')}</p>
-        <iframe class="doc__frame" src="${ui.esc(page.program.termsUrl)}" title="${ui.t('tt.terms')}"></iframe>
-      </div>
-    </div>
-  </div>`;
-
 function render() {
   if (showStatus(ui, common, app, header, 'page', skeleton())) { mountTabs(app.querySelector('.earn-tabs')); return; }
   if (!page.newbieTask) { app.innerHTML = notAvailable(); mountTabs(app.querySelector('.earn-tabs')); return; }
@@ -170,26 +153,11 @@ function render() {
     ${header}
     ${hero()}
     <div class="nb-tasks">${page.tasks.map(taskRow).join('')}</div>
-    ${rulesCard()}
-    ${termsOpen && page.program.termsUrl ? termsSheet() : ''}`;
+    ${rulesCard()}`;
   nudged = true;
   mountTabs(app.querySelector('.earn-tabs'));
 }
 
-app.addEventListener('click', (event) => {
-  const target = event.target.closest('[data-action]');
-  if (!target) return;
-  const action = target.dataset.action;
-  if (action === 'open-terms') termsOpen = true;
-  else if (action === 'close-sheet') {
-    if (event.target !== target) return; // taps inside the sheet do not close it
-    termsOpen = false;
-  } else return;
-  render();
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && termsOpen) { termsOpen = false; render(); }
-});
 
 // Loading: the banner and three task cards as grey placeholders.
 const skeleton = () => {

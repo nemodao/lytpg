@@ -403,11 +403,7 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 
 /* Document sheet (Terms & Conditions): fixed height, title row with a close button, and the document in a frame that
    scrolls by itself. The document is served by the backend and keeps its own (light) look in both themes. */
-.sheet--doc { height: calc(var(--hsb-sheet-height-cap) * 100vh); overflow: hidden; }
 .sheet__head { display: flex; align-items: center; gap: var(--spacing-12); }
-.doc { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: var(--radius-card-inner); background: var(--color-neutral-0); }
-.doc__loading { position: absolute; inset: 0; display: grid; place-items: center; }
-.doc__frame { position: relative; display: block; width: 100%; height: 100%; border: 0; }
 /* ---- Page status (spec §44): shimmer (9.4b) and load error ---- */
 .skeleton { display: flex; flex-direction: column; gap: var(--spacing-section); }
 .skeleton__card { gap: var(--spacing-12); }
