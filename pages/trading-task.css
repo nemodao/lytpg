@@ -73,14 +73,7 @@
   align-self: center; width: auto; max-width: 100%; height: var(--cup-size); margin-block: var(--cup-gap); object-fit: contain;
   filter: drop-shadow(var(--hsb-loyalty-earn-hero-cup-shadow));
 }
-/* "HOT" badge floating at the cup's top-right. At the top of its drift it sits clear of the cup; at the bottom it
-   covers the corner of the rim. The drift is kept small (6px) so it does not pull attention away. */
 .today-cup-wrap { position: relative; align-self: center; display: flex; }
-.hero-hot {
-  position: absolute; left: calc(50% + var(--hsb-loyalty-earn-hero-hot-left-of-centre)); top: var(--hsb-loyalty-earn-hero-hot-top); height: var(--hsb-loyalty-earn-hero-hot-height); width: auto;
-  animation: hero-hot-float var(--hsb-loyalty-earn-hero-hot-float-ms) var(--hsb-loyalty-earn-hero-hot-float-curve) infinite;
-}
-@keyframes hero-hot-float { 0%, 100% { transform: translateY(calc(var(--hsb-loyalty-earn-hero-hot-float-up) * -1)) rotate(var(--hsb-loyalty-earn-hero-hot-float-up-deg)); } 50% { transform: translateY(0) rotate(var(--hsb-loyalty-earn-hero-hot-float-down-deg)); } }
 
 /* Rewards around the cup, from the cup's centre. Their photo ground is near black, so they lighten onto the sky and
    their edges vanish into it. At rest they are dimmed: only the cup and its badge stay bright. */
@@ -126,8 +119,6 @@
 }
 .hero--burst .hero-glow { animation: hero-glow-flash var(--hsb-loyalty-earn-hero-pop-flash-dur-ms) var(--hsb-loyalty-earn-hero-pop-flash-curve) both; }
 @keyframes hero-glow-flash { 0% { opacity: 0; scale: var(--hsb-loyalty-earn-hero-pop-flash-from-scale); } 35% { opacity: 1; scale: var(--hsb-loyalty-earn-hero-pop-flash-peak-scale); } 100% { opacity: 0; scale: var(--hsb-loyalty-earn-hero-pop-flash-end-scale); } }
-.hero--burst .hero-hot { animation: hero-hot-pop var(--hsb-loyalty-earn-hero-hot-land-ms) var(--hsb-loyalty-earn-hero-hot-land-curve) var(--hsb-loyalty-earn-hero-hot-land-at-ms) both, hero-hot-float var(--hsb-loyalty-earn-hero-hot-float-ms) var(--hsb-loyalty-earn-hero-hot-float-curve) calc(var(--hsb-loyalty-earn-hero-hot-land-at-ms) + var(--hsb-loyalty-earn-hero-hot-land-ms)) infinite; }
-@keyframes hero-hot-pop { 0% { transform: scale(var(--hsb-loyalty-earn-hero-hot-land-from-scale)) rotate(var(--hsb-loyalty-earn-hero-hot-land-from-deg)); opacity: 0; } 100% { transform: translateY(calc(var(--hsb-loyalty-earn-hero-hot-float-up) * -1)) rotate(var(--hsb-loyalty-earn-hero-hot-float-up-deg)); opacity: 1; } }
 /* Touch (pages/trading-task.js, `watchHeroTouch`). Holding the hero: the rewards come back in full and push out a
    little, the halo and rays light up, the cup and badge zoom; all of it settles back when the finger lifts. A tap on
    the cup or a reward shows the same at 30% for a moment, a taste of the hold (.hero--peek); a tap on the cup also
@@ -155,7 +146,7 @@
 .hero-rays { opacity: calc(var(--rays-rest) + (1 - var(--rays-rest)) * var(--lift)); transition: opacity var(--hsb-loyalty-earn-hero-lift-out-ms) ease; }
 .hero--held :is(.hero-gift, .hero-rays), .hero--peek :is(.hero-gift, .hero-rays) { transition-duration: var(--hsb-loyalty-earn-hero-lift-in-ms); }
 @media (prefers-reduced-motion: reduce) {
-  .hero-hot, .hero--burst .hero-gift, .hero--burst .today-cup, .hero--burst .hero-glow, .hero--burst .hero-hot, .hero--burst .hero-rays, .today-cup-wrap.is-tapped { animation: none; }
+  .hero--burst .hero-gift, .hero--burst .today-cup, .hero--burst .hero-glow, .hero--burst .hero-rays, .today-cup-wrap.is-tapped { animation: none; }
   /* The hold and the peek still light things up, without the zoom. */
   .today-cup-wrap, .hero-gift { scale: none; }
 }

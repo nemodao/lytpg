@@ -25,7 +25,7 @@ const heroBg = '<div class="hero-bg" data-theme="dark" data-mode="dark" aria-hid
 // Rewards close behind the cup, in an arc that frames it: name, x and y of its centre from the cup's centre (px), width
 // (px), tilt (deg), and how far it dims (opacity at rest; the whitest ones dim further). Listed back to front, so the
 // nearer ones cover the ones behind. On the first draw they burst out from behind the cup, the nearest first, while the
-// cup pops up with a flash of light and the HOT badge; then they dim so only the cup and the badge stay bright. Later
+// cup (since 27 Nov the trade box art; no HOT badge) pops up with a flash of light; then they dim so only it stays bright. Later
 // draws (an account switch, a sheet) show them settled.
 const GIFTS = [
   ['starbucks', -116, 10, 50, -8], ['ewallet', 104, 18, 56, 8],
@@ -448,8 +448,7 @@ function render() {
       ${ended ? '' : giftField()}
       <div class="today-cup-wrap">
         ${ended ? '' : '<span class="hero-glow" aria-hidden="true"></span>'}
-        <img class="today-cup" src="../assets/images/cups/lime.webp" alt="">
-        ${ended ? '' : '<img class="hero-hot" src="../assets/images/hot-badge.png" alt="">'}
+        <img class="today-cup" src="../assets/images/earn/trade-box.webp" alt="">
       </div>
     </div>
     ${ended ? endedCard() : `${progressCard()}${feed.html()}${accountsCard()}${infoCard()}`}
@@ -597,7 +596,7 @@ const earnSkeleton = `
       <div class="text-btn">${bar('s')}</div>
     </section>
   </div>`;
-const cup = '<div class="today-cup-wrap"><img class="today-cup" src="../assets/images/cups/lime.webp" alt=""></div>';
+const cup = '<div class="today-cup-wrap"><img class="today-cup" src="../assets/images/earn/trade-box.webp" alt=""></div>';
 // While the night sky is under the header, the pill and title stay on the sky, and the fade behind them takes the
 // sky's colour, turning into the page's as the sky's edge passes under it. The pill turns as soon as the card's top
 // reaches its middle: the card is in the page's colour, so a sky pill over it would be a dark blob in light mode.
