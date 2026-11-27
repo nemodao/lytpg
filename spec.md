@@ -1061,6 +1061,7 @@ text size, by the app's rules (TOKENS §3.4, §12). Layout only: copy, values an
   (`common.missions`, from newbieTask/get); without missions Earn keeps its title.
 - **First deposit decides the landing tab:** no first deposit yet (`program.joinRequirement` not none, guests too):
   HOT on Missions, and Earn opens on Missions; after it: HOT on Trade to Earn, and Earn opens on it.
+  The HOT label shows only while its tab is not the one open (the user, 27 Nov).
 - **One rule for "go to Earn":** the bottom bar's Earn, Home's `Earn more coins` card and the reward page's
   `Earn more` all land where that rule says (shared/components.js `earnFile`). Links to one tab on purpose (Home's
   shortcuts, the tabs, the tier label) name their page.

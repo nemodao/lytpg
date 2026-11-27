@@ -112,11 +112,12 @@ export const missionsFirst = (common) => Boolean(common.missions) && (common.pro
 export const earnFile = (common) => (missionsFirst(common) ? 'newbie.html' : 'trading-task.html');
 
 // Earn's two tabs, the header of Earn and of Missions (27 Nov): Trade to Earn (trading-task.html) and Missions
-// (newbie.html). Each tab is a link to its page; the HOT label sits on the one to go to first (missionsFirst). Shown
+// (newbie.html). Each tab is a link to its page; the HOT label sits on the one to go to first (missionsFirst), only
+// while that tab is not the one open (as on the bottom bar). Shown
 // only while the user has missions (`common.missions`).
 export const earnTabs = (ui, common, active) => {
   const hot = missionsFirst(common) ? 'missions' : 'trade';
-  const tab = (id, file, key) => `<a class="tab" role="tab" aria-selected="${id === active}" href="${ui.href(file)}" data-track="loyalty_tab_click" data-track-tab="${id}">${ui.t(key)}${id === hot ? '<img class="earn-tabs__hot" src="../assets/images/nav/hot.png" alt="HOT">' : ''}</a>`;
+  const tab = (id, file, key) => `<a class="tab" role="tab" aria-selected="${id === active}" href="${ui.href(file)}" data-track="loyalty_tab_click" data-track-tab="${id}">${ui.t(key)}${id === hot && id !== active ? '<img class="earn-tabs__hot" src="../assets/images/nav/hot.png" alt="HOT">' : ''}</a>`;
   return `
     <nav class="tabs-box earn-tabs" aria-label="${ui.t('nav.earn')}">
       <div class="tabs" role="tablist"><i class="nav__sel"></i>${tab('trade', 'trading-task.html', 'earn.tab.trade')}${tab('missions', 'newbie.html', 'earn.tab.missions')}</div>
