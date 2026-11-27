@@ -18,7 +18,7 @@ const ended = program.ended;
 const app = document.getElementById('app');
 
 // Decorative sky behind the top of the page: a halo and rays of light spreading out from the cup (CSS only).
-// Earn's tabs (Trade to Earn, Missions) open the hero, on its sky, while the user has missions (27 Nov).
+// Earn's tabs (Trade to Earn, Missions) between the header and the hero, on its sky, while the user has missions (27 Nov).
 const tabs = common.missions ? earnTabs(ui, 'trade') : '';
 const heroBg = '<div class="hero-bg" data-theme="dark" data-mode="dark" aria-hidden="true"><div class="hero-rays"></div></div>';
 
@@ -443,9 +443,9 @@ function sheet() {
 function render() {
   app.innerHTML = `
     ${appHeader(ui, { title: ui.t('task.title') })}
+    ${tabs}
     <div class="hero${ended ? ' hero--ended' : heroPlayed ? ' hero--settled' : ' hero--burst'}">
       ${heroBg}
-      ${tabs}
       ${ended ? '' : giftField()}
       <div class="today-cup-wrap">
         ${ended ? '' : '<span class="hero-glow" aria-hidden="true"></span>'}
@@ -615,7 +615,7 @@ function watchSky() {
 }
 addEventListener('scroll', watchSky, { passive: true });
 // Loading or failed to load: the header on its sky and a placeholder, nothing else (spec §44).
-if (!showStatus(ui, common, app, `${appHeader(ui, { title: ui.t('task.title') })}<div class="hero hero--loading">${heroBg}${tabs}${common.view === 'loading' ? cup : ''}</div>`, 'page', earnSkeleton)) {
+if (!showStatus(ui, common, app, `${appHeader(ui, { title: ui.t('task.title') })}${tabs}<div class="hero hero--loading">${heroBg}${common.view === 'loading' ? cup : ''}</div>`, 'page', earnSkeleton)) {
   render();
   // Opened from the tier label on Home or Coins (?focus=account, spec §55): bring the account field into view.
   if (new URLSearchParams(location.search).get('focus') === 'account') app.querySelector('[data-account-card]')?.scrollIntoView({ block: 'start' });
