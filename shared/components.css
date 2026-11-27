@@ -684,10 +684,19 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 /* One flat brand fill across the done tiers (a gradient per segment would stripe); the gradient is the current tier's. */
 .tierbar__step--done { background: var(--brand-mark); color: var(--brand-ink); }
 .tierbar__step--current {
-  z-index: 1; height: var(--size-control-lg); margin-inline: calc(var(--spacing-4) * -1); border: 0; border-radius: var(--radius-control);
-  background: var(--brand-gradient); color: var(--brand-ink); font: var(--font-role-label-em);
-  box-shadow: 0 0 var(--spacing-20) color-mix(in srgb, var(--brand-mark) 55%, transparent);
+  z-index: 1; height: var(--size-control-lg); margin-inline: calc(var(--spacing-4) * -1); border: 0;
+  color: var(--brand-ink); font: var(--font-role-label-em);
+  /* A little 3D, so the current tier stands off the flat tiers before it: light from above (a sheen over the gradient
+     and a bright top rim), a darker lip at the bottom, a short drop shadow, and the brand glow around it. */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-neutral-0) 38%, transparent) 0%, transparent 55%), var(--brand-gradient);
+  box-shadow:
+    inset 0 var(--spacing-2) 0 color-mix(in srgb, var(--color-neutral-0) 55%, transparent),
+    inset 0 calc(var(--spacing-4) * -1) 0 color-mix(in srgb, var(--brand-ink) 22%, transparent),
+    0 var(--spacing-4) var(--spacing-8) color-mix(in srgb, var(--brand-ink) 28%, transparent),
+    0 0 var(--spacing-20) color-mix(in srgb, var(--brand-mark) 55%, transparent);
 }
+/* Round on every corner, first and last tier too (the bar's own ends are a pill; the raised block never takes them). */
+.tierbar__step.tierbar__step--current { border-radius: var(--radius-control); }
 .tierbar__step--current + .tierbar__step { border-left: 0; }
 
 /* Home's tier card (tierCard), under the balance: "Your tier" and its name, "Next tier" and its name in the brand colour
