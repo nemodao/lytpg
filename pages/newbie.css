@@ -10,9 +10,9 @@
 /* PLACEHOLDER until the 3D art arrives. */
 .nb-task__art--placeholder { display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--ui-surface-soft); color: var(--ui-icon-secondary); }
 .nb-task__text { min-width: 0; }
-/* The reward box: a card inside the card, a shade off the card's own surface, as on Earn's upgrade row. Same width on
+/* The reward box: a card inside the card, a neutral shade off the card's own surface (not brand). Same width on
    every task so the boxes line up. */
-.nb-reward { flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-8); width: calc(var(--size-control-lg) * 2 + var(--spacing-8)); padding: var(--spacing-10) var(--spacing-8); border-radius: var(--radius-box); background: var(--upgrade-row); text-align: center; }
+.nb-reward { flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-8); width: calc(var(--size-control-lg) * 2 + var(--spacing-8)); padding: var(--spacing-10) var(--spacing-8); border-radius: var(--radius-box); background: var(--ui-surface-soft); text-align: center; }
 .nb-reward .btn { align-self: stretch; }
 /* A coin amount: the coin, then the number. */
 .nb-coins { display: inline-flex; align-items: center; gap: var(--spacing-4); font: var(--font-role-label-em); color: var(--ui-text-primary); }
