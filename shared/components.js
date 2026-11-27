@@ -323,14 +323,14 @@ export function rulesList(ui, common) {
 export const tierIcon = (key) => `<img class="tier-icon" src="../assets/images/tiers/${key}.webp" alt="">`;
 
 // The four tiers as one segmented bar (the user, 27 Nov 2026; replaces the dot stepper), the account's tier at `at`:
-// each segment holds its tier's name; the tiers below are filled with the brand (a tick before the name), the
+// each segment holds its tier's badge and name; the tiers below are filled with the brand, the
 // account's own stands out as a larger raised block with a soft glow, later ones stay on the grey track. Earn's tier
 // sheet and Home's tier card.
 export function tierLadder(ui, at) {
   const steps = TIERS.map((tier, index) => {
     const state = index < at ? 'done' : index === at ? 'current' : 'later';
-    // The account's tier and the ones ahead show their badge; the tiers already passed keep the tick.
-    const mark = state === 'done' ? ui.icon('check', 'icon--sm') : tierIcon(tier.key);
+    // Every tier shows its badge (the tiers passed too, 27 Nov).
+    const mark = tierIcon(tier.key);
     return `<li class="tierbar__step tierbar__step--${state}"${state === 'current' ? ' aria-current="step"' : ''}>${mark}<span class="tierbar__name">${ui.t(`tier.${tier.key}`)}</span></li>`;
   }).join('');
   return `<ol class="tierbar">${steps}</ol>`;
