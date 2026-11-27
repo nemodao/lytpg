@@ -318,6 +318,10 @@ export function rulesList(ui, common) {
 // tiers. Tapping it opens Earn on the account field (?focus=account).
 // `edge` (Coins, where the balance sits in a card): the badge hangs on the card's top edge instead, its middle on the
 // border, on the left above the coin; the line next to the label is too short there on a 375px screen.
+// The tier badges (Animation session, approved 27 Nov 2026): assets/images/tiers/<key>.webp, 60px tall (3x of 20), each
+// trimmed to its own edge; set the height, the width follows.
+export const tierIcon = (key) => `<img class="tier-icon" src="../assets/images/tiers/${key}.webp" alt="">`;
+
 // The four tiers as one segmented bar (the user, 27 Nov 2026; replaces the dot stepper), the account's tier at `at`:
 // each segment holds its tier's name; the tiers below are filled with the brand (a tick before the name), the
 // account's own stands out as a larger raised block with a soft glow, later ones stay on the grey track. Earn's tier
@@ -325,7 +329,9 @@ export function rulesList(ui, common) {
 export function tierLadder(ui, at) {
   const steps = TIERS.map((tier, index) => {
     const state = index < at ? 'done' : index === at ? 'current' : 'later';
-    return `<li class="tierbar__step tierbar__step--${state}"${state === 'current' ? ' aria-current="step"' : ''}>${state === 'done' ? ui.icon('check', 'icon--sm') : ''}<span class="tierbar__name">${ui.t(`tier.${tier.key}`)}</span></li>`;
+    // The account's tier and the ones ahead show their badge; the tiers already passed keep the tick.
+    const mark = state === 'done' ? ui.icon('check', 'icon--sm') : tierIcon(tier.key);
+    return `<li class="tierbar__step tierbar__step--${state}"${state === 'current' ? ' aria-current="step"' : ''}>${mark}<span class="tierbar__name">${ui.t(`tier.${tier.key}`)}</span></li>`;
   }).join('');
   return `<ol class="tierbar">${steps}</ol>`;
 }
@@ -363,7 +369,7 @@ function balanceTier(ui, common, edge = false) {
   if (at < 0) return '';
   const { key } = TIERS[at];
   const href = ui.href('trading-task.html');
-  return `<a class="badge tier tier--${key} balance-tier ${edge ? 'balance-tier--edge' : 'above'}" href="${href}${href.includes('?') ? '&' : '?'}focus=account" aria-label="${ui.t('balance.tierLink', { tier: ui.t(`tier.${key}`) })}" data-track="loyalty_tier_badge_click" data-track-tier="${key}">${ui.t(`tier.${key}`)}</a>`;
+  return `<a class="badge tier tier--${key} balance-tier ${edge ? 'balance-tier--edge' : 'above'}" href="${href}${href.includes('?') ? '&' : '?'}focus=account" aria-label="${ui.t('balance.tierLink', { tier: ui.t(`tier.${key}`) })}" data-track="loyalty_tier_badge_click" data-track-tier="${key}">${tierIcon(key)}${ui.t(`tier.${key}`)}</a>`;
 }
 
 // Fitting (the balance figure and its tier tag, the account field's number and tags, and the other §3.4 families) lives
