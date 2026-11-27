@@ -5,7 +5,7 @@ import { mountNav } from '../shared/nav.js';
 import { mountTour } from '../shared/tour.js';
 import { createActivityFeed } from '../shared/activity-feed.js';
 import { initTracking, priceRange, trackView } from '../shared/tracking.js';
-import { appHeader, balanceBlock, coin, mountJoinSheet, mountStoreLinks, redeemAttrs, showStatus, tourButton } from '../shared/components.js';
+import { appHeader, balanceBlock, coin, earnFile, mountJoinSheet, mountStoreLinks, redeemAttrs, showStatus, tourButton } from '../shared/components.js';
 import { refit } from '../shared/fit.js';
 
 const { common, page, ui } = await load('dashboard');
@@ -66,12 +66,13 @@ const rewardCard = (item, position) => `
     ${PRICE_TAX_NOTE ? `<span class="reward-card__tax">${ui.t('rewards.taxNote')}</span>` : ''}
   </button>`;
 
-// The "earn coins" card: opens Earn. A brand card (TOKENS 4.4), so it stands out among the rewards. Hidden without a
+// The "earn coins" card: opens Earn, on the tab the bottom bar's Earn would open (earnFile). A brand card (TOKENS
+// 4.4), so it stands out among the rewards. Hidden without a
 // trading task or once the programme has ended.
 const earnCard = () => {
   const max = common.program.rateRange?.max;
   return `
-  <a class="card card--solid card--brand reward-card reward-card--earn" href="${ui.href('trading-task.html')}" data-track="loyalty_card_click" data-track-target="earn">
+  <a class="card card--solid card--brand reward-card reward-card--earn" href="${ui.href(earnFile(common))}" data-track="loyalty_card_click" data-track-target="earn">
     <span class="reward-card__art"><img src="../assets/images/home/coin-cup.webp" alt=""><span class="earn-plus" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
     <span class="reward-card__name">${ui.t('rewards.earn.title')}</span>
     <span class="t-caption reward-card__note num">${max ? ui.t('rewards.earn.body', { max: ui.num(max) }) : ui.t('rewards.earn.bodyNoRate')}</span>

@@ -6,7 +6,7 @@
 // Events (spec §62, TRACKING.md): page view (`view` detail | missing, `entry`, the reward's parameters, which every event
 // of the page carries), Checkout (`outcome`), Learn how to earn coins, the guests' sign-up prompt, Back.
 import { load } from '../shared/app.js';
-import { coin, showStatus } from '../shared/components.js';
+import { coin, earnFile, showStatus } from '../shared/components.js';
 import { initTracking, priceRange, shortRange, track } from '../shared/tracking.js';
 import { backParam, categoryName, readEntry, rewardBadge, storeHead } from '../shared/store.js';
 
@@ -76,7 +76,7 @@ function shortSheet() {
         <h2 class="t-title-s">${ui.t('reward.short.title')}</h2>
         <p class="t-body c-2">${ui.t('reward.short.body', { need: ui.num(item.points - common.balance.available) })}</p>
         <div class="stack">
-          ${earn ? `<a class="btn btn--primary btn--lg btn--block" href="${ui.href('trading-task.html')}" data-track="loyalty_earn_more_click">${ui.t('reward.short.cta')}${ui.icon('right', 'icon--sm')}</a>` : ''}
+          ${earn ? `<a class="btn btn--primary btn--lg btn--block" href="${ui.href(earnFile(common))}" data-track="loyalty_earn_more_click">${ui.t('reward.short.cta')}${ui.icon('right', 'icon--sm')}</a>` : ''}
           <button class="btn ${earn ? 'btn--stroke' : 'btn--primary'} btn--lg btn--block" type="button" data-action="close-sheet">${ui.t('reward.soon.ok')}</button>
         </div>
       </div>

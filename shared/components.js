@@ -103,7 +103,10 @@ addEventListener('resize', () => document.querySelectorAll('.tabs-box').forEach(
 document.fonts?.ready.then(() => document.querySelectorAll('.tabs-box').forEach((box) => mountTabs(box)));
 
 // Missions first (27 Nov): a user with missions who has not made a first deposit yet (guests too) is sent to Missions
-// when opening Earn, and Missions carries the HOT label; once deposited, Trade to Earn does.
+// when opening Earn, and Missions carries the HOT label; once deposited, Trade to Earn does. earnFile is the one place
+// that decides where "go to Earn" lands: the bottom bar, Home's "Earn more coins" card and the reward page's "Earn
+// more" all use it, so a later change to the rule reaches all of them. Links to one tab on purpose (Home's Trade to
+// Earn / Missions shortcuts, the tabs themselves, the tier label's ?focus=account) name their page.
 // API: `program.joinRequirement` is 'none' once the first deposit is made.
 export const missionsFirst = (common) => Boolean(common.missions) && (common.program.joinRequirement || 'none') !== 'none';
 export const earnFile = (common) => (missionsFirst(common) ? 'newbie.html' : 'trading-task.html');
