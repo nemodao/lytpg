@@ -312,9 +312,9 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 /* The tier tints are see-through: on the card's edge the card's border showed through the pill and looked broken. The
    tint now sits on a solid page-colour base, so the pill is opaque. */
 .balance-tier.balance-tier--edge { background: linear-gradient(var(--tier-surface), var(--tier-surface)), var(--hsb-color-bg); } /* outranks .tier--<key>, declared after */
-/* The tier's badge before its name in the label. */
-.balance-tier { gap: var(--spacing-4); }
-.balance-tier .tier-icon { height: var(--size-icon-sm); width: auto; flex: none; }
+/* The tier's badge before its name in every tier label (the Coins card, Earn's account field and account sheet). */
+.badge.tier { gap: var(--spacing-4); }
+.badge.tier .tier-icon { height: var(--size-icon-sm); width: auto; flex: none; }
 /* Tier tag (spec §51, §55): grey, blue, violet, gold, in that order. Platinum never swaps on Premium. */
 .tier--micro { --tier-surface: var(--ui-tier-micro-surface); background: var(--tier-surface); color: var(--ui-tier-micro-text); }
 .tier--standard { --tier-surface: var(--ui-tier-standard-surface); background: var(--tier-surface); color: var(--ui-tier-standard-text); }

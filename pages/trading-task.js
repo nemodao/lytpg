@@ -5,7 +5,7 @@ import { createActivityFeed } from '../shared/activity-feed.js';
 import { createDateFilter } from '../shared/date-filter.js';
 import { initTracking, trackView } from '../shared/tracking.js';
 import { TIERS, chosenAccountId, rememberAccount, sameGroup, targetTier } from '../shared/tiers.js';
-import { appHeader, badge, coin, joinPanel, mountTabs, notice, rateRangeLine, rulesList, showStatus, tierLadder, waitChip, watchAccountTags } from '../shared/components.js';
+import { appHeader, badge, coin, joinPanel, mountTabs, notice, rateRangeLine, rulesList, showStatus, tierIcon, tierLadder, waitChip, watchAccountTags } from '../shared/components.js';
 import { tokMs, tokNum } from '../shared/tokens.js';
 
 const { common, page, ui } = await load('trading-task');
@@ -76,9 +76,10 @@ const tierAt = (item) => tiers.findIndex((tier) => sameGroup(item.group, tier.gr
 const tierName = (tier) => ui.t(`tier.${tier.key}`);
 // The tier the way up points to (spec §76): targetTier in shared/tiers.js, given this page's tiers (with their rates).
 // Events keep the next tier.
-// Right after the account number, for eligible accounts only.
+// Right after the account number, for eligible accounts only, with the tier's badge (in the account field and the
+// account sheet).
 const tierBadge = (item) => (item.eligible && tierAt(item) >= 0
-  ? `<span class="badge tier tier--${tiers[tierAt(item)].key}">${tierName(tiers[tierAt(item)])}</span>`
+  ? `<span class="badge tier tier--${tiers[tierAt(item)].key}">${tierIcon(tiers[tierAt(item)].key)}${tierName(tiers[tierAt(item)])}</span>`
   : '');
 const maxRate = (rates) => Math.max(0, ...rates.map((rate) => rate.ptsPerLot));
 // Whole dollars: amounts still to deposit round up (the Deposit button's amount does too), what was deposited rounds
