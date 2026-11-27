@@ -9,8 +9,8 @@ import { initTracking } from '../shared/tracking.js';
 const { common, page, ui } = await load('newbie');
 const app = document.getElementById('app');
 initTracking('missions', common);
-// Missions is Earn's second tab (27 Nov): no back button, Earn's tabs under the header, the bottom bar on Earn.
-const header = `${appHeader(ui, { title: ui.t('nb.title') })}${earnTabs(ui, 'missions')}`;
+// Missions is Earn's second tab (27 Nov): Earn's tabs are its header (no title, no back button), the bottom bar on Earn.
+const header = appHeader(ui, { tabs: earnTabs(ui, common, 'missions') });
 
 // Datetimes come in UTC ("Z") and show in the task's own time zone, `program.tzMinutes` (420 = GMT+7), not the
 // device's: the same day for everyone.

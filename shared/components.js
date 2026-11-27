@@ -23,7 +23,10 @@ export const notice = (ui, { icon = 'info', tone = 'neutral', text }) =>
 // specs/loyalty.md). The tab pages have no back button: leaving the webview is the bottom bar's
 // X (spec §29). `back` (a link) adds one on the left, for pages opened from a tab (Redemption history, spec §52).
 // `action` is optional markup for the right edge (Home: the help button that reopens the tour).
-export const appHeader = (ui, { title, action = '', back = '' }) => (requestAnimationFrame(watchHeader), `
+// `tabs`: a tab bar that stands in for the title (Earn and Missions, earnTabs).
+export const appHeader = (ui, { title, action = '', back = '', tabs = '' }) => (requestAnimationFrame(watchHeader), tabs
+  ? `<header class="app-header app-header--tabs">${tabs}</header>`
+  : `
   <header class="app-header">
     ${back ? `<a class="header-action" href="${back}" aria-label="${ui.t('orders.back')}" data-back>${ui.icon('back')}</a>` : ''}
     <h1><i class="app-header__pill"></i><span class="app-header__title">${title}</span></h1>
@@ -99,10 +102,18 @@ export function mountTabs(box) {
 addEventListener('resize', () => document.querySelectorAll('.tabs-box').forEach((box) => mountTabs(box)));
 document.fonts?.ready.then(() => document.querySelectorAll('.tabs-box').forEach((box) => mountTabs(box)));
 
-// Earn's two tabs at the top of Earn and of Missions (27 Nov): Trade to Earn (trading-task.html) and Missions
-// (newbie.html). Each tab is a link to its page. Shown only while the user has missions (`common.missions`).
-export const earnTabs = (ui, active) => {
-  const tab = (id, file, key) => `<a class="tab" role="tab" aria-selected="${id === active}" href="${ui.href(file)}" data-track="loyalty_tab_click" data-track-tab="${id}">${ui.t(key)}</a>`;
+// Missions first (27 Nov): a user with missions who has not made a first deposit yet (guests too) is sent to Missions
+// when opening Earn, and Missions carries the HOT label; once deposited, Trade to Earn does.
+// API: `program.joinRequirement` is 'none' once the first deposit is made.
+export const missionsFirst = (common) => Boolean(common.missions) && (common.program.joinRequirement || 'none') !== 'none';
+export const earnFile = (common) => (missionsFirst(common) ? 'newbie.html' : 'trading-task.html');
+
+// Earn's two tabs, the header of Earn and of Missions (27 Nov): Trade to Earn (trading-task.html) and Missions
+// (newbie.html). Each tab is a link to its page; the HOT label sits on the one to go to first (missionsFirst). Shown
+// only while the user has missions (`common.missions`).
+export const earnTabs = (ui, common, active) => {
+  const hot = missionsFirst(common) ? 'missions' : 'trade';
+  const tab = (id, file, key) => `<a class="tab" role="tab" aria-selected="${id === active}" href="${ui.href(file)}" data-track="loyalty_tab_click" data-track-tab="${id}">${ui.t(key)}${id === hot ? '<img class="earn-tabs__hot" src="../assets/images/nav/hot.png" alt="HOT">' : ''}</a>`;
   return `
     <nav class="tabs-box earn-tabs" aria-label="${ui.t('nav.earn')}">
       <div class="tabs" role="tablist"><i class="nav__sel"></i>${tab('trade', 'trading-task.html', 'earn.tab.trade')}${tab('missions', 'newbie.html', 'earn.tab.missions')}</div>

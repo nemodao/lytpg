@@ -51,6 +51,17 @@
         "guest": "G1. Three tasks to do: Sign up on the sign-up card, Log in on the others.",
         "guest-ended": "G2. Signed out after the end: every card expired, no buttons."
       }
+    },
+    {
+      "title": "First deposit (Earn opens on Missions, HOT on Missions)",
+      "states": [
+        "needs-kyc",
+        "needs-deposit"
+      ],
+      "descriptions": {
+        "needs-kyc": "KYC not done yet: no first deposit, so Earn opens on Missions and Missions carries HOT.",
+        "needs-deposit": "Verified, no first deposit yet: Earn opens on Missions and Missions carries HOT."
+      }
     }
   ],
   "default": {
@@ -253,7 +264,10 @@
     },
     "guest": {
       "common": {
-        "guest": true
+        "guest": true,
+        "program": {
+          "joinRequirement": "signup"
+        }
       },
       "page": {
         "earnedPoints": 0,
@@ -284,7 +298,10 @@
     },
     "guest-ended": {
       "common": {
-        "guest": true
+        "guest": true,
+        "program": {
+          "joinRequirement": "signup"
+        }
       },
       "page": {
         "now": "2027-07-03T03:00:00Z",
@@ -344,6 +361,20 @@
             "expiresAt": null
           }
         ]
+      }
+    },
+    "needs-kyc": {
+      "common": {
+        "program": {
+          "joinRequirement": "kyc"
+        }
+      }
+    },
+    "needs-deposit": {
+      "common": {
+        "program": {
+          "joinRequirement": "deposit"
+        }
       }
     }
   }

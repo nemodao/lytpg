@@ -79,7 +79,8 @@ const earnCard = () => {
   </a>`;
 };
 
-// Shortcuts island above the rewards (27 Nov): Trade to Earn (Earn) and Missions, each a picture and its name. Trade to
+// Shortcuts island above the rewards (27 Nov): Trade to Earn (Earn) and Missions, each its own small card straight on
+// the page (no card around them), with a picture and its name. Trade to
 // Earn shows with a trading task, Missions while the user has missions (`common.missions`); no island without either.
 function earnLinks() {
   const links = [
@@ -88,9 +89,9 @@ function earnLinks() {
   ].filter(Boolean);
   if (!links.length) return '';
   return `
-    <nav class="card earn-links" aria-label="${ui.t('nav.earn')}">
+    <nav class="earn-links" aria-label="${ui.t('nav.earn')}">
       ${links.map(([target, file, art, key]) => `
-      <a class="earn-link" href="${ui.href(file)}" data-track="loyalty_card_click" data-track-target="${target}">
+      <a class="card earn-link" href="${ui.href(file)}" data-track="loyalty_card_click" data-track-target="${target}">
         <img class="earn-link__art" src="../assets/images/${art}" alt="">
         <span class="t-row">${ui.t(key)}</span>
         ${ui.icon('right', 'icon--sm earn-link__go')}

@@ -21,10 +21,6 @@
 .hero { --cup-size: var(--hsb-loyalty-earn-hero-cup-height); --cup-gap: var(--hsb-loyalty-earn-hero-cup-gap); --sky-below: var(--hsb-loyalty-earn-hero-ray-fade-vertical-clear-sky-below); --gift-rest: var(--hsb-loyalty-earn-hero-rewards-rest-opacity); --rays-rest: var(--hsb-loyalty-earn-hero-rays-rest-opacity); position: relative; display: flex; flex-direction: column; }
 /* The rewards' burst overshoots the screen's sides for a moment: no sideways scroll. clip keeps the sticky header. */
 .app { overflow-x: clip; }
-/* Earn's tabs between the header and the hero, 12 above the hero; the sky reaches up behind them too (their height:
-   the strip and its padding, plus that 12). */
-.earn-tabs:has(+ .hero) { position: relative; z-index: 1; margin-bottom: calc(var(--spacing-12) - var(--spacing-section)); }
-.earn-tabs + .hero .hero-bg { --sky-top: calc(env(safe-area-inset-top, 0px) + var(--spacing-6) + var(--size-header-button) + var(--spacing-12) + var(--size-strip) + var(--spacing-4) * 2 + var(--spacing-12)); }
 .hero + .card, .hero + .skeleton { margin-top: calc(var(--spacing-12) - var(--spacing-section)); }
 .hero + .card + .activity, .skeleton--earn .hero-card + .activity { margin-top: calc(var(--spacing-12) - var(--spacing-section)); }
 .hero-bg {

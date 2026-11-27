@@ -11,6 +11,7 @@
 // The selected pill and the glass lens are drawn by shared/nav-lens.js.
 // API: the Exit button and other buttons that leave these pages carry data-intent; the host app attaches the real
 // deeplinks (table in spec.md §30 and HANDOFF.md). No handler is wired here.
+import { earnFile } from './components.js';
 import { mountLens, pointerClick } from './nav-lens.js';
 import { tok } from './tokens.js';
 
@@ -38,9 +39,11 @@ function closeSheen() {
 }
 
 export function mountNav(ui, common, active) {
-  const tabs = TABS.filter((item) => !(item.needsTask && common.program.tradingTask === false));
+  // Earn stays while there are missions, even without a trading task; it opens on Missions or Trade to Earn (earnFile).
+  const tabs = TABS.filter((item) => !(item.needsTask && common.program.tradingTask === false && !common.missions));
+  const fileOf = (item) => (item.id === 'earn' ? earnFile(common) : item.file);
   const tab = (item) => `
-    <a class="nav__tab" href="${ui.href(item.file)}" ${item.id === active ? 'aria-current="page"' : ''} data-track="loyalty_nav_click" data-track-target="${item.id === 'points' ? 'coins' : item.id}">
+    <a class="nav__tab" href="${ui.href(fileOf(item))}" ${item.id === active ? 'aria-current="page"' : ''} data-track="loyalty_nav_click" data-track-target="${item.id === 'points' ? 'coins' : item.id}">
       <span class="nav__art ${item.flash && item.id !== active ? 'nav__art--flash' : ''}">
         ${item.id === active ? selected(item.id) : art(item.id, 'light', 'nav__image--on-light') + art(item.id, 'dark', 'nav__image--on-dark') + (item.flash ? art(item.id, 'hot', 'nav__image--flash') : '')}
         ${item.hot && item.id !== active ? hot : ''}

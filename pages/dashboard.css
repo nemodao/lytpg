@@ -92,10 +92,10 @@
 .skeleton--home .reward-card__price { flex: none; width: var(--size-skeleton-price); }
 .skeleton--home .reward-card__art.skeleton__bar { height: auto; border-radius: var(--radius-tile); }
 
-/* Shortcuts island (Trade to Earn, Missions) above the rewards: one card, the shortcuts side by side, each a picture,
-   its name and a chevron. */
-.earn-links { flex-direction: row; gap: var(--spacing-8); padding: var(--spacing-8); }
-.earn-link { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--spacing-8); padding: var(--spacing-8); border-radius: var(--radius-box); background: var(--ui-surface-soft); color: var(--ui-text-primary); text-decoration: none; }
+/* Shortcuts island (Trade to Earn, Missions) above the rewards: the shortcuts side by side straight on the page, each a
+   small card with a picture, its name and a chevron. */
+.earn-links { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--spacing-12); }
+.earn-link { flex-direction: row; align-items: center; gap: var(--spacing-8); padding: var(--spacing-12); color: var(--ui-text-primary); text-decoration: none; }
 .earn-link .t-row { flex: 1; min-width: 0; }
 .earn-link__art { flex: none; width: var(--size-avatar); height: var(--size-avatar); object-fit: contain; }
 .earn-link__go { flex: none; color: var(--ui-icon-secondary); }
