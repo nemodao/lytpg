@@ -31,6 +31,25 @@ const notAvailable = () => `
     <a class="btn btn--primary btn--lg btn--block" href="${ui.href('dashboard.html')}">${ui.t('nb.off.cta')}</a>
   </section>`;
 
+// The vault banner at the top (Animation's option A, approved 27 Nov): what the missions are worth, on the charcoal of
+// Home's Earn card, with the vault on the right. All done: what was unlocked. Ended (not all done): that the missions are
+// over. Signed out: the same as signed in.
+function hero() {
+  const amount = (value) => `<span class="nb-hero__amount">${ui.num(value)}</span>`;
+  const allDone = page.tasks.length > 0 && page.tasks.every((task) => task.status === 'done');
+  const [title, body] = allDone
+    ? [ui.tHtml('nb.hero.done.title', { earned: amount(page.earnedPoints) }), ui.t('nb.hero.done.body')]
+    : page.program.ended
+      ? [ui.t('nb.hero.ended.title'), ui.t('nb.hero.ended.body')]
+      : [ui.tHtml('nb.hero.title', { total: amount(page.totalPoints) }), ui.t('nb.hero.body')];
+  return `
+    <section class="nb-hero">
+      <h2 class="nb-hero__title num">${title}</h2>
+      <p class="nb-hero__body">${body}</p>
+      <img class="nb-hero__art" src="../assets/images/newbie/vault.webp" alt="">
+    </section>`;
+}
+
 // One task, in its own card: its picture, its name (and a line or two), and the reward box on the right. Not eligible and
 // expired tasks are dimmed.
 const ACTION = { kyc: ['kyc', 'nb.cta.kyc'], ftd: ['deposit', 'nb.cta.ftd'] };
@@ -145,6 +164,7 @@ function render() {
   if (!page.newbieTask) { app.innerHTML = notAvailable(); return; }
   app.innerHTML = `
     ${header}
+    ${hero()}
     <div class="nb-tasks">${page.tasks.map(taskRow).join('')}</div>
     ${rulesCard()}
     ${termsOpen && page.program.termsUrl ? termsSheet() : ''}`;
@@ -166,12 +186,13 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && termsOpen) { termsOpen = false; render(); }
 });
 
-// Loading: three task cards as grey placeholders.
+// Loading: the banner and three task cards as grey placeholders.
 const skeleton = () => {
   const bar = (size) => `<span class="skeleton__bar skeleton__bar--${size}"></span>`;
   const row = `<div class="nb-skeleton-row"><span class="skeleton__dot"></span><div class="grow stack stack--tight">${bar('m')}${bar('l')}</div></div>`;
   return `
     <div class="skeleton" role="status" aria-label="${ui.t('common.loading')}">
+      <section class="card skeleton__card nb-hero-skeleton">${bar('l')}${bar('m')}</section>
       <div class="nb-tasks">
         <section class="card skeleton__card">${row}</section>
         <section class="card skeleton__card">${row}</section>
