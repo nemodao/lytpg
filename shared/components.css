@@ -687,13 +687,20 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
   z-index: 1; height: var(--size-control-lg); margin-inline: calc(var(--spacing-4) * -1); border: 0;
   color: var(--brand-ink); font: var(--font-role-label-em);
   /* Only gradients set it off from the flat tiers before it (no 3D): a soft light over the top of the brand gradient,
-     and the colour darkening towards its edge all round (a soft inner shade), so its border never melts into the done
-     tiers next to it; the brand glow outside. */
+     and the colour deepening towards its edge all round (a soft inner shade of deeper lime), so its border never melts
+     into the done tiers next to it; the brand glow outside. */
   background: linear-gradient(180deg, color-mix(in srgb, var(--color-neutral-0) 38%, transparent) 0%, transparent 55%), var(--brand-gradient);
-  box-shadow: inset 0 0 var(--spacing-8) color-mix(in srgb, var(--brand-ink) 45%, transparent), 0 0 var(--spacing-20) color-mix(in srgb, var(--brand-mark) 55%, transparent);
+  /* The edge shade is the brand colour itself, made deeper (darker, a touch richer), so it reads as deep lime (gold on
+     Premium), never grey: derived from the brand colours (--hsb-color-selected-rim, the gradient's deep end in light), so it
+     follows every theme. */
+  --tierbar-edge: color-mix(in srgb, var(--hsb-color-accent) 70%, var(--hsb-color-accent-mark));
+  box-shadow: inset 0 0 var(--spacing-12) var(--spacing-2) var(--tierbar-edge), 0 0 var(--spacing-20) color-mix(in srgb, var(--hsb-color-accent) 55%, transparent); /* not --brand-mark: a gradient in light mode, which voids the whole shadow */
 }
 /* Round on every corner, first and last tier too (the bar's own ends are a pill; the raised block never takes them). */
 .tierbar__step.tierbar__step--current { border-radius: var(--radius-control); }
+@supports (color: oklch(from red l c h)) {
+  .tierbar__step--current { --tierbar-edge: oklch(from var(--hsb-color-selected-rim) calc(l - 0.2) calc(c * 1.1) h); }
+}
 .tierbar__step--current + .tierbar__step { border-left: 0; }
 
 /* Home's tier card (tierCard), under the balance: "Your tier" and its name, "Next tier" and its name in the brand colour
