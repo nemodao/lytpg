@@ -1049,7 +1049,8 @@ text size, by the app's rules (TOKENS §3.4, §12). Layout only: copy, values an
   the same as in Earn's tier sheet (shared `tierLadder`; it replaces the dot stepper there too): each segment holds
   its tier's name; the tiers below are filled with the brand with a tick before the name; the account's tier is a
   larger raised block, rounded on every corner (first and last tier too), with a gradient (a soft light over the
-  top, no 3D rims or shadow) and a soft brand glow, so it stands off the flat tiers before it; later tiers stay on the grey track. The next tier follows the same rule as Earn (§76, shared
+  top, and the colour darkening towards its edge all round; no 3D rims or shadow) and a soft brand glow, so its edge
+  never melts into the flat tiers before it; later tiers stay on the grey track. The next tier follows the same rule as Earn (§76, shared
   `targetTier`: the highest tier the lifetime deposit already reaches, else the next).
 - Same account and the same conditions as the tier label on the balance (§55): not for guests, without a trading
   task, once ended, before the first deposit, or when the account is on no tier.
