@@ -1057,7 +1057,7 @@ text size, by the app's rules (TOKENS §3.4, §12). Layout only: copy, values an
 - Same account and the same conditions as the tier label on the balance (§55): not for guests, without a trading
   task, once ended, before the first deposit, or when the account is on no tier.
 - Tapping it opens Earn on the account field (`?focus=account`), event `loyalty_card_click` `target=tier` with `tier`.
-- Tier badges (Animation session, approved 27 Nov; `assets/images/tiers/<key>.webp`, 60px tall): in the bar on the
+- Tier badges (Animation session, approved 27 Nov; bright hexagons since 27 Nov afternoon, option B; `assets/images/tiers/<key>.webp`, 60px tall): in the bar on the
   account's tier (16px) and the tiers ahead (14px), before the name; tiers already passed keep the tick. The bar's
   columns size to their content so no name is cut on a 360px screen. The Coins card's tier label shows its badge
   (16px) too, and now sits on a solid base (the see-through tint let the card's border show through it).
