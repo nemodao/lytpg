@@ -1084,7 +1084,9 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
   or accounts on none of the four tiers. Balance ≥ price: Redeem in place of the bar and Earn N more, the deal keeps
   its % off, struck price and countdown.
 - More rewards: P2 then P3 as sent (no re-sorting, the user), the usual reward cards, "See all" to the rewards.
-  The Explore card stays under it.
+  The Explore card stays under it. The "earn coins" card of the flat grid sits in the 3rd cell (when there is a trading
+  task), and the last row always holds two cards: whatever the backend sends, a reward left alone on the last row is
+  not shown (the user, 1 Dec 2026).
 - The countdown reaches zero: the deals turn into plain cards and Home asks once more; the backend sends new deals.
   If they still end in the past (the phone's clock), they stay plain: no second call.
 - Empty answer: no rewards sections. Failed call: an error with Try again in the rewards section only; the rest of

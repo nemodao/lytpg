@@ -135,6 +135,7 @@
         "catalog-p1-3",
         "catalog-afford",
         "catalog-ending",
+        "catalog-more-even",
         "catalog-no-p1",
         "catalog-empty",
         "catalog-error",
@@ -150,10 +151,11 @@
         "catalog-no-p1": "Catalog: no deals",
         "catalog-empty": "Catalog: empty",
         "catalog-error": "Catalog: failed",
-        "catalog-guest": "Catalog: guest"
+        "catalog-guest": "Catalog: guest",
+        "catalog-more-even": "Catalog: More rewards even"
       },
       "descriptions": {
-        "catalog": "Home from catalog_strategic, balance 800: four deals (struck price, % off, one shared countdown, Earn N more, progress, about N lots), then More rewards (P2 then P3, in the order sent).",
+        "catalog": "Home from catalog_strategic, balance 800: four deals (struck price, % off, one shared countdown, Earn N more, progress, about N lots), then More rewards (P2 then P3, in the order sent) with the earn coins card 3rd; 10 rewards + that card make 11 cells, so the last reward (alone on its row) is not shown.",
         "catalog-p1-1": "One deal: one wide card.",
         "catalog-p1-2": "Two deals: one row.",
         "catalog-p1-3": "Three deals: two, then one wide card.",
@@ -162,7 +164,8 @@
         "catalog-no-p1": "The backend sent no deal: More rewards only.",
         "catalog-empty": "No rewards (empty pool or group without a programme): no rewards sections; the Explore card stays.",
         "catalog-error": "catalog_strategic failed: the rewards section shows an error with Try again; the rest of Home stays.",
-        "catalog-guest": "Guest (clientGroup direct_client): the four cheapest gifts as deals, no about-N-lots line, Earn N more is the full price."
+        "catalog-guest": "Guest (clientGroup direct_client): the four cheapest gifts as deals, no about-N-lots line, Earn N more is the full price.",
+        "catalog-more-even": "Nine rewards under More rewards: with the earn coins card, five full rows; none hidden."
       }
     }
   ],
@@ -1724,6 +1727,173 @@
             "category": "gadget_electronics",
             "badge": null,
             "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          }
+        ]
+      }
+    },
+    "catalog-more-even": {
+      "common": {
+        "balance": {
+          "available": 800
+        }
+      },
+      "page": {
+        "catalog": [
+          {
+            "id": "101",
+            "name": "JBL Flip 6",
+            "points": 900,
+            "image": "../assets/images/rewards/gift-113.webp",
+            "category": "gadget_electronics",
+            "badge": "hot",
+            "section": "p1",
+            "discountPct": 15,
+            "originalPoints": 1059,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "102",
+            "name": "GoPro HERO13",
+            "points": 950,
+            "image": "../assets/images/rewards/gift-112.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p1",
+            "discountPct": 12,
+            "originalPoints": 1080,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "103",
+            "name": "Apple Watch Series 10",
+            "points": 1000,
+            "image": "../assets/images/rewards/gift-110.webp",
+            "category": "gadget_electronics",
+            "badge": "new",
+            "section": "p1",
+            "discountPct": 18,
+            "originalPoints": 1220,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "104",
+            "name": "Sony WH-1000XM5",
+            "points": 1100,
+            "image": "../assets/images/rewards/gift-111.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p1",
+            "discountPct": 10,
+            "originalPoints": 1222,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "201",
+            "name": "AirPods Pro 2",
+            "points": 2280,
+            "image": "../assets/images/rewards/gift-02.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "202",
+            "name": "Tokopedia e-Voucher Rp500.000",
+            "points": 5000,
+            "image": "../assets/images/rewards/gift-140.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "203",
+            "name": "Nintendo Switch",
+            "points": 30000,
+            "image": "../assets/images/rewards/gift-06.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "204",
+            "name": "PlayStation 5",
+            "points": 45000,
+            "image": "../assets/images/rewards/gift-07.webp",
+            "category": "gadget_electronics",
+            "badge": "hot",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "205",
+            "name": "Galaxy Z Fold",
+            "points": 90000,
+            "image": "../assets/images/rewards/gift-05.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "206",
+            "name": "iPhone 16 Pro",
+            "points": 95020,
+            "image": "../assets/images/rewards/gift-01.webp",
+            "category": "gadget_electronics",
+            "badge": "new",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "301",
+            "name": "Chatime e-Voucher Rp50.000",
+            "points": 700,
+            "image": "../assets/images/rewards/gift-134.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "302",
+            "name": "Kopi Kenangan e-Voucher Rp50.000",
+            "points": 600,
+            "image": "../assets/images/rewards/gift-130.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "303",
+            "name": "Alfamart e-Voucher Rp50.000",
+            "points": 500,
+            "image": "../assets/images/rewards/gift-145.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p3",
             "discountPct": null,
             "originalPoints": null,
             "discountExpiration": null

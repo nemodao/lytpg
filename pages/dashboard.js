@@ -174,6 +174,20 @@ function dealCard(item, position, wide) {
   </article>`;
 }
 
+// More rewards (the user, 1 Dec 2026): the "earn coins" card of the flat grid sits in the 3rd cell (when there is a
+// trading task), and the last row always holds two cards: a reward left alone on it is not shown.
+function moreCells(more, from) {
+  const cells = more.map((item, i) => ({ item, position: from + i + 1 }));
+  if (withEarn && cells.length) cells.splice(Math.min(EARN_CELL - 1, cells.length), 0, { earn: true });
+  if (cells.length % 2) cells.splice(cells.findLastIndex((cell) => !cell.earn), 1);
+  return cells;
+}
+const shownCatalog = () => {
+  const deals = (catalog ?? []).filter((item) => item.section === 'p1');
+  const more = moreCells((catalog ?? []).filter((item) => item.section !== 'p1'), deals.length);
+  return { deals, more, rewards: deals.length + more.filter((cell) => !cell.earn).length, earn: more.some((cell) => cell.earn) };
+};
+
 function catalogHtml() {
   if (catalog === null) {
     return `
@@ -184,7 +198,7 @@ function catalogHtml() {
     </section>`;
   }
   const deals = catalog.filter((item) => item.section === 'p1');
-  const more = catalog.filter((item) => item.section !== 'p1');
+  const { more } = shownCatalog();
   const live = dealsLive();
   const dealsGrid = live
     ? `<div class="deal-grid">${deals.map((item, i) => dealCard(item, i + 1, deals.length % 2 === 1 && i === deals.length - 1)).join('')}</div>`
@@ -201,7 +215,7 @@ function catalogHtml() {
       <h2 class="section-title">${ui.t('catalog.more.title')}</h2>
       <button class="text-btn more-head__all" type="button" ${redeemAttrs(common, 'redeem', 'explore')} data-track="loyalty_card_click" data-track-target="rewards">${ui.t('store.seeAll')}${ui.icon('right', 'icon--sm')}</button>
     </div>
-    <div class="reward-grid">${more.map((item, i) => rewardCard(item, deals.length + i + 1)).join('')}</div>` : ''}`;
+    <div class="reward-grid">${more.map((cell) => (cell.earn ? earnCard() : rewardCard(cell.item, cell.position))).join('')}</div>` : ''}`;
 }
 
 let ticker = 0;
@@ -249,7 +263,7 @@ function mountCatalog() {
 // it is sent at once with reward_count 0.
 function watchRewards() {
   const params = STRATEGIC_HOME
-    ? { reward_count: catalog?.length ?? 0, has_earn_card: false }
+    ? { reward_count: shownCatalog().rewards, has_earn_card: shownCatalog().earn }
     : { reward_count: shownRewards.length, has_earn_card: withEarn && shownRewards.length > 0 };
   const grid = app.querySelector('.deal-grid, .reward-grid');
   if (!grid) { trackView('loyalty_rewards_view', params); return; }
