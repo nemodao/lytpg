@@ -112,6 +112,9 @@
 .sale__bolt { fill: var(--ui-hot-glow); stroke: var(--ui-hot-deep); stroke-width: 2.5; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 var(--spacing-2) 0 var(--ui-hot-deep)); }
 .sale__live { display: inline-flex; align-items: center; gap: var(--spacing-6); height: var(--size-chip); padding: 0 var(--spacing-12); border-radius: var(--radius-pill); background: var(--color-neutral-0); color: var(--ui-hot-red); font: var(--font-role-small-em); white-space: nowrap; box-shadow: 0 var(--spacing-2) 0 color-mix(in srgb, var(--ui-hot-deep) 60%, transparent); }
 .sale__live b { font-variant-numeric: tabular-nums; }
+/* Close under the title (the user): the arch's ends hang lower than its middle, so the pill tucks up into that room
+   (--sag, measured by fitSaleWord in dashboard.js). */
+.sale__head .sale__live { margin-top: calc(var(--sag, 0px) * -1 - var(--spacing-4)); position: relative; }
 .sale__dot { flex: none; width: var(--spacing-6); height: var(--spacing-6); border-radius: var(--radius-pill); background: var(--ui-hot-red); animation: sale-dot 1.2s ease-in-out infinite; }
 @keyframes sale-dot { 50% { opacity: 0.25; } }
 @media (prefers-reduced-motion: reduce) { .sale__dot { animation: none; } }

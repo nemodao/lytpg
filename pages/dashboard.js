@@ -240,6 +240,17 @@ function fitSaleWord() {
   svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
   svg.setAttribute('width', w);
   svg.setAttribute('height', h);
+  // How far the arch's ends hang below its middle: the countdown pill tucks up by as much, so it sits close under the
+  // middle of the title whatever the word's length (CSS --sag).
+  // The lowest thing at the middle: the letters beside the bolt (their baseline, a little more for Chinese glyphs, plus
+  // the outline and the shadow) or the bolt's tip.
+  const fs = parseFloat(style.fontSize);
+  const n = ink.textContent.length;
+  const beside = [at - 1, at + 1].filter((i) => i >= 0 && i < n && ink.textContent[i].trim());
+  const letters = Math.max(...beside.map((i) => ink.getStartPositionOfChar(i).y)) + fs * 0.12 + pad + drop;
+  const tip = at >= 0 ? Number(bolt.getAttribute('y')) + Number(bolt.getAttribute('height')) * (22 / 24) + drop : -Infinity;
+  const sag = Math.max(0, y + h - Math.max(letters, tip));
+  svg.closest('.sale__head').style.setProperty('--sag', `${sag}px`);
 }
 
 function catalogHtml() {
