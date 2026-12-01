@@ -124,20 +124,20 @@
 /* Deals: two per row like the rewards grid; an odd last deal (or a single one) takes the row, picture on the left. */
 .deal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-12); }
 .deal { gap: var(--spacing-8); padding: var(--spacing-8) var(--spacing-8) var(--spacing-12); }
-/* A torn ticket (the user, 1 Dec 2026), softened: the top and bottom edges cut in small round bites rather than sharp
-   teeth. One radial mask per edge, over a little more than half the card; --tooth is one bite's width, --bite its
-   radius (a soft 1px edge). Room is added inside so the bites never reach the content. */
+/* A torn ticket (the user, 1 Dec 2026): only the top edge is torn, in small round bites; the bottom stays smooth with
+   the card's rounded corners. A radial mask over the top half (--tooth is one bite's width, --bite its radius, a soft
+   1px edge) and a plain one over the bottom half. Room is added at the top so the bites never reach the content. */
 .deal {
   --tooth: var(--spacing-12);
   --bite: calc(var(--tooth) * 0.38);
-  padding-block: calc(var(--spacing-8) + var(--bite)) calc(var(--spacing-12) + var(--bite));
-  border-radius: 0;
+  padding-top: calc(var(--spacing-8) + var(--bite));
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
   -webkit-mask:
     radial-gradient(circle at 50% 0, #0000 var(--bite), #000 calc(var(--bite) + var(--size-stroke))) top / var(--tooth) 51% repeat-x,
-    radial-gradient(circle at 50% 100%, #0000 var(--bite), #000 calc(var(--bite) + var(--size-stroke))) bottom / var(--tooth) 51% repeat-x;
+    linear-gradient(#000 0 0) bottom / 100% 50% no-repeat;
   mask:
     radial-gradient(circle at 50% 0, #0000 var(--bite), #000 calc(var(--bite) + var(--size-stroke))) top / var(--tooth) 51% repeat-x,
-    radial-gradient(circle at 50% 100%, #0000 var(--bite), #000 calc(var(--bite) + var(--size-stroke))) bottom / var(--tooth) 51% repeat-x;
+    linear-gradient(#000 0 0) bottom / 100% 50% no-repeat;
 }
 .deal__main { display: flex; flex-direction: column; gap: var(--spacing-8); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .deal__info { display: flex; flex-direction: column; gap: var(--spacing-4); min-width: 0; }
