@@ -160,7 +160,7 @@ function dealCard(item, position, wide) {
   const toEarn = hasTask && !common.program.ended;
   const earn = ui.tHtml('catalog.earnMore', { points: `<span class="deal__coins">${coin('coin--xs')}${ui.num(short)}</span>` });
   const goal = short <= 0
-    ? `<button class="btn btn--primary btn--sm btn--block" type="button" ${rewardAttrs(item, position)}>${ui.t('balance.redeem')}</button>`
+    ? `<button class="btn btn--soft btn--sm btn--block" type="button" ${rewardAttrs(item, position)}>${ui.t('balance.redeem')}</button>`
     : `<span class="deal__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><i style="width:${progress}%"></i></span>
       <span class="deal__earn num">${earn}</span>
       ${toEarn ? tradeButton(short) : ''}`;
@@ -206,6 +206,8 @@ function catalogHtml() {
   const dealsGrid = live
     ? `<div class="deal-grid">${deals.map((item, i) => dealCard(item, i + 1, deals.length % 2 === 1 && i === deals.length - 1)).join('')}</div>`
     : `<div class="reward-grid">${deals.map((item, i) => rewardCard(item, i + 1)).join('')}</div>`;
+  // Redeem on a covered deal is the soft one of the reward cards; Trade X lots more stays the strong button, so the eye
+  // goes to trading (the user, 1 Dec 2026).
   // Live deals sit on a big "sale" card in the HOT label's fire (the user, after a flash-sale reference): the title
   // drawn as a sticker, the countdown in a white pill under it, the deal cards inside. Ended: plain cards.
   const title = ui.t('catalog.deals.title');

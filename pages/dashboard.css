@@ -128,7 +128,8 @@
 .deal { gap: var(--spacing-8); padding: var(--spacing-8) var(--spacing-8) var(--spacing-12); }
 .deal__main { display: flex; flex-direction: column; gap: var(--spacing-8); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .deal__info { display: flex; flex-direction: column; gap: var(--spacing-4); min-width: 0; }
-.deal__off { position: absolute; top: 0; left: 0; padding: var(--spacing-2) var(--spacing-8); border-radius: var(--radius-tile) 0 var(--radius-control) 0; font: var(--font-role-small-em); }
+/* About a third larger than the small labels (the user): 16 on 12. */
+.deal__off { position: absolute; top: 0; left: 0; padding: var(--spacing-4) var(--spacing-12); border-radius: var(--radius-tile) 0 var(--radius-control) 0; font: var(--font-role-card); font-weight: 500; }
 .deal__price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--spacing-6); }
 .deal__now { display: inline-flex; align-items: center; gap: var(--spacing-4); align-self: center; font: var(--font-role-body-em); color: var(--ui-text-brand); }
 .deal__was { font: var(--font-role-meta); color: var(--ui-text-tertiary); }
@@ -136,7 +137,8 @@
 /* A small Redeem across the card: .btn--block's full-size floor would make it 46 (as the earn card's button). */
 .deal__goal .btn--block { min-height: var(--size-control-sm); }
 .deal__bar { display: block; height: var(--spacing-6); border-radius: var(--radius-pill); background: var(--track); overflow: hidden; }
-.deal__bar i { display: block; height: 100%; border-radius: inherit; background: var(--ui-progress-done); }
+/* The fill in the sale's fire (the user), amber to red. */
+.deal__bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ui-hot-amber), var(--ui-hot-orange) 55%, var(--ui-hot-red)); }
 .deal__earn { font: var(--font-role-small-em); color: var(--ui-text-brand); }
 .deal__coins { display: inline-flex; align-items: center; gap: var(--spacing-2); vertical-align: bottom; }
 /* A long label (Indonesian) wraps onto two lines rather than being cut. */

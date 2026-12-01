@@ -1077,7 +1077,7 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
 - A switch (data-source CATALOG_STRATEGIC) picks it; off = the flat grid as before. Off until the endpoint is live.
   No second Home kept alongside: once on, the flat /catalog stays only for partners.
 - Deals: on a big sale card in the HOT label's fire (after a flash-sale reference, the user, 1 Dec 2026): the title
-  "Flash sale" drawn as a sticker (lightning bolt, yellow fill, thick deep-red outline, a little tilted), one countdown
+  "Limited Sales" (was "Flash sale"; the user, 1 Dec 2026) drawn as a sticker (lightning bolt, yellow fill, thick deep-red outline, a little tilted), one countdown
   in a white pill under it ("● Ends in 4d 09:24:56"), the deal cards inside. Once the deals end, the plain cards show
   under "Redeem coins for rewards", without the sale card.
   Cards two per row; an odd last one takes the row, picture on the left. Each: % off on the picture, the name, the
@@ -1097,3 +1097,6 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
 - Empty answer: no rewards sections. Failed call: an error with Try again in the rewards section only; the rest of
   Home stays; never the flat grid instead.
 - Tracking: loyalty_reward_click gains `part` (p1 | p2 | p3); loyalty_rewards_view counts every reward shown.
+- Deal cards (the user, 1 Dec 2026): the % off label about a third larger (16 on 12); the progress bar in the sale's
+  fire (amber to red), not green; Redeem on a covered deal is the soft button of the reward cards, while Trade X lots
+  more stays the strong one, so the eye goes to trading.

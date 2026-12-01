@@ -323,7 +323,7 @@
   "reward.short.body": "兑换此奖励还需 {need} 金币。多交易即可攒够。",
   "reward.short.cta": "了解如何赚取金币",
   "reward.soon.login": "登录",
-  "catalog.deals.title": "限时抢购",
+  "catalog.deals.title": "限时特卖",
   "catalog.deals.ends": "{time} 后结束",
   "catalog.countdown.days": "{days}天 {time}",
   "catalog.off": "−{pct}%",
