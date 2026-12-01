@@ -18,12 +18,18 @@
 // TO CONNECT THE REAL API: make `USE_API` true and replace the body of `request()` with the real call. Everything
 // else in this file, in the adapter and in the pages stays as it is.
 
-import { joinRequirementFrom, toAccounts, toActivity, toBalance, toDashboardPage, toOrder, toOrdersPage, toPointBalancePage, toProgram, toRewards, toTiers, toTradingTaskPage } from './api-adapter.js';
+import { joinRequirementFrom, toAccounts, toActivity, toBalance, toDashboardPage, toOrder, toOrdersPage, toPointBalancePage, toProgram, toRewards, toStrategicRewards, toTiers, toTradingTaskPage } from './api-adapter.js';
 
 const USE_API = new URLSearchParams(location.search).get('source') === 'api';
 // API: Plan B (spec §61): true while the in-webview Reward Store stands in for Tada. Not sent by the loyalty API: a
 // switch on HSB's side (build setting or remote config).
 const REWARD_STORE = false;
+// API: Home's catalog in three parts (spec §89): true = Home asks catalog_strategic (deals, More rewards); false = the
+// flat /catalog grid as before. Off until the endpoint is live; HSB turns it on (build setting). Nothing else changes.
+// PREVIEW ONLY: any `catalog…` state turns it on here.
+const CATALOG_STRATEGIC = false;
+const previewCatalog = (new URLSearchParams(location.search).get('state') || '').split(',').some((s) => /^catalog(-|$)/.test(s.trim()));
+export const STRATEGIC_HOME = CATALOG_STRATEGIC || previewCatalog;
 
 const getJSON = (path) =>
   fetch(path).then((res) => {
@@ -155,6 +161,32 @@ function rewardsList() {
     .catch(() => []);
 }
 
+// API: Home's catalog in three parts (spec §89): POST {host}/pointSys/app/point/catalog_strategic in the same envelope
+// as /catalog; signed in { clientId }, guests { clientId: 0, clientGroup } (no token). The backend reads a signed-in
+// user's group itself; for guests the page names it: "direct_client", HSB's public catalogue (decided). Never cached:
+// it is asked again when the deals end (the backend then refreshes them). Null when it fails: Home shows the error in
+// the rewards section only (Try again asks again), never the flat grid.
+// Here: mock/api/loyalty-catalog-strategic.json, or …-guest.json.
+// PREVIEW ONLY: the mock's clock (common.now) is fixed, so Home's countdown runs as if it were now. 0 with the real API:
+// the deals end at their absolute time.
+export const previewClockShift = (common) => (USE_API ? 0 : Date.now() - Date.parse(common.now));
+export const GUEST_CLIENT_GROUP = 'direct_client';
+function strategicList() {
+  const file = GUEST ? 'loyalty-catalog-strategic-guest' : 'loyalty-catalog-strategic';
+  return getJSON(`../mock/api/${file}.json`)
+    .then((answer) => { if (answer.success !== true) throw new Error(`${file}: ${answer.message}`); return toStrategicRewards(answer.result); })
+    .catch(() => null);
+}
+// Home asks again (Try again, or the deals ended). PREVIEW ONLY (mock): the sample answer is the page's catalog with the
+// deals moved on two days past the mock clock, as the backend refreshes them; a `catalog-error` page stays failed.
+export async function fetchHomeCatalog(previous) {
+  if (USE_API) return strategicList();
+  if (previous === null) return null;
+  const [common, page] = await Promise.all([getJSON('../mock/common.json'), getJSON('../mock/dashboard.json')]);
+  const end = new Date(Date.parse(common.now) + 2 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');
+  return page.default.catalog.map((item) => (item.section === 'p1' ? { ...item, discountExpiration: end } : item));
+}
+
 async function pageFromApi(page) {
   if (GUEST && page === 'point-balance') return toPointBalancePage(null, null, null, null); // nothing to ask for
   if (GUEST && page === 'redemptions') return { orders: [], total: 0 }; // guests never reach it
@@ -164,6 +196,10 @@ async function pageFromApi(page) {
     return { orders: rememberOrders(first.orders), total: first.total };
   }
   const task = await taskGet();
+  if (page === 'dashboard' && STRATEGIC_HOME) {
+    const [extra, catalog] = await Promise.all([uiOnly(), strategicList()]);
+    return toDashboardPage(task, { ...extra, rewards: [], catalog });
+  }
   if (page === 'dashboard') return toDashboardPage(task, { ...(await uiOnly()), rewards: await rewardsList() });
   if (page === 'trading-task') {
     // No history call for a user without a trading task.

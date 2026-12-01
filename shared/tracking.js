@@ -19,7 +19,7 @@ import { highestTier } from './tiers.js';
 
 const PARAMS = ['source', 'from', 'target', 'tab', 'range', 'trigger', 'capped', 'eligible', 'tier', 'next_tier', 'position',
   'reward_id', 'reward_name', 'affordable', 'reward_count', 'has_earn_card', 'status', 'kind', 'item_type', 'error_scope',
-  'tour_step', 'step_count', 'section', 'filter', 'category', 'badge', 'outcome', 'price_range', 'short_range'];
+  'tour_step', 'step_count', 'section', 'filter', 'category', 'badge', 'outcome', 'price_range', 'short_range', 'part'];
 const CLEARED = Object.fromEntries(PARAMS.map((name) => [name, undefined]));
 const MAX_VALUE = 100; // GA4: longer values are cut
 

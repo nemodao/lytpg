@@ -125,6 +125,45 @@
         "tier-reached": "Still VIP with $5,200 deposited (past Platinum): Next tier Platinum, as Earn (spec §76).",
         "tier-unknown": "MT5 group not one of the four tiers: no tier card (and no tier label on the balance)."
       }
+    },
+    {
+      "title": "Home catalog P1/P2/P3 (catalog_strategic; any catalog state turns it on, PREVIEW ONLY)",
+      "states": [
+        "catalog",
+        "catalog-p1-1",
+        "catalog-p1-2",
+        "catalog-p1-3",
+        "catalog-afford",
+        "catalog-ending",
+        "catalog-no-p1",
+        "catalog-empty",
+        "catalog-error",
+        "catalog-guest"
+      ],
+      "labels": {
+        "catalog": "Catalog: P1/P2/P3",
+        "catalog-p1-1": "Catalog: 1 deal",
+        "catalog-p1-2": "Catalog: 2 deals",
+        "catalog-p1-3": "Catalog: 3 deals",
+        "catalog-afford": "Catalog: some deals affordable",
+        "catalog-ending": "Catalog: deals end in 20 s",
+        "catalog-no-p1": "Catalog: no deals",
+        "catalog-empty": "Catalog: empty",
+        "catalog-error": "Catalog: failed",
+        "catalog-guest": "Catalog: guest"
+      },
+      "descriptions": {
+        "catalog": "Home from catalog_strategic, balance 800: four deals (struck price, % off, one shared countdown, Earn N more, progress, about N lots), then More rewards (P2 then P3, in the order sent).",
+        "catalog-p1-1": "One deal: one wide card.",
+        "catalog-p1-2": "Two deals: one row.",
+        "catalog-p1-3": "Three deals: two, then one wide card.",
+        "catalog-afford": "Balance 1,000: the first three deals are covered and show Redeem in place of Earn N more.",
+        "catalog-ending": "The deals end 20 seconds after opening: at zero the cards turn plain and the page asks for the catalog again (the sample answer moves the end two days on).",
+        "catalog-no-p1": "The backend sent no deal: More rewards only.",
+        "catalog-empty": "No rewards (empty pool or group without a programme): no rewards sections; the Explore card stays.",
+        "catalog-error": "catalog_strategic failed: the rewards section shows an error with Try again; the rest of Home stays.",
+        "catalog-guest": "Guest (clientGroup direct_client): the four cheapest gifts as deals, no about-N-lots line, Earn N more is the full price."
+      }
     }
   ],
   "default": {
@@ -233,7 +272,177 @@
       ],
       "checkedDays": 3,
       "checkedToday": false
-    }
+    },
+    "catalog": [
+      {
+        "id": "101",
+        "name": "JBL Flip 6",
+        "points": 900,
+        "image": "../assets/images/rewards/gift-113.webp",
+        "category": "gadget_electronics",
+        "badge": "hot",
+        "section": "p1",
+        "discountPct": 15,
+        "originalPoints": 1059,
+        "discountExpiration": "2026-10-18T16:59:59Z"
+      },
+      {
+        "id": "102",
+        "name": "GoPro HERO13",
+        "points": 950,
+        "image": "../assets/images/rewards/gift-112.webp",
+        "category": "gadget_electronics",
+        "badge": null,
+        "section": "p1",
+        "discountPct": 12,
+        "originalPoints": 1080,
+        "discountExpiration": "2026-10-18T16:59:59Z"
+      },
+      {
+        "id": "103",
+        "name": "Apple Watch Series 10",
+        "points": 1000,
+        "image": "../assets/images/rewards/gift-110.webp",
+        "category": "gadget_electronics",
+        "badge": "new",
+        "section": "p1",
+        "discountPct": 18,
+        "originalPoints": 1220,
+        "discountExpiration": "2026-10-18T16:59:59Z"
+      },
+      {
+        "id": "104",
+        "name": "Sony WH-1000XM5",
+        "points": 1100,
+        "image": "../assets/images/rewards/gift-111.webp",
+        "category": "gadget_electronics",
+        "badge": null,
+        "section": "p1",
+        "discountPct": 10,
+        "originalPoints": 1222,
+        "discountExpiration": "2026-10-18T16:59:59Z"
+      },
+      {
+        "id": "201",
+        "name": "AirPods Pro 2",
+        "points": 2280,
+        "image": "../assets/images/rewards/gift-02.webp",
+        "category": "gadget_electronics",
+        "badge": null,
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
+      },
+      {
+        "id": "202",
+        "name": "Tokopedia e-Voucher Rp500.000",
+        "points": 5000,
+        "image": "../assets/images/rewards/gift-140.webp",
+        "category": "shopping_voucher",
+        "badge": null,
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
+      },
+      {
+        "id": "203",
+        "name": "Nintendo Switch",
+        "points": 30000,
+        "image": "../assets/images/rewards/gift-06.webp",
+        "category": "gadget_electronics",
+        "badge": null,
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
+      },
+      {
+        "id": "204",
+        "name": "PlayStation 5",
+        "points": 45000,
+        "image": "../assets/images/rewards/gift-07.webp",
+        "category": "gadget_electronics",
+        "badge": "hot",
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
+      },
+      {
+        "id": "205",
+        "name": "Galaxy Z Fold",
+        "points": 90000,
+        "image": "../assets/images/rewards/gift-05.webp",
+        "category": "gadget_electronics",
+        "badge": null,
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
+      },
+      {
+        "id": "206",
+        "name": "iPhone 16 Pro",
+        "points": 95020,
+        "image": "../assets/images/rewards/gift-01.webp",
+        "category": "gadget_electronics",
+        "badge": "new",
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
+      },
+      {
+        "id": "301",
+        "name": "Chatime e-Voucher Rp50.000",
+        "points": 700,
+        "image": "../assets/images/rewards/gift-134.webp",
+        "category": "fnb_voucher",
+        "badge": null,
+        "section": "p3",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
+      },
+      {
+        "id": "302",
+        "name": "Kopi Kenangan e-Voucher Rp50.000",
+        "points": 600,
+        "image": "../assets/images/rewards/gift-130.webp",
+        "category": "fnb_voucher",
+        "badge": null,
+        "section": "p3",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
+      },
+      {
+        "id": "303",
+        "name": "Alfamart e-Voucher Rp50.000",
+        "points": 500,
+        "image": "../assets/images/rewards/gift-145.webp",
+        "category": "shopping_voucher",
+        "badge": null,
+        "section": "p3",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
+      },
+      {
+        "id": "304",
+        "name": "Indomaret e-Voucher Rp50.000",
+        "points": 300,
+        "image": "../assets/images/rewards/gift-146.webp",
+        "category": "shopping_voucher",
+        "badge": null,
+        "section": "p3",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
+      }
+    ]
   },
   "states": {
     "first-visit": {
@@ -572,6 +781,952 @@
                 "ptsPerLot": 70
               }
             ]
+          }
+        ]
+      }
+    },
+    "catalog": {
+      "common": {
+        "balance": {
+          "available": 800
+        }
+      }
+    },
+    "catalog-p1-1": {
+      "common": {
+        "balance": {
+          "available": 800
+        }
+      },
+      "page": {
+        "catalog": [
+          {
+            "id": "101",
+            "name": "JBL Flip 6",
+            "points": 900,
+            "image": "../assets/images/rewards/gift-113.webp",
+            "category": "gadget_electronics",
+            "badge": "hot",
+            "section": "p1",
+            "discountPct": 15,
+            "originalPoints": 1059,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "201",
+            "name": "AirPods Pro 2",
+            "points": 2280,
+            "image": "../assets/images/rewards/gift-02.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "202",
+            "name": "Tokopedia e-Voucher Rp500.000",
+            "points": 5000,
+            "image": "../assets/images/rewards/gift-140.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "203",
+            "name": "Nintendo Switch",
+            "points": 30000,
+            "image": "../assets/images/rewards/gift-06.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "204",
+            "name": "PlayStation 5",
+            "points": 45000,
+            "image": "../assets/images/rewards/gift-07.webp",
+            "category": "gadget_electronics",
+            "badge": "hot",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "205",
+            "name": "Galaxy Z Fold",
+            "points": 90000,
+            "image": "../assets/images/rewards/gift-05.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "206",
+            "name": "iPhone 16 Pro",
+            "points": 95020,
+            "image": "../assets/images/rewards/gift-01.webp",
+            "category": "gadget_electronics",
+            "badge": "new",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "301",
+            "name": "Chatime e-Voucher Rp50.000",
+            "points": 700,
+            "image": "../assets/images/rewards/gift-134.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "302",
+            "name": "Kopi Kenangan e-Voucher Rp50.000",
+            "points": 600,
+            "image": "../assets/images/rewards/gift-130.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "303",
+            "name": "Alfamart e-Voucher Rp50.000",
+            "points": 500,
+            "image": "../assets/images/rewards/gift-145.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "304",
+            "name": "Indomaret e-Voucher Rp50.000",
+            "points": 300,
+            "image": "../assets/images/rewards/gift-146.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          }
+        ]
+      }
+    },
+    "catalog-p1-2": {
+      "common": {
+        "balance": {
+          "available": 800
+        }
+      },
+      "page": {
+        "catalog": [
+          {
+            "id": "101",
+            "name": "JBL Flip 6",
+            "points": 900,
+            "image": "../assets/images/rewards/gift-113.webp",
+            "category": "gadget_electronics",
+            "badge": "hot",
+            "section": "p1",
+            "discountPct": 15,
+            "originalPoints": 1059,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "102",
+            "name": "GoPro HERO13",
+            "points": 950,
+            "image": "../assets/images/rewards/gift-112.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p1",
+            "discountPct": 12,
+            "originalPoints": 1080,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "201",
+            "name": "AirPods Pro 2",
+            "points": 2280,
+            "image": "../assets/images/rewards/gift-02.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "202",
+            "name": "Tokopedia e-Voucher Rp500.000",
+            "points": 5000,
+            "image": "../assets/images/rewards/gift-140.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "203",
+            "name": "Nintendo Switch",
+            "points": 30000,
+            "image": "../assets/images/rewards/gift-06.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "204",
+            "name": "PlayStation 5",
+            "points": 45000,
+            "image": "../assets/images/rewards/gift-07.webp",
+            "category": "gadget_electronics",
+            "badge": "hot",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "205",
+            "name": "Galaxy Z Fold",
+            "points": 90000,
+            "image": "../assets/images/rewards/gift-05.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "206",
+            "name": "iPhone 16 Pro",
+            "points": 95020,
+            "image": "../assets/images/rewards/gift-01.webp",
+            "category": "gadget_electronics",
+            "badge": "new",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "301",
+            "name": "Chatime e-Voucher Rp50.000",
+            "points": 700,
+            "image": "../assets/images/rewards/gift-134.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "302",
+            "name": "Kopi Kenangan e-Voucher Rp50.000",
+            "points": 600,
+            "image": "../assets/images/rewards/gift-130.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "303",
+            "name": "Alfamart e-Voucher Rp50.000",
+            "points": 500,
+            "image": "../assets/images/rewards/gift-145.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "304",
+            "name": "Indomaret e-Voucher Rp50.000",
+            "points": 300,
+            "image": "../assets/images/rewards/gift-146.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          }
+        ]
+      }
+    },
+    "catalog-p1-3": {
+      "common": {
+        "balance": {
+          "available": 800
+        }
+      },
+      "page": {
+        "catalog": [
+          {
+            "id": "101",
+            "name": "JBL Flip 6",
+            "points": 900,
+            "image": "../assets/images/rewards/gift-113.webp",
+            "category": "gadget_electronics",
+            "badge": "hot",
+            "section": "p1",
+            "discountPct": 15,
+            "originalPoints": 1059,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "102",
+            "name": "GoPro HERO13",
+            "points": 950,
+            "image": "../assets/images/rewards/gift-112.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p1",
+            "discountPct": 12,
+            "originalPoints": 1080,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "103",
+            "name": "Apple Watch Series 10",
+            "points": 1000,
+            "image": "../assets/images/rewards/gift-110.webp",
+            "category": "gadget_electronics",
+            "badge": "new",
+            "section": "p1",
+            "discountPct": 18,
+            "originalPoints": 1220,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "201",
+            "name": "AirPods Pro 2",
+            "points": 2280,
+            "image": "../assets/images/rewards/gift-02.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "202",
+            "name": "Tokopedia e-Voucher Rp500.000",
+            "points": 5000,
+            "image": "../assets/images/rewards/gift-140.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "203",
+            "name": "Nintendo Switch",
+            "points": 30000,
+            "image": "../assets/images/rewards/gift-06.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "204",
+            "name": "PlayStation 5",
+            "points": 45000,
+            "image": "../assets/images/rewards/gift-07.webp",
+            "category": "gadget_electronics",
+            "badge": "hot",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "205",
+            "name": "Galaxy Z Fold",
+            "points": 90000,
+            "image": "../assets/images/rewards/gift-05.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "206",
+            "name": "iPhone 16 Pro",
+            "points": 95020,
+            "image": "../assets/images/rewards/gift-01.webp",
+            "category": "gadget_electronics",
+            "badge": "new",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "301",
+            "name": "Chatime e-Voucher Rp50.000",
+            "points": 700,
+            "image": "../assets/images/rewards/gift-134.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "302",
+            "name": "Kopi Kenangan e-Voucher Rp50.000",
+            "points": 600,
+            "image": "../assets/images/rewards/gift-130.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "303",
+            "name": "Alfamart e-Voucher Rp50.000",
+            "points": 500,
+            "image": "../assets/images/rewards/gift-145.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "304",
+            "name": "Indomaret e-Voucher Rp50.000",
+            "points": 300,
+            "image": "../assets/images/rewards/gift-146.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          }
+        ]
+      }
+    },
+    "catalog-afford": {
+      "common": {
+        "balance": {
+          "available": 1000
+        }
+      }
+    },
+    "catalog-ending": {
+      "common": {
+        "balance": {
+          "available": 800
+        }
+      },
+      "page": {
+        "catalog": [
+          {
+            "id": "101",
+            "name": "JBL Flip 6",
+            "points": 900,
+            "image": "../assets/images/rewards/gift-113.webp",
+            "category": "gadget_electronics",
+            "badge": "hot",
+            "section": "p1",
+            "discountPct": 15,
+            "originalPoints": 1059,
+            "discountExpiration": "2026-10-14T07:35:20Z"
+          },
+          {
+            "id": "102",
+            "name": "GoPro HERO13",
+            "points": 950,
+            "image": "../assets/images/rewards/gift-112.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p1",
+            "discountPct": 12,
+            "originalPoints": 1080,
+            "discountExpiration": "2026-10-14T07:35:20Z"
+          },
+          {
+            "id": "103",
+            "name": "Apple Watch Series 10",
+            "points": 1000,
+            "image": "../assets/images/rewards/gift-110.webp",
+            "category": "gadget_electronics",
+            "badge": "new",
+            "section": "p1",
+            "discountPct": 18,
+            "originalPoints": 1220,
+            "discountExpiration": "2026-10-14T07:35:20Z"
+          },
+          {
+            "id": "104",
+            "name": "Sony WH-1000XM5",
+            "points": 1100,
+            "image": "../assets/images/rewards/gift-111.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p1",
+            "discountPct": 10,
+            "originalPoints": 1222,
+            "discountExpiration": "2026-10-14T07:35:20Z"
+          },
+          {
+            "id": "201",
+            "name": "AirPods Pro 2",
+            "points": 2280,
+            "image": "../assets/images/rewards/gift-02.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "202",
+            "name": "Tokopedia e-Voucher Rp500.000",
+            "points": 5000,
+            "image": "../assets/images/rewards/gift-140.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "203",
+            "name": "Nintendo Switch",
+            "points": 30000,
+            "image": "../assets/images/rewards/gift-06.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "204",
+            "name": "PlayStation 5",
+            "points": 45000,
+            "image": "../assets/images/rewards/gift-07.webp",
+            "category": "gadget_electronics",
+            "badge": "hot",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "205",
+            "name": "Galaxy Z Fold",
+            "points": 90000,
+            "image": "../assets/images/rewards/gift-05.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "206",
+            "name": "iPhone 16 Pro",
+            "points": 95020,
+            "image": "../assets/images/rewards/gift-01.webp",
+            "category": "gadget_electronics",
+            "badge": "new",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "301",
+            "name": "Chatime e-Voucher Rp50.000",
+            "points": 700,
+            "image": "../assets/images/rewards/gift-134.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "302",
+            "name": "Kopi Kenangan e-Voucher Rp50.000",
+            "points": 600,
+            "image": "../assets/images/rewards/gift-130.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "303",
+            "name": "Alfamart e-Voucher Rp50.000",
+            "points": 500,
+            "image": "../assets/images/rewards/gift-145.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "304",
+            "name": "Indomaret e-Voucher Rp50.000",
+            "points": 300,
+            "image": "../assets/images/rewards/gift-146.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          }
+        ]
+      }
+    },
+    "catalog-no-p1": {
+      "common": {
+        "balance": {
+          "available": 800
+        }
+      },
+      "page": {
+        "catalog": [
+          {
+            "id": "201",
+            "name": "AirPods Pro 2",
+            "points": 2280,
+            "image": "../assets/images/rewards/gift-02.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "202",
+            "name": "Tokopedia e-Voucher Rp500.000",
+            "points": 5000,
+            "image": "../assets/images/rewards/gift-140.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "203",
+            "name": "Nintendo Switch",
+            "points": 30000,
+            "image": "../assets/images/rewards/gift-06.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "204",
+            "name": "PlayStation 5",
+            "points": 45000,
+            "image": "../assets/images/rewards/gift-07.webp",
+            "category": "gadget_electronics",
+            "badge": "hot",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "205",
+            "name": "Galaxy Z Fold",
+            "points": 90000,
+            "image": "../assets/images/rewards/gift-05.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "206",
+            "name": "iPhone 16 Pro",
+            "points": 95020,
+            "image": "../assets/images/rewards/gift-01.webp",
+            "category": "gadget_electronics",
+            "badge": "new",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "301",
+            "name": "Chatime e-Voucher Rp50.000",
+            "points": 700,
+            "image": "../assets/images/rewards/gift-134.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "302",
+            "name": "Kopi Kenangan e-Voucher Rp50.000",
+            "points": 600,
+            "image": "../assets/images/rewards/gift-130.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "303",
+            "name": "Alfamart e-Voucher Rp50.000",
+            "points": 500,
+            "image": "../assets/images/rewards/gift-145.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "304",
+            "name": "Indomaret e-Voucher Rp50.000",
+            "points": 300,
+            "image": "../assets/images/rewards/gift-146.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p3",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          }
+        ]
+      }
+    },
+    "catalog-empty": {
+      "common": {
+        "balance": {
+          "available": 800
+        }
+      },
+      "page": {
+        "catalog": []
+      }
+    },
+    "catalog-error": {
+      "common": {
+        "balance": {
+          "available": 800
+        }
+      },
+      "page": {
+        "catalog": null
+      }
+    },
+    "catalog-guest": {
+      "common": {
+        "guest": true,
+        "balance": {
+          "available": 0
+        },
+        "accounts": [],
+        "selectedAccountId": null,
+        "program": {
+          "joinRequirement": "signup"
+        }
+      },
+      "page": {
+        "catalog": [
+          {
+            "id": "304",
+            "name": "Indomaret e-Voucher Rp50.000",
+            "points": 300,
+            "image": "../assets/images/rewards/gift-146.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p1",
+            "discountPct": 20,
+            "originalPoints": 375,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "303",
+            "name": "Alfamart e-Voucher Rp50.000",
+            "points": 500,
+            "image": "../assets/images/rewards/gift-145.webp",
+            "category": "shopping_voucher",
+            "badge": null,
+            "section": "p1",
+            "discountPct": 14,
+            "originalPoints": 581,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "302",
+            "name": "Kopi Kenangan e-Voucher Rp50.000",
+            "points": 600,
+            "image": "../assets/images/rewards/gift-130.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p1",
+            "discountPct": 11,
+            "originalPoints": 674,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "301",
+            "name": "Chatime e-Voucher Rp50.000",
+            "points": 700,
+            "image": "../assets/images/rewards/gift-134.webp",
+            "category": "fnb_voucher",
+            "badge": null,
+            "section": "p1",
+            "discountPct": 16,
+            "originalPoints": 833,
+            "discountExpiration": "2026-10-18T16:59:59Z"
+          },
+          {
+            "id": "101",
+            "name": "JBL Flip 6",
+            "points": 900,
+            "image": "../assets/images/rewards/gift-113.webp",
+            "category": "gadget_electronics",
+            "badge": "hot",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "102",
+            "name": "GoPro HERO13",
+            "points": 950,
+            "image": "../assets/images/rewards/gift-112.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "103",
+            "name": "Apple Watch Series 10",
+            "points": 1000,
+            "image": "../assets/images/rewards/gift-110.webp",
+            "category": "gadget_electronics",
+            "badge": "new",
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "104",
+            "name": "Sony WH-1000XM5",
+            "points": 1100,
+            "image": "../assets/images/rewards/gift-111.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "201",
+            "name": "AirPods Pro 2",
+            "points": 2280,
+            "image": "../assets/images/rewards/gift-02.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
+          },
+          {
+            "id": "203",
+            "name": "Nintendo Switch",
+            "points": 30000,
+            "image": "../assets/images/rewards/gift-06.webp",
+            "category": "gadget_electronics",
+            "badge": null,
+            "section": "p2",
+            "discountPct": null,
+            "originalPoints": null,
+            "discountExpiration": null
           }
         ]
       }

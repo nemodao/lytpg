@@ -74,6 +74,17 @@ Example file: `mock/dashboard.json` (`default`)
 | `rewards[].description` | string or null | `"256GB, Desert Titanium"` | One line about the reward (point_featured_gift.gift_description), on its store page under "About this reward"; no section when null. |
 | `rewards[].badge` | "hot" | "new" | null | `"hot"` | "Hot" or "New" on the reward's picture in the store; `hot` rewards come first in Popular Rewards. |
 | `rewards[].showOnHome` | boolean | `true` | True for the rewards Home's grid shows (point_featured_gift.show_on_dashboard). The store shows every reward. |
+| `catalog` | array | null |  | Home's catalog in three parts (spec §89), from POST /app/point/catalog_strategic: signed in { clientId }, guests { clientId: 0, clientGroup: "direct_client" }. Read only while the switch CATALOG_STRATEGIC (data-source) is on; then `rewards` is not used. Order as sent: P1, then P2, then P3, each part ordered by the backend. Empty list: no rewards sections. Null: the call failed; the rewards section shows an error with Try again. |
+| `catalog[].id` | string | `"101"` | As rewards[].id. |
+| `catalog[].name` | string | `"JBL Flip 6"` | As rewards[].name. |
+| `catalog[].points` | number | `900` | The real price in coins (what the user pays). On a deal it is the price shown big; the struck price is originalPoints. |
+| `catalog[].image` | string | `"../assets/images/rewards/gift-113.webp"` | As rewards[].image: a full URL (API `image`, gift_image_url). |
+| `catalog[].category` | string | `"gadget_electronics"` | As rewards[].category (tracking only on Home). |
+| `catalog[].badge` | "hot" | "new" | null | `"hot"` | As rewards[].badge. Not shown on Home. |
+| `catalog[].section` | "p1" | "p2" | "p3" | `"p1"` | "p1" = a deal (just out of reach, struck price, countdown); "p2" = pricier gifts; "p3" = cheaper ones. P2 and P3 show under More rewards. Items with another value are dropped. |
+| `catalog[].discountPct` | number | null | `15` | P1 only: the % off shown on the picture (whole number, 10–20). Null elsewhere. |
+| `catalog[].originalPoints` | number | null | `1059` | P1 only: the struck price, above `points`. Null elsewhere, and on a P1 item whose originalPoints is not above points (then no % off either). |
+| `catalog[].discountExpiration` | string | null | `"2026-10-18T16:59:59Z"` | P1 only: when the deals end, UTC ISO (e.g. "2027-01-08T16:59:59Z"), the same on every P1 item: one countdown in the deals' head. At zero the deals turn into plain cards and the page asks catalog_strategic again once; the backend answers with new deals. |
 | `checkIn.enabled` | boolean | `false` | Shows the daily check-in card (future feature, off by default). |
 | `checkIn.rewards[]` | number | `[10, 10, 20, 20, 30, 50, 100]` | Coins for each of the seven check-in days, in order. |
 | `checkIn.checkedDays` | number | `3` | How many days in a row the user has checked in. |

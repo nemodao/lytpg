@@ -7,6 +7,8 @@ import { createActivityFeed } from '../shared/activity-feed.js';
 import { initTracking, priceRange, trackView } from '../shared/tracking.js';
 import { appHeader, balanceBlock, coin, mountJoinSheet, tierCard, mountStoreLinks, redeemAttrs, showStatus, tourButton } from '../shared/components.js';
 import { refit } from '../shared/fit.js';
+import { STRATEGIC_HOME, fetchHomeCatalog, previewClockShift } from '../shared/data-source.js';
+import { defaultAccountId, tierIndex } from '../shared/tiers.js';
 
 const { common, page, ui } = await load('dashboard');
 // `no-task-trading` state: the programme runs no trading task, so the "earn coins" card (and the Earn tab) are hidden.
@@ -55,8 +57,10 @@ const EARN_CELL = 3; // the "earn coins" card is the 3rd cell
 // not counted), `reward_id` and `reward_name` as HSB sends them, `affordable` whether the balance covers the price (no
 // amount is sent; not sent for guests, whose balance is always 0: spec §62), and since spec §62 `section` = home, the
 // reward's `category`, `badge` = none (Home's cards show no label) and `price_range`.
+// With catalog_strategic (spec §89) the event also names the reward's `part`: p1 (a deal), p2 or p3.
+const rewardAttrs = (item, position) => `${redeemAttrs(common, 'reward', 'reward')} data-reward="${ui.esc(item.id)}" data-track="loyalty_reward_click" data-track-position="${position}" data-track-reward_id="${ui.esc(item.id)}" data-track-reward_name="${ui.esc(item.name)}"${common.guest ? '' : ` data-track-affordable="${common.balance.available >= item.points}"`} data-track-section="home"${item.section ? ` data-track-part="${item.section}"` : ''} data-track-category="${ui.esc(item.category || 'none')}" data-track-badge="none" data-track-price_range="${priceRange(item.points)}"`;
 const rewardCard = (item, position) => `
-  <button class="card card--solid reward-card" type="button" ${redeemAttrs(common, 'reward', 'reward')} data-reward="${ui.esc(item.id)}" data-track="loyalty_reward_click" data-track-position="${position}" data-track-reward_id="${ui.esc(item.id)}" data-track-reward_name="${ui.esc(item.name)}"${common.guest ? '' : ` data-track-affordable="${common.balance.available >= item.points}"`} data-track-section="home" data-track-category="${ui.esc(item.category || 'none')}" data-track-badge="none" data-track-price_range="${priceRange(item.points)}">
+  <button class="card card--solid reward-card" type="button" ${rewardAttrs(item, position)}>
     <span class="reward-card__art">${item.image ? `<img src="${ui.esc(item.image)}" alt="" loading="lazy" decoding="async">` : ''}</span>
     <span class="reward-card__name">${ui.esc(item.name)}</span>
     <span class="reward-card__foot">
@@ -89,7 +93,7 @@ const moreCard = () => {
     <div class="rewards-more__head">
       <img class="rewards-more__art" src="../assets/images/home/giftbox.webp" alt="">
       <div class="stack stack--tight grow">
-        <h3 class="t-card">${ui.t(rewards.length ? 'rewards.more.title' : 'rewards.more.titleAlone')}</h3>
+        <h3 class="t-card">${ui.t(shownCount() ? 'rewards.more.title' : 'rewards.more.titleAlone')}</h3>
         <p class="t-note c-2 num">${available > 0 ? ui.t('rewards.more.body', { points: ui.num(available) }) : ui.t('rewards.more.bodyNoCoins')}</p>
         <button class="btn btn--primary btn--sm rewards-more__cta" type="button" ${redeemAttrs(common, 'redeem', 'explore')} data-track="loyalty_card_click" data-track-target="rewards">${ui.t('rewards.more.button')}${ui.icon('right', 'icon--sm')}</button>
       </div>
@@ -105,12 +109,149 @@ function rewardsGrid() {
   return `<div class="reward-grid">${cells.map((cell) => (cell.earn ? earnCard() : rewardCard(cell.item, cell.position))).join('')}</div>`;
 }
 
+// ---- Home's catalog in three parts (spec §89), when catalog_strategic is on (data-source STRATEGIC_HOME) ----
+// P1 "deals": the gifts just out of reach, with a struck price, % off and one countdown for all of them (in the head);
+// each card shows how far the balance is (progress), "Earn N more" (to Earn) and about how many lots that is, or Redeem
+// once the balance covers the price. P2 and P3 follow as "More rewards", plain cards, in the order sent. When the deals
+// end, the cards turn plain and the catalog is asked for again (the backend refreshes the deals); if the answer still
+// ends in the past (the phone's clock is off), they stay plain: no second call. `catalog` null = the call failed: an
+// error with Try again in this section only; the rest of Home stays. Empty: no rewards sections (the Explore card stays).
+let catalog = page.catalog;
+const shift = previewClockShift(common); // PREVIEW ONLY: 0 with the real API
+let endAt = 0;
+let asked = false; // the catalog was asked for again after the deals ended
+const setEnd = () => {
+  const deal = catalog?.find((item) => item.section === 'p1' && item.discountExpiration);
+  endAt = deal ? Date.parse(deal.discountExpiration) + shift : 0;
+};
+setEnd();
+const dealsLive = () => endAt > Date.now();
+const shownCount = () => (STRATEGIC_HOME ? catalog?.length ?? 0 : rewards.length);
+
+// "≈ N lots": the coins still needed at the best rate of the user's highest-tier account (the first row of its rates,
+// which come highest first), rounded up to 0.01 lot as lots show everywhere (spec §79). Hidden for guests, users who
+// still need KYC or a first deposit, and accounts not on one of the four tiers.
+const lotRate = (() => {
+  if (common.guest || common.program.joinRequirement) return null;
+  const accounts = common.accounts ?? [];
+  const id = defaultAccountId(accounts, common.selectedAccountId);
+  const account = accounts.find((item) => item.id === id);
+  return account && tierIndex(account) >= 0 ? account.rates?.[0]?.ptsPerLot || null : null;
+})();
+const lotsFor = (short) => Math.ceil((short / lotRate) * 100 - 1e-9) / 100;
+
+const pad = (value) => String(value).padStart(2, '0');
+function timeLeft() {
+  const s = Math.max(0, Math.floor((endAt - Date.now()) / 1000));
+  const time = `${pad(Math.floor((s % 86400) / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
+  const days = Math.floor(s / 86400);
+  return days ? ui.t('catalog.countdown.days', { days, time }) : time;
+}
+
+function dealCard(item, position, wide) {
+  const balance = common.guest ? 0 : common.balance.available;
+  const short = item.points - balance;
+  const progress = Math.min(100, Math.max(0, Math.floor((balance / item.points) * 100)));
+  const toEarn = hasTask && !common.program.ended;
+  const earn = ui.tHtml('catalog.earnMore', { points: `<span class="deal__coins">${coin('coin--xs')}${ui.num(short)}</span>` });
+  const goal = short <= 0
+    ? `<button class="btn btn--primary btn--sm btn--block" type="button" ${rewardAttrs(item, position)}>${ui.t('balance.redeem')}</button>`
+    : `<span class="deal__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><i style="width:${progress}%"></i></span>
+      <span class="deal__goal-row">
+        ${toEarn ? `<a class="deal__earn num" href="${ui.href('trading-task.html')}" data-track="loyalty_card_click" data-track-target="earn">${earn}</a>` : `<span class="deal__earn num">${earn}</span>`}
+        ${lotRate ? `<span class="deal__lots num">${ui.t('catalog.lots', { lots: ui.lots(lotsFor(short)), lotUnit: ui.lotUnit(lotsFor(short)) })}</span>` : ''}
+      </span>`;
+  return `
+  <article class="card card--solid deal${wide ? ' deal--wide' : ''}">
+    <button class="deal__main" type="button" ${rewardAttrs(item, position)}>
+      <span class="reward-card__art deal__art">${item.image ? `<img src="${ui.esc(item.image)}" alt="" loading="lazy" decoding="async">` : ''}${item.discountPct ? `<b class="deal__off num">${ui.t('catalog.off', { pct: item.discountPct })}</b>` : ''}</span>
+      <span class="deal__info">
+        <span class="reward-card__name">${ui.esc(item.name)}</span>
+        <span class="deal__price num"><span class="deal__now">${coin('coin--xs')}${ui.num(item.points)}</span>${item.originalPoints ? `<s class="deal__was">${ui.num(item.originalPoints)}</s>` : ''}</span>
+      </span>
+    </button>
+    <div class="deal__goal">${goal}</div>
+  </article>`;
+}
+
+function catalogHtml() {
+  if (catalog === null) {
+    return `
+    <section class="card catalog-error" role="alert">
+      <h3 class="t-card">${ui.t('catalog.error.title')}</h3>
+      <p class="t-note c-2">${ui.t('error.body')}</p>
+      <button class="btn btn--primary btn--sm catalog-error__retry" type="button" data-catalog-retry>${ui.t('common.retry')}</button>
+    </section>`;
+  }
+  const deals = catalog.filter((item) => item.section === 'p1');
+  const more = catalog.filter((item) => item.section !== 'p1');
+  const live = dealsLive();
+  const dealsGrid = live
+    ? `<div class="deal-grid">${deals.map((item, i) => dealCard(item, i + 1, deals.length % 2 === 1 && i === deals.length - 1)).join('')}</div>`
+    : `<div class="reward-grid">${deals.map((item, i) => rewardCard(item, i + 1)).join('')}</div>`;
+  return `
+    ${deals.length ? `
+    <div class="rewards-head deals-head">
+      <h2 class="section-title">${ui.t('catalog.deals.title')}</h2>
+      ${live ? `<span class="deals-timer num" role="timer">${ui.icon('clock', 'icon--sm')}<span>${ui.tHtml('catalog.deals.ends', { time: `<b class="deals-timer__time">${timeLeft()}</b>` })}</span></span>` : ''}
+    </div>
+    ${dealsGrid}` : ''}
+    ${more.length ? `
+    <div class="rewards-head more-head">
+      <h2 class="section-title">${ui.t('catalog.more.title')}</h2>
+      <button class="text-btn more-head__all" type="button" ${redeemAttrs(common, 'redeem', 'explore')} data-track="loyalty_card_click" data-track-target="rewards">${ui.t('store.seeAll')}${ui.icon('right', 'icon--sm')}</button>
+    </div>
+    <div class="reward-grid">${more.map((item, i) => rewardCard(item, deals.length + i + 1)).join('')}</div>` : ''}`;
+}
+
+let ticker = 0;
+function renderCatalog() {
+  const host = app.querySelector('.home-catalog');
+  host.innerHTML = catalogHtml();
+  fitPrices();
+  clearInterval(ticker);
+  if (dealsLive()) ticker = setInterval(tick, 1000);
+}
+function tick() {
+  if (dealsLive()) {
+    const time = app.querySelector('.deals-timer__time');
+    if (time) time.textContent = timeLeft();
+    return;
+  }
+  renderCatalog(); // the deals ended: plain cards while the catalog is asked for again
+  if (asked) return;
+  asked = true;
+  fetchHomeCatalog(catalog).then((next) => {
+    if (!next) return; // keep the last good list
+    catalog = next;
+    setEnd();
+    asked = !dealsLive(); // still in the past: stay plain, no loop
+    renderCatalog();
+  });
+}
+function mountCatalog() {
+  if (dealsLive()) ticker = setInterval(tick, 1000);
+  app.addEventListener('click', (event) => {
+    const retry = event.target.closest('[data-catalog-retry]');
+    if (!retry) return;
+    retry.disabled = true;
+    fetchHomeCatalog(catalog).then((next) => {
+      catalog = next;
+      setEnd();
+      asked = false;
+      renderCatalog();
+    });
+  });
+}
+
 // loyalty_rewards_view: the grid was seen (its first card at least half on screen; the whole grid can be taller than
 // the screen), once per page load; the denominator of the reward clicks. With no rewards (empty catalog, or it failed)
 // it is sent at once with reward_count 0.
 function watchRewards() {
-  const params = { reward_count: shownRewards.length, has_earn_card: withEarn && shownRewards.length > 0 };
-  const grid = app.querySelector('.reward-grid');
+  const params = STRATEGIC_HOME
+    ? { reward_count: catalog?.length ?? 0, has_earn_card: false }
+    : { reward_count: shownRewards.length, has_earn_card: withEarn && shownRewards.length > 0 };
+  const grid = app.querySelector('.deal-grid, .reward-grid');
   if (!grid) { trackView('loyalty_rewards_view', params); return; }
   new IntersectionObserver((entries, observer) => {
     if (entries.some((entry) => entry.isIntersecting)) { observer.disconnect(); trackView('loyalty_rewards_view', params); }
@@ -122,8 +263,7 @@ function watchRewards() {
 // ratio down to their floor, and wrap (TOKENS §3.4). fit.js does both, watching the grid's width and the web font;
 // this fits again at once after a render.
 function fitPrices() {
-  const grid = app.querySelector('.reward-grid');
-  if (grid) refit(grid);
+  app.querySelectorAll('.reward-grid').forEach((grid) => refit(grid));
 }
 
 const app = document.getElementById('app');
@@ -153,7 +293,7 @@ if (showStatus(ui, common, app, header, 'page', homeSkeleton)) {
     ${tierCard(ui, common)}
     ${checkInCard()}
     ${feed.html()}
-    ${rewards.length ? `
+    ${STRATEGIC_HOME ? `<div class="home-catalog">${catalogHtml()}</div>` : rewards.length ? `
     <div class="rewards-head">
       <h2 class="section-title">${ui.t('rewards.title')}</h2>
     </div>
@@ -163,6 +303,7 @@ if (showStatus(ui, common, app, header, 'page', homeSkeleton)) {
   feed.start(app);
   watchRewards();
   fitPrices();
+  if (STRATEGIC_HOME) mountCatalog();
   mountNav(ui, common, 'home');
   mountJoinSheet(ui, common, app);
   mountStoreLinks(ui, app);

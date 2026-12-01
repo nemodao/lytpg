@@ -81,6 +81,50 @@
 .rewards-more--stacked .rewards-more__head > .stack { flex-basis: 100%; }
 .rewards-more__art { flex: none; width: var(--size-control-lg); height: var(--size-control-lg); object-fit: contain; }
 
+/* ---- Home catalog in three parts (spec §89): deals (P1), then More rewards (P2, P3) ---- */
+/* The wrapper only lets the catalog be drawn again on its own; its children space like the page's other sections. */
+.home-catalog { display: contents; }
+.home-catalog + .rewards-more { margin-top: calc(var(--spacing-12) - var(--spacing-section)); }
+/* The deals' title, then their countdown under it (a long title in Indonesian has the whole line). */
+.deals-head { align-items: flex-start; gap: var(--spacing-8); }
+.more-head { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--spacing-8); }
+.more-head__all { align-self: center; flex: none; }
+/* One countdown for every deal, in the head: the HOT fire of the bottom bar's label, so the end reads as urgent. */
+.deals-timer, .deal__off {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--ui-hot-gloss) 60%, transparent) 0, transparent 55%),
+    linear-gradient(90deg, var(--ui-hot-red), var(--ui-hot-deep) 50%, var(--ui-hot-red));
+  color: var(--color-neutral-0);
+  text-shadow: 0 var(--size-stroke) 0 var(--ui-hot-deep);
+}
+.deals-timer { flex: none; display: inline-flex; align-items: center; gap: var(--spacing-4); height: var(--size-chip); padding: 0 var(--spacing-8); border-radius: var(--radius-pill); font: var(--font-role-small-em); white-space: nowrap; }
+.deals-timer b { font-variant-numeric: tabular-nums; }
+.deals-timer .icon { flex: none; }
+/* Deals: two per row like the rewards grid; an odd last deal (or a single one) takes the row, picture on the left. */
+.deal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-12); }
+.deal { gap: var(--spacing-8); padding: var(--spacing-8) var(--spacing-8) var(--spacing-12); }
+.deal__main { display: flex; flex-direction: column; gap: var(--spacing-8); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.deal__info { display: flex; flex-direction: column; gap: var(--spacing-4); min-width: 0; }
+.deal__off { position: absolute; top: 0; left: 0; padding: var(--spacing-2) var(--spacing-8); border-radius: var(--radius-tile) 0 var(--radius-control) 0; font: var(--font-role-small-em); }
+.deal__price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--spacing-6); }
+.deal__now { display: inline-flex; align-items: center; gap: var(--spacing-4); align-self: center; font: var(--font-role-body-em); color: var(--ui-text-brand); }
+.deal__was { font: var(--font-role-meta); color: var(--ui-text-tertiary); }
+.deal__goal { display: flex; flex-direction: column; gap: var(--spacing-6); margin-top: auto; }
+/* A small Redeem across the card: .btn--block's full-size floor would make it 46 (as the earn card's button). */
+.deal__goal .btn--block { min-height: var(--size-control-sm); }
+.deal__bar { display: block; height: var(--spacing-6); border-radius: var(--radius-pill); background: var(--track); overflow: hidden; }
+.deal__bar i { display: block; height: 100%; border-radius: inherit; background: var(--ui-progress-done); }
+.deal__goal-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--spacing-6); row-gap: var(--spacing-2); }
+.deal__earn { font: var(--font-role-small-em); color: var(--ui-text-brand); text-decoration: none; }
+.deal__coins { display: inline-flex; align-items: center; gap: var(--spacing-2); vertical-align: bottom; }
+.deal__lots { font: var(--font-role-meta); color: var(--ui-text-secondary); white-space: nowrap; }
+.deal--wide { grid-column: 1 / -1; }
+.deal--wide .deal__main { flex-direction: row; align-items: center; gap: var(--spacing-12); }
+.deal--wide .deal__art { flex: 0 0 40%; }
+/* catalog_strategic failed: in place of the rewards, the rest of Home stays. */
+.catalog-error { gap: var(--spacing-4); }
+.catalog-error__retry { align-self: flex-start; margin-top: var(--spacing-8); }
+
 /* ---- Loading ---- */
 .skeleton--home { gap: var(--spacing-section); }
 .skeleton--home .balance + .activity { margin-top: calc(var(--spacing-12) - var(--spacing-section)); }

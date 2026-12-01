@@ -90,8 +90,8 @@ const toToday = (task) => {
 
 // The Home page's data (spec §49). Nothing on Home comes from tradingTask/get any more. `rewards` comes from HSB's
 // catalog (toRewards) and `checkIn` has its own API (off for now): pass what the page should show.
-export function toDashboardPage(task, { rewards, checkIn }) {
-  return { rewards: rewards.filter((reward) => reward.showOnHome), checkIn };
+export function toDashboardPage(task, { rewards, checkIn, catalog }) {
+  return { rewards: rewards.filter((reward) => reward.showOnHome), checkIn, ...(catalog !== undefined ? { catalog } : {}) };
 }
 
 // tradingTask/get + tradingTask/getHistory -> the Earn page's data.
@@ -227,6 +227,31 @@ export const toOrder = (order, summary = null) => ({
 // STORE_CATEGORIES, anything else is kept and shows under "All" only), `description` (one line), `badge` ('hot' | 'new')
 // and `showOnHome` (Home's grid takes only these; a reward without the field counts as on Home, so Home keeps working
 // with a backend that does not send it yet).
+// POST /app/point/catalog_strategic (Home's catalog in three parts, spec §89): signed in { clientId }, guests
+// { clientId: 0, clientGroup }. The same reward fields as /catalog, plus `section` ('p1' | 'p2' | 'p3') on every item
+// and, on P1 only, `discountPct` (whole %), `originalPoints` (the struck price, above `points`) and `discountExpiration`
+// (UTC ISO, the same on every P1 item: one countdown). `points` is the real price. The backend sends P1, P2, P3 in that
+// order and orders each part itself: kept as sent. An item with another section is dropped.
+// The picture: `image` (a URL, what the backend sends since point_service Q4); `imageFileCode` is read by the dev's
+// code only when sent (hsb-loyalty getImageByCode).
+export const CATALOG_SECTIONS = ['p1', 'p2', 'p3'];
+export const toStrategicRewards = (catalog) =>
+  (catalog?.rewards ?? []).filter((reward) => CATALOG_SECTIONS.includes(reward.section)).map((reward) => {
+    const deal = reward.section === 'p1' && reward.originalPoints > reward.points;
+    return {
+      id: String(reward.id),
+      name: reward.name ?? '',
+      points: reward.points ?? 0,
+      image: reward.image ?? '',
+      category: reward.category ?? null,
+      badge: ['hot', 'new'].includes(reward.badge) ? reward.badge : null,
+      section: reward.section,
+      discountPct: deal ? reward.discountPct ?? null : null,
+      originalPoints: deal ? reward.originalPoints : null,
+      discountExpiration: reward.section === 'p1' ? reward.discountExpiration ?? null : null,
+    };
+  });
+
 export const STORE_CATEGORIES = ['gadget_electronics', 'tour_travel', 'shopping_voucher', 'fnb_voucher', 'home_living'];
 export const toRewards = (catalog) =>
   (catalog?.rewards ?? []).map((reward) => ({

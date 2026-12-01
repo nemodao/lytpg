@@ -1064,3 +1064,29 @@ text size, by the app's rules (TOKENS §3.4, §12). Layout only: copy, values an
   Earn's account field and account sheet ("Choose account"), and the Coins card's label, and now sits on a solid base (the see-through tint let the card's border show through it).
 - Home's Coin Balance card no longer carries the tier label (the tier card says it); the Coins page keeps its label on
   the card's top edge.
+
+## 89. Home catalog in three parts: deals, More rewards (the user, 1 Dec 2026, new package)
+
+Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg_home_catalog), decisions by the user.
+
+- A new endpoint, POST /app/point/catalog_strategic, sends Home's rewards in three parts, personalised on the coin
+  balance: `section` p1 (deals: gifts just out of reach, up to 4), p2 (pricier, up to 6), p3 (cheaper, up to 4). Same
+  item fields as /catalog (`image` is a URL) plus, on P1, `discountPct`, `originalPoints` (struck) and
+  `discountExpiration` (UTC, one for all deals). `points` is the real price. Guests send `clientId: 0` and
+  `clientGroup: "direct_client"`; signed-in users send no group.
+- A switch (data-source CATALOG_STRATEGIC) picks it; off = the flat grid as before. Off until the endpoint is live.
+  No second Home kept alongside: once on, the flat /catalog stays only for partners.
+- Deals: title "So close, unlock these", one countdown under it ("Ends in 4d 09:24:56"), in the HOT label's fire.
+  Cards two per row; an odd last one takes the row, picture on the left. Each: % off on the picture, the name, the
+  price with the struck price beside it, a progress bar (balance / price), "Earn N more" (to Earn) and "≈ N lots".
+  N = price − balance. Lots = N ÷ coins per lot of the best rate (first row) of the user's highest-tier account,
+  rounded up to 2 decimals (the user, as spec §79). No lots line for guests, users who need KYC or a first deposit,
+  or accounts on none of the four tiers. Balance ≥ price: Redeem in place of the bar and Earn N more, the deal keeps
+  its % off, struck price and countdown.
+- More rewards: P2 then P3 as sent (no re-sorting, the user), the usual reward cards, "See all" to the rewards.
+  The Explore card stays under it.
+- The countdown reaches zero: the deals turn into plain cards and Home asks once more; the backend sends new deals.
+  If they still end in the past (the phone's clock), they stay plain: no second call.
+- Empty answer: no rewards sections. Failed call: an error with Try again in the rewards section only; the rest of
+  Home stays; never the flat grid instead.
+- Tracking: loyalty_reward_click gains `part` (p1 | p2 | p3); loyalty_rewards_view counts every reward shown.

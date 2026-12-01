@@ -55,8 +55,8 @@ Never sent: trading account numbers, exact balances, names, any personal data.
 | Event | Sent when | Extra parameters | Where |
 |---|---|---|---|
 | `loyalty_redeem_click` | `Redeem` on the balance card is tapped (Home, Coins), or `Explore rewards` on the empty Redemption history; also when it opens the "How to start" sheet, and in Plan B when it opens the Reward Store | | `balanceBlock` in `shared/components.js`; `pages/redemptions.js` |
-| `loyalty_rewards_view` | The rewards grid on Home is seen (its first card at least half on screen), once per page load; at once, with `reward_count` = `0`, when there are no rewards (empty or failed catalog) | `reward_count`: `0`–`10` (rewards in the grid); `has_earn_card`: `true` \| `false` | `pages/dashboard.js` |
-| `loyalty_reward_click` | A reward is tapped: a card of the rewards grid on Home (also when it opens the "How to start" sheet; in Plan B it opens the reward's page), or a reward in the Reward Store (Popular card, F&B ticket, Tour & Travel card, a card in a Categories list) | `position` (rank within `section`, from 1; Home: 1–10 in the grid, the "earn coins" card not counted); `section`: `home` \| `popular` \| `fnb` \| `travel` \| `list`; `filter` (with `list` only); `reward_id`; `reward_name` (as HSB sends it, cut at 100 characters); `category`; `badge`; `price_range`; `affordable`: `true` \| `false` (the balance covers the price; no amount is sent; not sent for guests) (section H) | `pages/dashboard.js`, `pages/store.js` |
+| `loyalty_rewards_view` | The rewards grid on Home is seen (its first card at least half on screen), once per page load; at once, with `reward_count` = `0`, when there are no rewards (empty or failed catalog) | `reward_count`: `0`–`10` (rewards in the grid; with the catalog in three parts, spec §89: every reward shown, `0`–`14`); `has_earn_card`: `true` \| `false` (always `false` with the three parts) | `pages/dashboard.js` |
+| `loyalty_reward_click` | A reward is tapped: a card of the rewards grid on Home (also when it opens the "How to start" sheet; in Plan B it opens the reward's page), or a reward in the Reward Store (Popular card, F&B ticket, Tour & Travel card, a card in a Categories list) | `position` (rank within `section`, from 1; Home: 1–10 in the grid, the "earn coins" card not counted); `section`: `home` \| `popular` \| `fnb` \| `travel` \| `list`; `filter` (with `list` only); `reward_id`; `reward_name` (as HSB sends it, cut at 100 characters); `category`; `badge`; `price_range`; `affordable`: `true` \| `false` (the balance covers the price; no amount is sent; not sent for guests); `part`: `p1` \| `p2` \| `p3` (Home with the catalog in three parts only, spec §89: a deal, or a reward of More rewards; a deal's Redeem sends the same event) (section H) | `pages/dashboard.js`, `pages/store.js` |
 | `loyalty_expiring_notice_view` | The "coins expire within 10 days" warning is shown | | `balanceBlock` |
 
 ### C. Use of the pages
@@ -141,6 +141,8 @@ Parameters of the store's events:
 - `section` (`loyalty_reward_click`, `loyalty_store_section_view`): where the reward was tapped or the section seen:
   `home` (Home's rewards grid) | `popular` | `fnb` (F&B e-Vouchers) | `travel` (Tour & Travel) | `list` (a list on the
   Categories tab).
+- `part` (`loyalty_reward_click` on Home, catalog in three parts only, spec §89): `p1` = a deal (struck price, countdown),
+  `p2` / `p3` = a reward under More rewards, as the backend sorted it. `position` then counts the deals first.
 - `filter` (`loyalty_reward_click` with `section` = `list` only): the category chip of that list: `all` or a category
   key.
 - `position` (`loyalty_reward_click`): the reward's rank, from 1, within its `section` (with `list`: within that
@@ -201,7 +203,7 @@ sheet, the banner, the balance pill, or scrolling a row.
    `position`, `reward_id`, `reward_name`, `affordable`, `reward_count`, `has_earn_card`, `status`, `kind`,
    `item_type`, `error_scope`, `tour_step`, `step_count`; for the Reward Store (register them before Plan B is
    turned on, or its first days are lost) `redeem_mode`, `entry`, `section`, `filter`, `category`, `badge`, `outcome`,
-   `price_range`, `short_range`; user-scoped `loyalty_tier`.
+   `price_range`, `short_range`, `part` (Home catalog in three parts, spec §89); user-scoped `loyalty_tier`.
 5. In GA4: set data retention to 14 months; turn off "Page changes based on browser history events" in the web
    stream's enhanced measurement (the tour changes the address without a new page); mark `loyalty_kyc_click`,
    `loyalty_deposit_click`, `loyalty_signup_click`, `loyalty_trade_click`, `loyalty_redeem_click`,

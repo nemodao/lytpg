@@ -322,5 +322,13 @@
   "reward.short.title": "Koinmu belum cukup",
   "reward.short.body": "Kamu butuh {need} koin lagi untuk hadiah ini. Trading lebih banyak untuk mengumpulkannya.",
   "reward.short.cta": "Pelajari cara dapat koin",
-  "reward.soon.login": "Masuk"
+  "reward.soon.login": "Masuk",
+  "catalog.deals.title": "Sedikit lagi, raih hadiahnya",
+  "catalog.deals.ends": "Berakhir dalam {time}",
+  "catalog.countdown.days": "{days} hari {time}",
+  "catalog.off": "−{pct}%",
+  "catalog.earnMore": "Kumpulkan {points} lagi",
+  "catalog.lots": "≈ {lots} {lotUnit}",
+  "catalog.more.title": "Hadiah lainnya",
+  "catalog.error.title": "Hadiah tidak dapat dimuat"
 }
