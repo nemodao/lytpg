@@ -57,8 +57,11 @@ export function watchHeader() {
   if (!header) return;
   if ('noStick' in header.dataset) { header.classList.remove('is-stuck'); return; } // scrolls away (store Categories)
   if (header.matches('.app-header') && !header.style.getPropertyValue('--title-grow')) fitHeaderTitle(header);
-  header.style.setProperty('--p', Math.min(1, window.scrollY / HEADER_PILL_AT).toFixed(3));
-  header.style.setProperty('--f', Math.min(1, window.scrollY / HEADER_FADE_AT).toFixed(3));
+  // Pulled past the top (iOS bounce: scrollY below 0) the header stays as at rest: the title keeps its resting size
+  // instead of growing with the pull (the user, 1 Dec 2026).
+  const y = Math.max(0, window.scrollY);
+  header.style.setProperty('--p', Math.min(1, y / HEADER_PILL_AT).toFixed(3));
+  header.style.setProperty('--f', Math.min(1, y / HEADER_FADE_AT).toFixed(3));
   const stuck = header.classList.contains('is-stuck') ? window.scrollY > HEADER_STICK_AT / 2 : window.scrollY > HEADER_STICK_AT;
   header.classList.toggle('is-stuck', stuck);
 }

@@ -1104,3 +1104,17 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
 - The sale title (the user, 1 Dec 2026): set on an arch like the reference, no tilt, and the lightning bolt in a gap of the words: between the first word and the rest (two words: the middle, "LIMITED ⚡ SALES"; three or more: after the first), or in the middle of a title without spaces (Chinese: 限时⚡特卖).
 - The sale title (the user, 1 Dec 2026): scaled to the card's width (at most 1.5 times its size, so a short title such as the four Chinese characters does not turn huge), and set half out of the card: the card's top edge runs through the middle of the letters (measured from their baseline).
 - The sale card's top edge bends with the title's arch (the user, 1 Dec 2026): the card's background is clipped to the same curve, its top in the middle; no card shadow (the clip would cut it).
+
+## 90. Small fixes: header at the top, pull to refresh, Earn header, Tada link once (the user, 1 Dec 2026, new package)
+
+- Header: pulled past the top of the page (iOS bounce), the title keeps its resting size; it no longer grows with the
+  pull. It still turns into the pill as the page scrolls down.
+- Earn's header: the pill must follow the scroll smoothly, without jitter (seen in the developer's build).
+- Pull to refresh on Home, Earn and Coins: at the top, pulling down brings a round loader down under the header; let go
+  past 64px of travel and the page refreshes while it turns. The page stays where it is: same page, tab, state and
+  chosen account. In the app this is a refresh of the page's data in place, not a reload of the document (the token is
+  kept in memory only, and a reload in the webview can land back on Loyalty's first page).
+- The Tada link (redeem/session, every way to Tada: Redeem, a reward card, a deal, See all, Explore): asked once at a
+  time. While a request is on its way, and for 1.5 s after the Tada page opened, taps still work but ask nothing and
+  open nothing; a failed request frees it at once. One burst of taps opens one Tada page (it opened five, one per tap).
+  Developer's code only (the demo does not ask for the link).

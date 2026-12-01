@@ -13,6 +13,7 @@
 // deeplinks (table in spec.md §30 and HANDOFF.md). No handler is wired here.
 import { mountLens, pointerClick } from './nav-lens.js';
 import { tok } from './tokens.js';
+import { mountPullRefresh } from './pull-refresh.js';
 
 const TABS = [
   { id: 'home', label: 'nav.home', file: 'dashboard.html' },
@@ -38,6 +39,7 @@ function closeSheen() {
 }
 
 export function mountNav(ui, common, active) {
+  mountPullRefresh(); // pull to refresh on the three pages with the bottom bar (spec §90)
   const tabs = TABS.filter((item) => !(item.needsTask && common.program.tradingTask === false));
   const tab = (item) => `
     <a class="nav__tab" href="${ui.href(item.file)}" ${item.id === active ? 'aria-current="page"' : ''} data-track="loyalty_nav_click" data-track-target="${item.id === 'points' ? 'coins' : item.id}">

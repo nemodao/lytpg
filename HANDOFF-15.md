@@ -118,6 +118,25 @@ never the flat grid instead.
   `catalog-ending`, `catalog-more-even`, `catalog-no-p1`, `catalog-empty`, `catalog-error`, `catalog-guest`.
 - `DATA.md`: `catalog[]` on Home.
 
+## C. Small fixes (spec §90)
+
+1. **Header at the top:** `shared/components.js` `watchHeader` clamps the scroll at 0 before working out `--p` and
+   `--f`: pulled past the top (iOS bounce, `scrollY < 0`) the title keeps its resting size instead of growing.
+2. **Earn's header pill:** it jittered while scrolling in your build; it must follow the scroll smoothly. Usual causes:
+   the header changing the page's height as it collapses (scroll anchoring then moves the page under the finger), or
+   the progress being set from React state on every scroll. Drive `--p` / `--f` straight on the element, once per
+   animation frame, as `watchHeader` does, and keep the header's height fixed.
+3. **Pull to refresh** on Home, Earn and Coins (`shared/pull-refresh.js`, CSS `.pull-refresh*`, new timing token
+   `--pull-refresh-settle`): from the top of the page, a pull brings a round loader down under the header (half the
+   finger's travel, at most 96px); past 64px, letting go refreshes while the loader spins; less, it slides back. Not
+   while a sheet is open. **In the app: revalidate every request of the page in place (SWR), do not reload the
+   document**: the token lives in memory only, and a reload can land on Loyalty's first page. Same page, tab, state
+   and chosen account afterwards.
+4. **Tada link asked once at a time:** wherever a tap leads to Tada (`redeem`, `reward` intents: Redeem, reward cards,
+   deals, See all, Explore), the `redeem/session` call is locked while one is on its way and for 1.5 s after the Tada
+   page opened; taps during the lock do nothing (no call, no second webview). A failed call frees the lock at once.
+   Lock the call, not the buttons, so every way in shares it.
+
 ## In your build
 
 Applied in your code on a branch from `uat` (see the package's notes). Checked with `pnpm lint`, `typecheck`, `test`

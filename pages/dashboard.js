@@ -207,11 +207,14 @@ function boltSplit(title) {
 }
 // The arch: a gentle curve with its top in the middle; the word is centred on it.
 const SALE_ARC = 'M0 32 Q200 -32 400 32';
+// The bolt drawn inline (the path of shared/icons.svg#bolt, 24 units square), not as a <use> of the sprite: the
+// sprite can arrive after the first fit, and the drawing measured without it came out a pixel off now and then.
+const BOLT_PATH = 'M13.5 2 4.5 13.5h6L9 22l10.5-12.5h-6.5z';
 const SALE_MAX_SCALE = 1.5;
 const saleWord = (title) => {
   const word = ui.esc(boltSplit(title.toLocaleUpperCase()));
   const onArc = (cls, extra = '') => `<text class="${cls}"${extra}><textPath href="#sale-arc" startOffset="50%" text-anchor="middle">${word}</textPath></text>`;
-  return `<svg class="sale__word" aria-hidden="true"><defs><path id="sale-arc" d="${SALE_ARC}"></path><linearGradient id="sale-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sale__stop sale__stop--top"></stop><stop offset="0.35" class="sale__stop sale__stop--mid"></stop><stop offset="1" class="sale__stop sale__stop--end"></stop></linearGradient></defs><g class="sale__art">${onArc('sale__shadow')}${onArc('sale__ink', ' fill="url(#sale-fill)"')}<use class="sale__bolt" href="../shared/icons.svg#bolt"></use></g></svg>`;
+  return `<svg class="sale__word" aria-hidden="true"><defs><path id="sale-arc" d="${SALE_ARC}"></path><linearGradient id="sale-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sale__stop sale__stop--top"></stop><stop offset="0.35" class="sale__stop sale__stop--mid"></stop><stop offset="1" class="sale__stop sale__stop--end"></stop></linearGradient></defs><g class="sale__art">${onArc('sale__shadow')}${onArc('sale__ink', ' fill="url(#sale-fill)"')}<g class="sale__bolt"><path d="${BOLT_PATH}"></path></g></g></svg>`;
 };
 // The arch above as a parabola: y = SALE_BEND * dx² below its top, dx in the arch's own units (32 at 200 from the
 // middle). On screen, scaled by `scale`, that is (SALE_BEND / scale) * dx² in pixels.
@@ -253,11 +256,8 @@ function fitSaleWord() {
     const size = parseFloat(style.fontSize) * 1.5; // the bolt stands taller than the letters
     const cx = gap.x + gap.width / 2;
     const cy = gap.y + gap.height / 2;
-    bolt.setAttribute('x', cx - size / 2);
-    bolt.setAttribute('y', cy - size / 2);
-    bolt.setAttribute('width', size);
-    bolt.setAttribute('height', size);
-    bolt.setAttribute('transform', `rotate(${ink.getRotationOfChar(at)} ${cx} ${cy})`);
+    bolt.setAttribute('transform', `rotate(${ink.getRotationOfChar(at)} ${cx} ${cy}) translate(${cx - size / 2} ${cy - size / 2}) scale(${size / 24})`);
+    bolt.dataset.tip = String(cy - size / 2 + size * (22 / 24));
   }
   const box = svg.querySelector('.sale__art').getBBox();
   const x = box.x - pad;
@@ -285,7 +285,7 @@ function fitSaleWord() {
   const n = ink.textContent.length;
   const beside = [at - 1, at + 1].filter((i) => i >= 0 && i < n && ink.textContent[i].trim());
   const letters = Math.max(...beside.map((i) => ink.getStartPositionOfChar(i).y)) + fs * 0.12 + pad + drop;
-  const tip = at >= 0 ? Number(bolt.getAttribute('y')) + Number(bolt.getAttribute('height')) * (22 / 24) + drop : -Infinity;
+  const tip = at >= 0 ? Number(bolt.dataset.tip) + drop : -Infinity;
   const sag = Math.max(0, y + h - Math.max(letters, tip)) * scale;
   head.style.setProperty('--sag', `${sag}px`);
   // The letters' middle at the middle of the arch: their baseline beside the bolt, less about a third of the font size

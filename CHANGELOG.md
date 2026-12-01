@@ -17,6 +17,10 @@ and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
   `shared/tiers.js`, `shared/data-source.js`, `shared/api-adapter.js`, `shared/tracking.js`, `shared/icons.svg`,
   `copy/{en,id,zh}.json`, `mock/dashboard.json`, `mock/api/loyalty-catalog-strategic{,-guest}.json`,
   `assets/images/tiers/*`, `TRACKING.md`, `tools/check-tracking.mjs`, `tools/build-data-contract.py`, `spec.md`.
+- Part C, small fixes (spec §90): the header no longer grows when the page is pulled past the top; Earn's header pill
+  follows the scroll smoothly; pull to refresh on Home, Earn and Coins (data refreshed in place); the Tada link is asked
+  once at a time (locked while on its way and 1.5 s after). New file `shared/pull-refresh.js`, token
+  `--pull-refresh-settle`.
 - `DATA.md` changed (`catalog[]` on Home); `STATES.md` changed (4 tier states, 11 catalog states). 11 new copy keys.
 
 ## Handoff 14 — A trading account that was never funded (26 Nov 2026)

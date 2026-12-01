@@ -727,3 +727,21 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 .tier-card__item { display: inline-flex; align-items: baseline; gap: var(--spacing-6); min-width: 0; }
 .tier-card__name { font: var(--font-role-label-em); }
 .tier-card__target { font: var(--font-role-label-em); color: var(--ui-text-brand); }
+
+/* ---- Pull to refresh (shared/pull-refresh.js, the user, 1 Dec 2026) ----
+   A round chip with the loader comes down from the top as the page is pulled (--pull); the loader turns with the pull
+   (--pull-turn), then spins while the page refreshes. Hidden at rest. */
+.pull-refresh {
+  position: fixed; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + var(--spacing-8)); z-index: 30;
+  display: flex; justify-content: center; pointer-events: none;
+  transform: translateY(calc(var(--pull, 0px) - 100% - var(--spacing-8)));
+  opacity: 0;
+}
+.pull-refresh.is-pulling, .pull-refresh.is-busy { opacity: 1; }
+.pull-refresh:not(.is-pulling) { transition: transform var(--pull-refresh-settle) ease-out, opacity var(--pull-refresh-settle) ease-out; }
+.pull-refresh__chip {
+  display: grid; place-items: center; width: var(--size-control-sm); height: var(--size-control-sm);
+  border-radius: var(--radius-pill); background: var(--card-surface); box-shadow: var(--card-shadow);
+}
+.pull-refresh.is-pulling .spinner { animation: none; transform: rotate(var(--pull-turn, 0deg)); }
+.pull-refresh.is-pulling:not(.is-ready) .spinner { opacity: 0.6; }
