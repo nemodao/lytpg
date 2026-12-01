@@ -1101,3 +1101,4 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
   fire (amber to red), not green; Redeem on a covered deal is the soft button of the reward cards, while Trade X lots
   more stays the strong one, so the eye goes to trading.
 - Deal cards are torn tickets (the user, 1 Dec 2026): only the top edge is torn, in shallow round bites with short blunt points between them (softened from sharp teeth); the bottom stays smooth with the card's rounded corners.
+- The sale title (the user, 1 Dec 2026): set on an arch like the reference, no tilt, and the lightning bolt in a gap of the words: between the first word and the rest (two words: the middle, "LIMITED ⚡ SALES"; three or more: after the first), or in the middle of a title without spaces (Chinese: 限时⚡特卖).

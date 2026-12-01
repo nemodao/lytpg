@@ -191,20 +191,52 @@ const shownCatalog = () => {
   return { deals, more, rewards: deals.length + more.filter((cell) => !cell.earn).length, earn: more.some((cell) => cell.earn) };
 };
 
-// The sale's title, drawn as a sticker in SVG: the word twice, the lower copy the hard shadow, the upper one filled
-// yellow with a thick deep-red outline. SVG so the outline's corners can be round (stroke-linejoin): a CSS text-stroke
-// breaks into spikes at sharp corners (M, A). Sized to the word by fitSaleWord once drawn (and once the font is in).
+// The sale's title, drawn as a sticker in SVG (after the flash-sale reference, the user): the word on an arch, twice,
+// the lower copy the hard shadow, the upper one filled yellow with a thick deep-red outline, and a lightning bolt in a
+// gap of the word: between the first word and the rest (two words: the middle; three or more: after the first), or
+// in the middle of a word with no spaces (Chinese). SVG so the outline's corners can be round (stroke-linejoin): a CSS
+// text-stroke breaks into spikes at sharp corners (M, A). fitSaleWord places the bolt and sizes the drawing once it is
+// laid out (and again once the font is in). The heading's text is in .sr-only beside it.
+const BOLT_GAP = ' '; // an em space keeps the bolt's room in the word
+function boltSplit(title) {
+  const words = title.trim().split(/\s+/);
+  if (words.length > 1) return `${words[0]}${BOLT_GAP}${words.slice(1).join(' ')}`;
+  const chars = [...title.trim()];
+  const half = Math.ceil(chars.length / 2);
+  return chars.length > 1 ? `${chars.slice(0, half).join('')}${BOLT_GAP}${chars.slice(half).join('')}` : `${BOLT_GAP}${title}`;
+}
+// The arch: a gentle curve with its top in the middle; the word is centred on it.
+const SALE_ARC = 'M0 32 Q200 -32 400 32';
 const saleWord = (title) => {
-  const word = ui.esc(title.toLocaleUpperCase());
-  return `<svg class="sale__word" aria-hidden="true"><defs><linearGradient id="sale-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sale__stop sale__stop--top"></stop><stop offset="0.35" class="sale__stop sale__stop--mid"></stop><stop offset="1" class="sale__stop sale__stop--end"></stop></linearGradient></defs><text class="sale__shadow">${word}</text><text class="sale__ink" fill="url(#sale-fill)">${word}</text></svg>`;
+  const word = ui.esc(boltSplit(title.toLocaleUpperCase()));
+  const onArc = (cls, extra = '') => `<text class="${cls}"${extra}><textPath href="#sale-arc" startOffset="50%" text-anchor="middle">${word}</textPath></text>`;
+  return `<svg class="sale__word" aria-hidden="true"><defs><path id="sale-arc" d="${SALE_ARC}"></path><linearGradient id="sale-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sale__stop sale__stop--top"></stop><stop offset="0.35" class="sale__stop sale__stop--mid"></stop><stop offset="1" class="sale__stop sale__stop--end"></stop></linearGradient></defs><g class="sale__art">${onArc('sale__shadow')}${onArc('sale__ink', ' fill="url(#sale-fill)"')}<use class="sale__bolt" href="../shared/icons.svg#bolt"></use></g></svg>`;
 };
 function fitSaleWord() {
   const svg = app.querySelector('.sale__word');
   if (!svg) return;
-  const box = svg.querySelector('.sale__shadow').getBBox();
-  const pad = parseFloat(getComputedStyle(svg).getPropertyValue('--o')) || 0;
-  const drop = parseFloat(getComputedStyle(svg).getPropertyValue('--drop')) || 0;
-  const [x, y, w, h] = [box.x - pad, box.y - pad, box.width + pad * 2, box.height + pad * 2 + drop];
+  const style = getComputedStyle(svg);
+  const pad = parseFloat(style.getPropertyValue('--o')) || 0;
+  const drop = parseFloat(style.getPropertyValue('--drop')) || 0;
+  const ink = svg.querySelector('.sale__ink');
+  const bolt = svg.querySelector('.sale__bolt');
+  const at = ink.textContent.indexOf(BOLT_GAP);
+  if (at >= 0) {
+    const gap = ink.getExtentOfChar(at);
+    const size = parseFloat(style.fontSize) * 1.5; // the bolt stands taller than the letters
+    const cx = gap.x + gap.width / 2;
+    const cy = gap.y + gap.height / 2;
+    bolt.setAttribute('x', cx - size / 2);
+    bolt.setAttribute('y', cy - size / 2);
+    bolt.setAttribute('width', size);
+    bolt.setAttribute('height', size);
+    bolt.setAttribute('transform', `rotate(${ink.getRotationOfChar(at)} ${cx} ${cy})`);
+  }
+  const box = svg.querySelector('.sale__art').getBBox();
+  const x = box.x - pad;
+  const y = box.y - pad;
+  const w = box.width + pad * 2;
+  const h = box.height + pad * 2 + drop;
   svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
   svg.setAttribute('width', w);
   svg.setAttribute('height', h);
@@ -233,7 +265,7 @@ function catalogHtml() {
   const dealsBlock = live ? `
     <section class="sale" aria-labelledby="sale-title">
       <div class="sale__head">
-        <h2 class="sale__title" id="sale-title"><svg class="sale__bolt" aria-hidden="true"><use href="../shared/icons.svg#bolt"></use></svg><span class="sr-only">${ui.esc(title)}</span>${saleWord(title)}</h2>
+        <h2 class="sale__title" id="sale-title"><span class="sr-only">${ui.esc(title)}</span>${saleWord(title)}</h2>
         <span class="sale__live deals-timer num" role="timer"><i class="sale__dot" aria-hidden="true"></i><span>${ui.tHtml('catalog.deals.ends', { time: `<b class="deals-timer__time">${timeLeft()}</b>` })}</span></span>
       </div>
       ${dealsGrid}

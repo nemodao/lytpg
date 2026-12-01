@@ -100,7 +100,7 @@
   box-shadow: inset 0 var(--size-stroke) 0 color-mix(in srgb, var(--ui-hot-gloss) 80%, transparent), var(--card-shadow);
 }
 .sale__head { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-8); text-align: center; }
-.sale__title { display: inline-flex; align-items: center; gap: var(--spacing-4); margin: 0; font: var(--font-display-m); text-transform: uppercase; letter-spacing: 0.02em; transform: rotate(-3deg); }
+.sale__title { display: inline-flex; align-items: center; gap: var(--spacing-4); margin: 0; font: var(--font-display-m); text-transform: uppercase; letter-spacing: 0.02em; }
 /* The word drawn in SVG (dashboard.js saleWord): --o is the outline's width on each side, --drop the shadow's fall. */
 .sale__word { --o: var(--spacing-4); --drop: var(--spacing-4); display: block; overflow: visible; font: var(--font-display-m); letter-spacing: 0.02em; }
 .sale__word text { stroke: var(--ui-hot-deep); stroke-width: calc(var(--o) * 2); stroke-linejoin: round; stroke-linecap: round; paint-order: stroke; }
@@ -108,7 +108,8 @@
 .sale__stop--top { stop-color: var(--color-neutral-0); }
 .sale__stop--mid { stop-color: var(--ui-hot-glow); }
 .sale__stop--end { stop-color: var(--ui-hot-amber); }
-.sale__bolt { flex: none; width: var(--size-control-sm); height: var(--size-control-sm); fill: var(--ui-hot-glow); stroke: var(--ui-hot-deep); stroke-width: 2.5; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 var(--spacing-2) 0 var(--ui-hot-deep)); }
+/* The bolt in the word's gap, on top of the letters, in the word's colours. */
+.sale__bolt { fill: var(--ui-hot-glow); stroke: var(--ui-hot-deep); stroke-width: 2.5; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 var(--spacing-2) 0 var(--ui-hot-deep)); }
 .sale__live { display: inline-flex; align-items: center; gap: var(--spacing-6); height: var(--size-chip); padding: 0 var(--spacing-12); border-radius: var(--radius-pill); background: var(--color-neutral-0); color: var(--ui-hot-red); font: var(--font-role-small-em); white-space: nowrap; box-shadow: 0 var(--spacing-2) 0 color-mix(in srgb, var(--ui-hot-deep) 60%, transparent); }
 .sale__live b { font-variant-numeric: tabular-nums; }
 .sale__dot { flex: none; width: var(--spacing-6); height: var(--spacing-6); border-radius: var(--radius-pill); background: var(--ui-hot-red); animation: sale-dot 1.2s ease-in-out infinite; }
