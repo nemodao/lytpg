@@ -213,6 +213,32 @@ const saleWord = (title) => {
   const onArc = (cls, extra = '') => `<text class="${cls}"${extra}><textPath href="#sale-arc" startOffset="50%" text-anchor="middle">${word}</textPath></text>`;
   return `<svg class="sale__word" aria-hidden="true"><defs><path id="sale-arc" d="${SALE_ARC}"></path><linearGradient id="sale-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sale__stop sale__stop--top"></stop><stop offset="0.35" class="sale__stop sale__stop--mid"></stop><stop offset="1" class="sale__stop sale__stop--end"></stop></linearGradient></defs><g class="sale__art">${onArc('sale__shadow')}${onArc('sale__ink', ' fill="url(#sale-fill)"')}<use class="sale__bolt" href="../shared/icons.svg#bolt"></use></g></svg>`;
 };
+// The arch above as a parabola: y = SALE_BEND * dx² below its top, dx in the arch's own units (32 at 200 from the
+// middle). On screen, scaled by `scale`, that is (SALE_BEND / scale) * dx² in pixels.
+const SALE_BEND = 32 / 200 ** 2;
+// The sale card's top edge follows the title's arch (the user): its background is clipped to the same parabola, its top in the
+// middle of the card's top edge, the ends lower; rounded corners kept. Drawn again whenever the card changes size.
+function curveSale(card) {
+  const k = Number(card.dataset.bend);
+  const W = card.offsetWidth;
+  const H = card.offsetHeight;
+  if (!k || !W || !H) return;
+  const R = parseFloat(getComputedStyle(card).borderBottomLeftRadius) || 0;
+  const y = (x) => k * (x - W / 2) ** 2; // the edge at x
+  const a = W / 2 - R; // half the span between the top corners
+  const end = y(0);
+  const path = [
+    `M0 ${end + R}`,
+    `Q0 ${end} ${R} ${y(R)}`, // top-left corner
+    `Q${W / 2} ${-k * a * a} ${W - R} ${y(W - R)}`, // the arch: a parabola is one quadratic curve
+    `Q${W} ${end} ${W} ${end + R}`, // top-right corner
+    `L${W} ${H - R}`, `Q${W} ${H} ${W - R} ${H}`,
+    `L${R} ${H}`, `Q0 ${H} 0 ${H - R}`, 'Z',
+  ].join(' ');
+  card.style.setProperty('--sale-clip', `path('${path}')`); // the card's background layer (CSS .sale::before)
+}
+const saleResize = typeof ResizeObserver === 'function' ? new ResizeObserver((entries) => entries.forEach((entry) => curveSale(entry.target))) : null;
+
 function fitSaleWord() {
   const svg = app.querySelector('.sale__word');
   if (!svg) return;
@@ -245,8 +271,13 @@ function fitSaleWord() {
   svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
   svg.setAttribute('width', w * scale);
   svg.setAttribute('height', h * scale);
-  // The card's top edge runs through the middle of the title (the user): the card knows the title's height (--title-h).
-  head.closest('.sale').style.setProperty('--title-h', `${h * scale}px`);
+  // The card's top edge runs through the middle of the title (the user): the card knows the title's height (--title-h),
+  // and its top edge bends with the title's arch (curveSale).
+  const card = head.closest('.sale');
+  card.style.setProperty('--title-h', `${h * scale}px`);
+  card.dataset.bend = String(SALE_BEND / scale);
+  curveSale(card);
+  saleResize?.observe(card);
   // How far the arch's ends hang below its middle: the countdown pill tucks up by as much, so it sits close under the
   // middle of the title whatever the word's length (CSS --sag).
   // The lowest thing at the middle: the letters beside the bolt (their baseline, a little more for Chinese glyphs, plus
