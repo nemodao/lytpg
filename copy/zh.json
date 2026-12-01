@@ -328,7 +328,7 @@
   "catalog.countdown.days": "{days}天 {time}",
   "catalog.off": "−{pct}%",
   "catalog.earnMore": "再赚 {points}",
-  "catalog.lots": "≈ {lots} {lotUnit}",
   "catalog.more.title": "更多奖励",
-  "catalog.error.title": "奖励加载失败"
+  "catalog.error.title": "奖励加载失败",
+  "catalog.trade": "再交易 {lots} {lotUnit}"
 }

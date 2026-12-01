@@ -1081,10 +1081,12 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
   in a white pill under it ("● Ends in 4d 09:24:56"), the deal cards inside. Once the deals end, the plain cards show
   under "Redeem coins for rewards", without the sale card.
   Cards two per row; an odd last one takes the row, picture on the left. Each: % off on the picture, the name, the
-  price with the struck price beside it, a progress bar (balance / price), "Earn N more" (to Earn) and "≈ N lots".
-  N = price − balance. Lots = N ÷ coins per lot of the best rate (first row) of the user's highest-tier account,
-  rounded up to 2 decimals (the user, as spec §79). No lots line for guests, users who need KYC or a first deposit,
-  or accounts on none of the four tiers. Balance ≥ price: Redeem in place of the bar and Earn N more, the deal keeps
+  price with the struck price beside it, a progress bar (balance / price), "Earn N more" and a button "Trade X lots
+  more" (the user, 1 Dec 2026). N = price − balance. X is computed by the page (the backend sends no lots): N ÷ coins
+  per lot of the best rate (first row) of the user's eligible account on the highest tier, rounded up to 2 decimals
+  (the user, as spec §79). The button opens Earn on that same account (kept for the session, spec §55), never a lower
+  one, so the rate matches the lots. Guests, users who need KYC or a first deposit, or with no eligible account on the
+  four tiers: "Start earning", to Earn as it opens. No button without a trading task or once the programme ended. Balance ≥ price: Redeem in place of the bar and Earn N more, the deal keeps
   its % off, struck price and countdown.
 - More rewards: P2 then P3 as sent (no re-sorting, the user), the usual reward cards, "See all" to the rewards.
   The Explore card stays under it. The "earn coins" card of the flat grid sits in the 3rd cell (when there is a trading

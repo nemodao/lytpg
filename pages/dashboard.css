@@ -137,10 +137,10 @@
 .deal__goal .btn--block { min-height: var(--size-control-sm); }
 .deal__bar { display: block; height: var(--spacing-6); border-radius: var(--radius-pill); background: var(--track); overflow: hidden; }
 .deal__bar i { display: block; height: 100%; border-radius: inherit; background: var(--ui-progress-done); }
-.deal__goal-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--spacing-6); row-gap: var(--spacing-2); }
-.deal__earn { font: var(--font-role-small-em); color: var(--ui-text-brand); text-decoration: none; }
+.deal__earn { font: var(--font-role-small-em); color: var(--ui-text-brand); }
 .deal__coins { display: inline-flex; align-items: center; gap: var(--spacing-2); vertical-align: bottom; }
-.deal__lots { font: var(--font-role-meta); color: var(--ui-text-secondary); white-space: nowrap; }
+/* A long label (Indonesian) wraps onto two lines rather than being cut. */
+.deal__trade { height: auto; min-height: var(--size-control-sm); padding: var(--spacing-4) var(--spacing-6); font: var(--font-role-small-em); white-space: normal; text-align: center; text-decoration: none; }
 .deal--wide { grid-column: 1 / -1; }
 .deal--wide .deal__main { flex-direction: row; align-items: center; gap: var(--spacing-12); }
 .deal--wide .deal__art { flex: 0 0 40%; }

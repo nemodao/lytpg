@@ -328,7 +328,7 @@
   "catalog.countdown.days": "{days} hari {time}",
   "catalog.off": "−{pct}%",
   "catalog.earnMore": "Kumpulkan {points} lagi",
-  "catalog.lots": "≈ {lots} {lotUnit}",
   "catalog.more.title": "Hadiah lainnya",
-  "catalog.error.title": "Hadiah tidak dapat dimuat"
+  "catalog.error.title": "Hadiah tidak dapat dimuat",
+  "catalog.trade": "Trading {lots} {lotUnit} lagi"
 }

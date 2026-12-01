@@ -25,6 +25,16 @@ export const targetTier = (item, at, tiers = TIERS) => {
 // The user's tier for analytics (user property `loyalty_tier`, TRACKING.md): a tier belongs to one trading account,
 // so a user with several takes the highest tier among their eligible accounts; 'none' when no eligible account is on
 // one of the four tiers.
+// The account a Home deal's "Trade N lots more" opens Earn on (spec §89): the eligible account on the highest tier, the
+// same one the lots are counted with, never a lower one (its rate would not match the lots). Among several on that
+// tier: the app's account, then a funded one, then the first. Null when no eligible account is on one of the four.
+export function topAccount(accounts = [], currentId = null) {
+  const top = Math.max(-1, ...accounts.map(tierIndex));
+  if (top < 0) return null;
+  const best = accounts.filter((item) => tierIndex(item) === top);
+  return best.find((item) => item.id === currentId) ?? best.find((item) => item.active !== false) ?? best[0];
+}
+
 export function highestTier(accounts = []) {
   const at = Math.max(-1, ...accounts.map(tierIndex));
   return at < 0 ? 'none' : TIERS[at].key;

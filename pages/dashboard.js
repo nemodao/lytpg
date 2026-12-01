@@ -8,7 +8,7 @@ import { initTracking, priceRange, trackView } from '../shared/tracking.js';
 import { appHeader, balanceBlock, coin, mountJoinSheet, tierCard, mountStoreLinks, redeemAttrs, showStatus, tourButton } from '../shared/components.js';
 import { refit } from '../shared/fit.js';
 import { STRATEGIC_HOME, fetchHomeCatalog, previewClockShift } from '../shared/data-source.js';
-import { defaultAccountId, tierIndex } from '../shared/tiers.js';
+import { TIERS, rememberAccount, tierIndex, topAccount } from '../shared/tiers.js';
 
 const { common, page, ui } = await load('dashboard');
 // `no-task-trading` state: the programme runs no trading task, so the "earn coins" card (and the Earn tab) are hidden.
@@ -128,16 +128,12 @@ setEnd();
 const dealsLive = () => endAt > Date.now();
 const shownCount = () => (STRATEGIC_HOME ? catalog?.length ?? 0 : rewards.length);
 
-// "≈ N lots": the coins still needed at the best rate of the user's highest-tier account (the first row of its rates,
-// which come highest first), rounded up to 0.01 lot as lots show everywhere (spec §79). Hidden for guests, users who
-// still need KYC or a first deposit, and accounts not on one of the four tiers.
-const lotRate = (() => {
-  if (common.guest || common.program.joinRequirement) return null;
-  const accounts = common.accounts ?? [];
-  const id = defaultAccountId(accounts, common.selectedAccountId);
-  const account = accounts.find((item) => item.id === id);
-  return account && tierIndex(account) >= 0 ? account.rates?.[0]?.ptsPerLot || null : null;
-})();
+// Lots still to trade (computed here; the backend sends none): the coins still needed at the best rate (the first row of
+// the rates, which come highest first) of the user's eligible account on the highest tier, rounded up to 0.01 lot as
+// lots show everywhere (spec §79). The deal's Trade button opens Earn on that same account, so the rate matches. None
+// for guests, users who still need KYC or a first deposit, and users with no eligible account on one of the four tiers.
+const lotAccount = common.guest || common.program.joinRequirement ? null : topAccount(common.accounts ?? [], common.selectedAccountId);
+const lotRate = lotAccount?.rates?.[0]?.ptsPerLot || null;
 const lotsFor = (short) => Math.ceil((short / lotRate) * 100 - 1e-9) / 100;
 
 const pad = (value) => String(value).padStart(2, '0');
@@ -146,6 +142,15 @@ function timeLeft() {
   const time = `${pad(Math.floor((s % 86400) / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
   const days = Math.floor(s / 86400);
   return days ? ui.t('catalog.countdown.days', { days, time }) : time;
+}
+
+// Not yet covered: "Trade N lots more" to Earn, on the account the lots are counted with (kept for the session, so Earn
+// opens on it, spec §55). Without lots (guests, no tier yet): "Start earning", to Earn as it opens.
+function tradeButton(short) {
+  const lots = lotRate ? lotsFor(short) : 0;
+  const label = lotRate ? ui.t('catalog.trade', { lots: ui.lots(lots), lotUnit: ui.lotUnit(lots) }) : ui.t('rewards.earn.button');
+  const account = lotRate ? ` data-deal-account="${ui.esc(lotAccount.id)}" data-track-tier="${TIERS[tierIndex(lotAccount)].key}"` : '';
+  return `<a class="btn btn--primary btn--sm btn--block deal__trade num" href="${ui.href('trading-task.html')}"${account} data-track="loyalty_card_click" data-track-target="deal">${label}</a>`;
 }
 
 function dealCard(item, position, wide) {
@@ -157,10 +162,8 @@ function dealCard(item, position, wide) {
   const goal = short <= 0
     ? `<button class="btn btn--primary btn--sm btn--block" type="button" ${rewardAttrs(item, position)}>${ui.t('balance.redeem')}</button>`
     : `<span class="deal__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><i style="width:${progress}%"></i></span>
-      <span class="deal__goal-row">
-        ${toEarn ? `<a class="deal__earn num" href="${ui.href('trading-task.html')}" data-track="loyalty_card_click" data-track-target="earn">${earn}</a>` : `<span class="deal__earn num">${earn}</span>`}
-        ${lotRate ? `<span class="deal__lots num">${ui.t('catalog.lots', { lots: ui.lots(lotsFor(short)), lotUnit: ui.lotUnit(lotsFor(short)) })}</span>` : ''}
-      </span>`;
+      <span class="deal__earn num">${earn}</span>
+      ${toEarn ? tradeButton(short) : ''}`;
   return `
   <article class="card card--solid deal${wide ? ' deal--wide' : ''}">
     <button class="deal__main" type="button" ${rewardAttrs(item, position)}>
@@ -256,6 +259,8 @@ function tick() {
 function mountCatalog() {
   if (dealsLive()) ticker = setInterval(tick, 1000);
   app.addEventListener('click', (event) => {
+    const trade = event.target.closest('[data-deal-account]');
+    if (trade) rememberAccount(trade.dataset.dealAccount); // then the link opens Earn on it
     const retry = event.target.closest('[data-catalog-retry]');
     if (!retry) return;
     retry.disabled = true;

@@ -328,7 +328,7 @@
   "catalog.countdown.days": "{days}d {time}",
   "catalog.off": "−{pct}%",
   "catalog.earnMore": "Earn {points} more",
-  "catalog.lots": "≈ {lots} {lotUnit}",
   "catalog.more.title": "More rewards",
-  "catalog.error.title": "Couldn’t load the rewards"
+  "catalog.error.title": "Couldn’t load the rewards",
+  "catalog.trade": "Trade {lots} {lotUnit} more"
 }
