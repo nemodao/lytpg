@@ -3,6 +3,22 @@
 One entry per handoff to developers, newest first. Each entry says what changed for the user, which files changed,
 and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
 
+## Handoff 15 — Tier card on Home, tier badges, Home's catalog in three parts (1 Dec 2026)
+
+**Full description for developers: `HANDOFF-15.md`.** Spec §88, §89.
+
+- Part A, live: a tier card on Home under the Coin Balance card (Your tier / Next tier, the four tiers as one
+  segmented bar, also in Earn's tier sheet); hexagon tier badges in the bar and on the tier labels (Earn's account
+  field and sheet, the Coins label, now on a solid base); Home's balance card drops its tier label.
+- Part B, behind the switch `CATALOG_STRATEGIC` (off): Home's rewards from `catalog_strategic`: a "Limited Sales" card
+  of deals (struck price, % off, one countdown, progress, Earn N more, Trade X lots more on the highest-tier account),
+  then More rewards (P2, P3, the earn coins card 3rd, an even last row).
+- Files: `pages/dashboard.{js,css,html}`, `pages/trading-task.{js,css}`, `shared/components.{js,css}`,
+  `shared/tiers.js`, `shared/data-source.js`, `shared/api-adapter.js`, `shared/tracking.js`, `shared/icons.svg`,
+  `copy/{en,id,zh}.json`, `mock/dashboard.json`, `mock/api/loyalty-catalog-strategic{,-guest}.json`,
+  `assets/images/tiers/*`, `TRACKING.md`, `tools/check-tracking.mjs`, `tools/build-data-contract.py`, `spec.md`.
+- `DATA.md` changed (`catalog[]` on Home); `STATES.md` changed (4 tier states, 11 catalog states). 11 new copy keys.
+
 ## Handoff 14 — A trading account that was never funded (26 Nov 2026)
 
 **Full description for developers: `HANDOFF-14.md`.** Spec §87.
