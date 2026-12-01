@@ -122,10 +122,11 @@ never the flat grid instead.
 
 1. **Header at the top:** `shared/components.js` `watchHeader` clamps the scroll at 0 before working out `--p` and
    `--f`: pulled past the top (iOS bounce, `scrollY < 0`) the title keeps its resting size instead of growing.
-2. **Earn's header pill:** it jittered while scrolling in your build; it must follow the scroll smoothly. Usual causes:
-   the header changing the page's height as it collapses (scroll anchoring then moves the page under the finger), or
-   the progress being set from React state on every scroll. Drive `--p` / `--f` straight on the element, once per
-   animation frame, as `watchHeader` does, and keep the header's height fixed.
+2. **Earn's header pill:** it jittered while scrolling in your build. Cause, found in your code:
+   `core/r3/scroll-pause.ts` read `--scroll-idle` with `parseFloat`, but the built CSS writes `150ms` as `.15s`, so the
+   idle time was 0.15 ms and `html[data-scrolling]` came and went on every scroll event (182 times in one swipe). Each
+   toggle restyled the page and paused and restarted every looping animation; on Earn (the hero's animations) the main
+   thread fell behind and the pill shook. Read the token in ms or s (`cssMs`). Home had the same cost and gets the fix.
 3. **Pull to refresh** on Home, Earn and Coins (`shared/pull-refresh.js`, CSS `.pull-refresh*`, new timing token
    `--pull-refresh-settle`): from the top of the page, a pull brings a round loader down under the header (half the
    finger's travel, at most 96px); past 64px, letting go refreshes while the loader spins; less, it slides back. Not
@@ -139,8 +140,12 @@ never the flat grid instead.
 
 ## In your build
 
-Applied in your code on a branch from `uat` (see the package's notes). Checked with `pnpm lint`, `typecheck`, `test`
-and the states above.
+Applied in your code on branch `handoff-15` from `uat` (`hsb-loyalty-handoff-15`): sync commits `daad8da`, `5552af3`;
+part A `3d9912e`, `25dbaca`; part B `14ae7c9`, `a5bd356`, `496774d`, `95f6db3`; part C `6a23b12` (header), `187d619`
+(scroll pause, Earn jitter), `e2efbef` (pull to refresh, `components/organisms/PullRefresh`, SWR revalidate of the
+mounted requests), `2c51258` (Tada lock, `core/webview/redeem-lock.ts`); docs `2b88e28`, `39b141a`; kit and test fixes
+`e0d42da`, `c70db0b`. The switch is `NEXT_PUBLIC_CATALOG_STRATEGIC` (off unless exactly `true`). Checked: lint,
+lint:css, typecheck, 1271 unit tests, 104 e2e, parity 283/283 (twice).
 
 ## Checks
 
