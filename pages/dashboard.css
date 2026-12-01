@@ -94,8 +94,9 @@
   display: flex; flex-direction: column; gap: var(--spacing-16);
   padding: 0 var(--spacing-12) var(--spacing-12); border-radius: var(--radius-card);
   /* The title sits half out of the card, its middle on the card's top edge (the user): room above for the top half,
-     and the head pulled up by as much. --title-h comes from fitSaleWord (dashboard.js). */
-  margin-top: calc(var(--title-h, 0px) / 2);
+     and the head pulled up by as much. --title-mid (the letters' middle, from the drawing's top) comes from fitSaleWord
+     (dashboard.js). */
+  margin-top: var(--title-mid, 0px);
   position: relative; isolation: isolate;
 }
 /* The card's fire, on a layer behind its content: clipped so the top edge bends with the title's arch (--sale-clip,
@@ -107,7 +108,7 @@
     radial-gradient(60% 40% at 0 100%, color-mix(in srgb, var(--ui-hot-amber) 45%, transparent), transparent 70%),
     linear-gradient(165deg, var(--ui-hot-orange), var(--ui-hot-red) 55%, var(--ui-hot-deep));
 }
-.sale__head { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-8); margin-top: calc(var(--title-h, 0px) / -2); text-align: center; }
+.sale__head { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-8); margin-top: calc(var(--title-mid, 0px) * -1); text-align: center; }
 .sale__title { align-self: stretch; justify-content: center; }
 .sale__title { display: inline-flex; align-items: center; gap: var(--spacing-4); margin: 0; font: var(--font-display-m); text-transform: uppercase; letter-spacing: 0.02em; }
 /* The word drawn in SVG (dashboard.js saleWord): --o is the outline's width on each side, --drop the shadow's fall. */

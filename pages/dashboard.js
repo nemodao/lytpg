@@ -271,10 +271,9 @@ function fitSaleWord() {
   svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
   svg.setAttribute('width', w * scale);
   svg.setAttribute('height', h * scale);
-  // The card's top edge runs through the middle of the title (the user): the card knows the title's height (--title-h),
-  // and its top edge bends with the title's arch (curveSale).
+  // The card's top edge runs through the middle of the letters (the user; --title-mid, set below) and bends with the
+  // title's arch (curveSale).
   const card = head.closest('.sale');
-  card.style.setProperty('--title-h', `${h * scale}px`);
   card.dataset.bend = String(SALE_BEND / scale);
   curveSale(card);
   saleResize?.observe(card);
@@ -289,6 +288,11 @@ function fitSaleWord() {
   const tip = at >= 0 ? Number(bolt.getAttribute('y')) + Number(bolt.getAttribute('height')) * (22 / 24) + drop : -Infinity;
   const sag = Math.max(0, y + h - Math.max(letters, tip)) * scale;
   head.style.setProperty('--sag', `${sag}px`);
+  // The letters' middle at the middle of the arch: their baseline beside the bolt, less about a third of the font size
+  // (half a capital's height), measured from the drawing's top.
+  const baseline = beside.length ? Math.max(...beside.map((i) => ink.getStartPositionOfChar(i).y)) : y + h;
+  const middle = beside.length ? (baseline - fs * 0.35 - y) * scale : (h * scale) / 2;
+  card.style.setProperty('--title-mid', `${middle}px`);
 }
 
 function catalogHtml() {
