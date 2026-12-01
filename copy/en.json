@@ -323,7 +323,7 @@
   "reward.short.body": "You need {need} more coins for this reward. Trade more to collect them.",
   "reward.short.cta": "Learn how to earn coins",
   "reward.soon.login": "Log in",
-  "catalog.deals.title": "So close, unlock these",
+  "catalog.deals.title": "Flash sale",
   "catalog.deals.ends": "Ends in {time}",
   "catalog.countdown.days": "{days}d {time}",
   "catalog.off": "−{pct}%",

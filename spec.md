@@ -1076,7 +1076,10 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
   `clientGroup: "direct_client"`; signed-in users send no group.
 - A switch (data-source CATALOG_STRATEGIC) picks it; off = the flat grid as before. Off until the endpoint is live.
   No second Home kept alongside: once on, the flat /catalog stays only for partners.
-- Deals: title "So close, unlock these", one countdown under it ("Ends in 4d 09:24:56"), in the HOT label's fire.
+- Deals: on a big sale card in the HOT label's fire (after a flash-sale reference, the user, 1 Dec 2026): the title
+  "Flash sale" drawn as a sticker (lightning bolt, yellow fill, thick deep-red outline, a little tilted), one countdown
+  in a white pill under it ("● Ends in 4d 09:24:56"), the deal cards inside. Once the deals end, the plain cards show
+  under "Redeem coins for rewards", without the sale card.
   Cards two per row; an odd last one takes the row, picture on the left. Each: % off on the picture, the name, the
   price with the struck price beside it, a progress bar (balance / price), "Earn N more" (to Earn) and "≈ N lots".
   N = price − balance. Lots = N ÷ coins per lot of the best rate (first row) of the user's highest-tier account,

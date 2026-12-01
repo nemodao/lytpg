@@ -203,13 +203,23 @@ function catalogHtml() {
   const dealsGrid = live
     ? `<div class="deal-grid">${deals.map((item, i) => dealCard(item, i + 1, deals.length % 2 === 1 && i === deals.length - 1)).join('')}</div>`
     : `<div class="reward-grid">${deals.map((item, i) => rewardCard(item, i + 1)).join('')}</div>`;
-  return `
-    ${deals.length ? `
-    <div class="rewards-head deals-head">
-      <h2 class="section-title">${ui.t('catalog.deals.title')}</h2>
-      ${live ? `<span class="deals-timer num" role="timer">${ui.icon('clock', 'icon--sm')}<span>${ui.tHtml('catalog.deals.ends', { time: `<b class="deals-timer__time">${timeLeft()}</b>` })}</span></span>` : ''}
+  // Live deals sit on a big "sale" card in the HOT label's fire (the user, after a flash-sale reference): the title
+  // drawn as a sticker, the countdown in a white pill under it, the deal cards inside. Ended: plain cards.
+  const title = ui.t('catalog.deals.title');
+  const dealsBlock = live ? `
+    <section class="sale" aria-labelledby="sale-title">
+      <div class="sale__head">
+        <h2 class="sale__title" id="sale-title"><svg class="sale__bolt" aria-hidden="true"><use href="../shared/icons.svg#bolt"></use></svg><span class="sale__word" data-text="${ui.esc(title)}"><span class="sale__fill">${ui.esc(title)}</span></span></h2>
+        <span class="sale__live deals-timer num" role="timer"><i class="sale__dot" aria-hidden="true"></i><span>${ui.tHtml('catalog.deals.ends', { time: `<b class="deals-timer__time">${timeLeft()}</b>` })}</span></span>
+      </div>
+      ${dealsGrid}
+    </section>` : `
+    <div class="rewards-head">
+      <h2 class="section-title">${ui.t('rewards.title')}</h2>
     </div>
-    ${dealsGrid}` : ''}
+    ${dealsGrid}`;
+  return `
+    ${deals.length ? dealsBlock : ''}
     ${more.length ? `
     <div class="rewards-head more-head">
       <h2 class="section-title">${ui.t('catalog.more.title')}</h2>
