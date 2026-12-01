@@ -191,12 +191,16 @@ const shownCatalog = () => {
   return { deals, more, rewards: deals.length + more.filter((cell) => !cell.earn).length, earn: more.some((cell) => cell.earn) };
 };
 
-// The sale's title, drawn as a sticker in SVG (after the flash-sale reference, the user): the word on an arch, twice,
-// the lower copy the hard shadow, the upper one filled yellow with a thick deep-red outline, and a lightning bolt in a
-// gap of the word: between the first word and the rest (two words: the middle; three or more: after the first), or
-// in the middle of a word with no spaces (Chinese). SVG so the outline's corners can be round (stroke-linejoin): a CSS
-// text-stroke breaks into spikes at sharp corners (M, A). fitSaleWord places the bolt and sizes the drawing once it is
-// laid out (and again once the font is in). The heading's text is in .sr-only beside it.
+// The sale's title, drawn as one sticker in SVG (after the flash-sale reference, the user). As in the reference, the
+// letters and the bolt are not outlined one by one: their thick outline runs together into a single silhouette (tight
+// letters, an outline wider than the gaps between them), with a solid extrusion of the same silhouette under it and a
+// thin light rim around the whole. Four layers, back to front: the rim of the extrusion, the rim, the extrusion, then
+// the yellow letters with their deep-red outline. Each layer holds the word on the arch and the bolt, so the bolt's
+// outline joins the letters' too. The bolt sits in a gap of the word: between the first word and the rest (two words:
+// the middle; three or more: after the first), or in the middle of a word with no spaces (Chinese). SVG so the
+// outline's corners are round (stroke-linejoin): a CSS text-stroke breaks into spikes at sharp corners (M, A).
+// fitSaleWord places the bolt and sizes the drawing once it is laid out (and again once the font is in). The heading's
+// text is in .sr-only beside it.
 const BOLT_GAP = ' '; // an em space keeps the bolt's room in the word
 function boltSplit(title) {
   const words = title.trim().split(/\s+/);
@@ -210,9 +214,11 @@ const SALE_ARC = 'M0 32 Q200 -32 400 32';
 const SALE_MAX_SCALE = 1.5;
 const saleWord = (title) => {
   const word = ui.esc(boltSplit(title.toLocaleUpperCase()));
-  const onArc = (cls, extra = '') => `<text class="${cls}"${extra}><textPath href="#sale-arc" startOffset="50%" text-anchor="middle">${word}</textPath></text>`;
-  return `<svg class="sale__word" aria-hidden="true"><defs><path id="sale-arc" d="${SALE_ARC}"></path><linearGradient id="sale-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sale__stop sale__stop--top"></stop><stop offset="0.35" class="sale__stop sale__stop--mid"></stop><stop offset="1" class="sale__stop sale__stop--end"></stop></linearGradient></defs><g class="sale__art">${onArc('sale__shadow')}${onArc('sale__ink', ' fill="url(#sale-fill)"')}<use class="sale__bolt" href="../shared/icons.svg#bolt"></use></g></svg>`;
+  const layer = (cls, fill = '') => `<g class="sale__layer ${cls}"><text${fill}><textPath href="#sale-arc" startOffset="50%" text-anchor="middle">${word}</textPath></text><polygon class="sale__bolt"></polygon></g>`;
+  return `<svg class="sale__word" aria-hidden="true"><defs><path id="sale-arc" d="${SALE_ARC}"></path><linearGradient id="sale-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sale__stop sale__stop--top"></stop><stop offset="0.35" class="sale__stop sale__stop--mid"></stop><stop offset="1" class="sale__stop sale__stop--end"></stop></linearGradient></defs><g class="sale__art">${layer('sale__layer--rim sale__layer--low')}${layer('sale__layer--rim')}${layer('sale__layer--block sale__layer--low')}${layer('sale__layer--ink', ' fill="url(#sale-fill)"')}</g></svg>`;
 };
+// The bolt (shared/icons.svg#bolt) as points on a 24-unit square, placed in the word's own units by fitSaleWord.
+const BOLT_POINTS = [[13.5, 2], [4.5, 13.5], [10.5, 13.5], [9, 22], [19.5, 9.5], [13, 9.5]];
 // The arch above as a parabola: y = SALE_BEND * dx² below its top, dx in the arch's own units (32 at 200 from the
 // middle). On screen, scaled by `scale`, that is (SALE_BEND / scale) * dx² in pixels.
 const SALE_BEND = 32 / 200 ** 2;
@@ -243,21 +249,26 @@ function fitSaleWord() {
   const svg = app.querySelector('.sale__word');
   if (!svg) return;
   const style = getComputedStyle(svg);
-  const pad = parseFloat(style.getPropertyValue('--o')) || 0;
+  const pad = (parseFloat(style.getPropertyValue('--o')) || 0) + (parseFloat(style.getPropertyValue('--rim')) || 0);
   const drop = parseFloat(style.getPropertyValue('--drop')) || 0;
-  const ink = svg.querySelector('.sale__ink');
-  const bolt = svg.querySelector('.sale__bolt');
+  const ink = svg.querySelector('.sale__layer--ink text');
   const at = ink.textContent.indexOf(BOLT_GAP);
+  let tipY = -Infinity;
   if (at >= 0) {
     const gap = ink.getExtentOfChar(at);
     const size = parseFloat(style.fontSize) * 1.5; // the bolt stands taller than the letters
     const cx = gap.x + gap.width / 2;
     const cy = gap.y + gap.height / 2;
-    bolt.setAttribute('x', cx - size / 2);
-    bolt.setAttribute('y', cy - size / 2);
-    bolt.setAttribute('width', size);
-    bolt.setAttribute('height', size);
-    bolt.setAttribute('transform', `rotate(${ink.getRotationOfChar(at)} ${cx} ${cy})`);
+    const turn = (ink.getRotationOfChar(at) * Math.PI) / 180;
+    const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+    const points = BOLT_POINTS.map(([px, py]) => {
+      const [dx, dy] = [((px - 12) * size) / 24, ((py - 12) * size) / 24];
+      return [cx + dx * cos - dy * sin, cy + dx * sin + dy * cos];
+    });
+    tipY = Math.max(...points.map(([, py]) => py));
+    svg.querySelectorAll('.sale__bolt').forEach((bolt) => bolt.setAttribute('points', points.map((pt) => pt.join(',')).join(' ')));
+  } else {
+    svg.querySelectorAll('.sale__bolt').forEach((bolt) => bolt.remove());
   }
   const box = svg.querySelector('.sale__art').getBBox();
   const x = box.x - pad;
@@ -285,7 +296,7 @@ function fitSaleWord() {
   const n = ink.textContent.length;
   const beside = [at - 1, at + 1].filter((i) => i >= 0 && i < n && ink.textContent[i].trim());
   const letters = Math.max(...beside.map((i) => ink.getStartPositionOfChar(i).y)) + fs * 0.12 + pad + drop;
-  const tip = at >= 0 ? Number(bolt.getAttribute('y')) + Number(bolt.getAttribute('height')) * (22 / 24) + drop : -Infinity;
+  const tip = tipY + pad + drop;
   const sag = Math.max(0, y + h - Math.max(letters, tip)) * scale;
   head.style.setProperty('--sag', `${sag}px`);
   // The letters' middle at the middle of the arch: their baseline beside the bolt, less about a third of the font size
