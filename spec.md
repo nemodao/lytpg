@@ -1102,3 +1102,4 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
   more stays the strong one, so the eye goes to trading.
 - Deal cards are torn tickets (the user, 1 Dec 2026): only the top edge is torn, in shallow round bites with short blunt points between them (softened from sharp teeth); the bottom stays smooth with the card's rounded corners.
 - The sale title (the user, 1 Dec 2026): set on an arch like the reference, no tilt, and the lightning bolt in a gap of the words: between the first word and the rest (two words: the middle, "LIMITED ⚡ SALES"; three or more: after the first), or in the middle of a title without spaces (Chinese: 限时⚡特卖).
+- The sale title (the user, 1 Dec 2026): scaled to the card's width (at most 1.5 times its size, so a short title such as the four Chinese characters does not turn huge), and set half out of the card: the card's top edge runs through the middle of the title.

@@ -207,6 +207,7 @@ function boltSplit(title) {
 }
 // The arch: a gentle curve with its top in the middle; the word is centred on it.
 const SALE_ARC = 'M0 32 Q200 -32 400 32';
+const SALE_MAX_SCALE = 1.5;
 const saleWord = (title) => {
   const word = ui.esc(boltSplit(title.toLocaleUpperCase()));
   const onArc = (cls, extra = '') => `<text class="${cls}"${extra}><textPath href="#sale-arc" startOffset="50%" text-anchor="middle">${word}</textPath></text>`;
@@ -237,9 +238,15 @@ function fitSaleWord() {
   const y = box.y - pad;
   const w = box.width + pad * 2;
   const h = box.height + pad * 2 + drop;
+  // Scaled to the sale card's width (the user): the drawing fills the head's width, but never grows past half again the
+  // letters' size (a short title, like the four Chinese characters, would turn huge).
+  const head = svg.closest('.sale__head');
+  const scale = Math.min(head.clientWidth / w, SALE_MAX_SCALE);
   svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
-  svg.setAttribute('width', w);
-  svg.setAttribute('height', h);
+  svg.setAttribute('width', w * scale);
+  svg.setAttribute('height', h * scale);
+  // The card's top edge runs through the middle of the title (the user): the card knows the title's height (--title-h).
+  head.closest('.sale').style.setProperty('--title-h', `${h * scale}px`);
   // How far the arch's ends hang below its middle: the countdown pill tucks up by as much, so it sits close under the
   // middle of the title whatever the word's length (CSS --sag).
   // The lowest thing at the middle: the letters beside the bolt (their baseline, a little more for Chinese glyphs, plus
@@ -249,8 +256,8 @@ function fitSaleWord() {
   const beside = [at - 1, at + 1].filter((i) => i >= 0 && i < n && ink.textContent[i].trim());
   const letters = Math.max(...beside.map((i) => ink.getStartPositionOfChar(i).y)) + fs * 0.12 + pad + drop;
   const tip = at >= 0 ? Number(bolt.getAttribute('y')) + Number(bolt.getAttribute('height')) * (22 / 24) + drop : -Infinity;
-  const sag = Math.max(0, y + h - Math.max(letters, tip));
-  svg.closest('.sale__head').style.setProperty('--sag', `${sag}px`);
+  const sag = Math.max(0, y + h - Math.max(letters, tip)) * scale;
+  head.style.setProperty('--sag', `${sag}px`);
 }
 
 function catalogHtml() {
