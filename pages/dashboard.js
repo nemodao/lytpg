@@ -191,6 +191,25 @@ const shownCatalog = () => {
   return { deals, more, rewards: deals.length + more.filter((cell) => !cell.earn).length, earn: more.some((cell) => cell.earn) };
 };
 
+// The sale's title, drawn as a sticker in SVG: the word twice, the lower copy the hard shadow, the upper one filled
+// yellow with a thick deep-red outline. SVG so the outline's corners can be round (stroke-linejoin): a CSS text-stroke
+// breaks into spikes at sharp corners (M, A). Sized to the word by fitSaleWord once drawn (and once the font is in).
+const saleWord = (title) => {
+  const word = ui.esc(title.toLocaleUpperCase());
+  return `<svg class="sale__word" aria-hidden="true"><defs><linearGradient id="sale-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sale__stop sale__stop--top"></stop><stop offset="0.35" class="sale__stop sale__stop--mid"></stop><stop offset="1" class="sale__stop sale__stop--end"></stop></linearGradient></defs><text class="sale__shadow">${word}</text><text class="sale__ink" fill="url(#sale-fill)">${word}</text></svg>`;
+};
+function fitSaleWord() {
+  const svg = app.querySelector('.sale__word');
+  if (!svg) return;
+  const box = svg.querySelector('.sale__shadow').getBBox();
+  const pad = parseFloat(getComputedStyle(svg).getPropertyValue('--o')) || 0;
+  const drop = parseFloat(getComputedStyle(svg).getPropertyValue('--drop')) || 0;
+  const [x, y, w, h] = [box.x - pad, box.y - pad, box.width + pad * 2, box.height + pad * 2 + drop];
+  svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
+  svg.setAttribute('width', w);
+  svg.setAttribute('height', h);
+}
+
 function catalogHtml() {
   if (catalog === null) {
     return `
@@ -214,7 +233,7 @@ function catalogHtml() {
   const dealsBlock = live ? `
     <section class="sale" aria-labelledby="sale-title">
       <div class="sale__head">
-        <h2 class="sale__title" id="sale-title"><svg class="sale__bolt" aria-hidden="true"><use href="../shared/icons.svg#bolt"></use></svg><span class="sale__word" data-text="${ui.esc(title)}"><span class="sale__fill">${ui.esc(title)}</span></span></h2>
+        <h2 class="sale__title" id="sale-title"><svg class="sale__bolt" aria-hidden="true"><use href="../shared/icons.svg#bolt"></use></svg><span class="sr-only">${ui.esc(title)}</span>${saleWord(title)}</h2>
         <span class="sale__live deals-timer num" role="timer"><i class="sale__dot" aria-hidden="true"></i><span>${ui.tHtml('catalog.deals.ends', { time: `<b class="deals-timer__time">${timeLeft()}</b>` })}</span></span>
       </div>
       ${dealsGrid}
@@ -238,6 +257,7 @@ function renderCatalog() {
   const host = app.querySelector('.home-catalog');
   host.innerHTML = catalogHtml();
   fitPrices();
+  fitSaleWord();
   clearInterval(ticker);
   if (dealsLive()) ticker = setInterval(tick, 1000);
 }
@@ -259,6 +279,8 @@ function tick() {
   });
 }
 function mountCatalog() {
+  fitSaleWord();
+  document.fonts?.ready.then(fitSaleWord);
   if (dealsLive()) ticker = setInterval(tick, 1000);
   app.addEventListener('click', (event) => {
     const trade = event.target.closest('[data-deal-account]');
