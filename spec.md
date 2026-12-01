@@ -1100,3 +1100,4 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
 - Deal cards (the user, 1 Dec 2026): the % off label about a third larger (16 on 12); the progress bar in the sale's
   fire (amber to red), not green; Redeem on a covered deal is the soft button of the reward cards, while Trade X lots
   more stays the strong one, so the eye goes to trading.
+- Deal cards are torn tickets (the user, 1 Dec 2026): top and bottom edges cut in small teeth, square sides.

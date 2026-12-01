@@ -124,6 +124,20 @@
 /* Deals: two per row like the rewards grid; an odd last deal (or a single one) takes the row, picture on the left. */
 .deal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-12); }
 .deal { gap: var(--spacing-8); padding: var(--spacing-8) var(--spacing-8) var(--spacing-12); }
+/* A torn ticket (the user, 1 Dec 2026): the top and bottom edges cut in small teeth. Two zigzag masks, one per edge,
+   each over a little more than half the card; --tooth is one tooth's width (half of it deep). Room is added inside so
+   the teeth never bite the content. */
+.deal {
+  --tooth: var(--spacing-12);
+  padding-block: calc(var(--spacing-8) + var(--tooth) / 2) calc(var(--spacing-12) + var(--tooth) / 2);
+  border-radius: 0;
+  -webkit-mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+}
 .deal__main { display: flex; flex-direction: column; gap: var(--spacing-8); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .deal__info { display: flex; flex-direction: column; gap: var(--spacing-4); min-width: 0; }
 /* About a third larger than the small labels (the user): 16 on 12. */
