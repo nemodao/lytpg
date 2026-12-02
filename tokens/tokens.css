@@ -24,6 +24,8 @@
   --logo-stop-1: #A7C601;
   --logo-stop-2: #7D9501;
   --logo-stop-3: #A7C601;
+  --pull-dot: #74A200;
+  --pull-glow: transparent;
   --surface-vivid: radial-gradient(120% 80% at 50% 110%, color-mix(in srgb, #ffffff 25%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, #D1F801 86%, #000000), #D1F801 55%);
   --ui-badge-red: rgba(217,63,76,.10);
   --ui-badge-teal: rgba(37,99,235,.10);
@@ -67,6 +69,8 @@
   --logo-stop-1: #D1F801;
   --logo-stop-2: #D1F801;
   --logo-stop-3: #D1F801;
+  --pull-dot: #D1F801;
+  --pull-glow: rgba(209,248,1,.7);
   --surface-vivid: radial-gradient(120% 80% at 50% 110%, color-mix(in srgb, #ffffff 25%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, #D1F801 86%, #000000), #D1F801 55%);
   --ui-badge-red: rgba(240,97,109,.10);
   --ui-badge-teal: rgba(110,168,254,.14);
@@ -100,6 +104,8 @@
   --logo-stop-1: #C89B2C;
   --logo-stop-2: #9C7418;
   --logo-stop-3: #B98F22;
+  --pull-dot: #A9821F;
+  --pull-glow: transparent;
   --surface-vivid: radial-gradient(120% 80% at 50% 110%, color-mix(in srgb, #ffffff 25%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, #CDA333 86%, #000000), #CDA333 55%);
   --ui-chip-stroke-selected: #B98F22;
   --ui-chip-surface-selected: rgba(168,129,30,.14);
@@ -119,6 +125,8 @@
   --logo-stop-1: #F2D78A;
   --logo-stop-2: #CDA333;
   --logo-stop-3: #E3C46B;
+  --pull-dot: #E3C46B;
+  --pull-glow: rgba(227,196,107,.7);
   --surface-vivid: radial-gradient(120% 80% at 50% 110%, color-mix(in srgb, #ffffff 25%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, #CDA333 86%, #000000), #CDA333 55%);
   --ui-chip-stroke-selected: #D6B04A;
   --ui-chip-surface-selected: rgba(217,180,81,.10);
@@ -296,7 +304,6 @@
   --tour-spark: 900ms; /* LOGIC-TIMING: tour sparkle 900ms (EX-0-11, in lytpg before the redesign (9c0ae17)) */
   --tour-finger-tap: 1200ms; /* LOGIC-TIMING: tour finger tap loop 1200ms (EX-0-11, in lytpg before the redesign (9c0ae17)) */
   --tour-pop: 1200ms; /* LOGIC-TIMING: tour coin pop 1200ms (EX-0-11, in lytpg before the redesign (9c0ae17)) */
-  --pull-refresh-settle: 200ms; /* LOGIC-TIMING: pull to refresh: the loader slides back when let go 200ms (spec §90 (the user, 1 Dec 2026)) */
   /* exception */
   --bar-blur: blur(30px) saturate(125%); /* EX-4.0-04 */
   --earn-card: linear-gradient(297deg, #17181B 0%, #23242A 54%, #141518 100%); /* EX-4.4-01 */

@@ -49,7 +49,7 @@ function probe() {
 
 // Chrome text in large text: at most cap x its size. The font tokens already carry the OS scale, so the label is set
 // back to (cap / scale) of what it draws at. Kept per element, so a re-run never compounds.
-const CHROME = '.btn, .badge, .tab, .chip'; // not .nav__tab: nav-lens.js measures it (L-28, a later round)
+const CHROME = '.btn, .badge, .tab, .chip'; // not .nav__tab: nav.js measures it for its pill (L-28, a later round)
 function capChrome(scope) {
   const k = large() ? Math.min(1, cap() / scale) : 1;
   scope.querySelectorAll(CHROME).forEach((el) => {

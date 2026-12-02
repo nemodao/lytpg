@@ -1118,3 +1118,19 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
   time. While a request is on its way, and for 1.5 s after the Tada page opened, taps still work but ask nothing and
   open nothing; a failed request frees it at once. One burst of taps opens one Tada page (it opened five, one per tap).
   Developer's code only (the demo does not ask for the link).
+
+## 91. Pull to refresh as in the HSB app; the bottom bar without its lens (the user, 2 Dec 2026, new package)
+
+- Pull to refresh (replaces the round loader of §90): the HSB app's own, the same loader and the same motion. The
+  loader is the app's source file (`Icons/hsb-pull-loader/hsb-pull-loader.js`, which the app's Flutter port follows,
+  TOKENS §9.5), copied as `shared/pull-loader.js`; only its colours come from the tokens (the logo from
+  `--logo-stop-1..3` as the app's logoGradient since Brand 2026, the pixels `--pull-dot`, the glow on dark
+  `--pull-glow`). The gesture is the app's: at the top, the whole page moves down on a rubber band
+  (150 · (1 − e^(−d/150)), after 8px of finger travel, 1.4 times more down than sideways); the H logo comes in from the
+  top safe area and its halves split as it is pulled. Let go at 72 or more: the halves slam, pixels burst out to both
+  sides, the page takes one bounce and holds at 76 while the logo turns until the refresh is back, then the logo
+  leaves and the page springs back. Less than 72: everything springs back, nothing refreshes. No haptics. The page
+  stays the one it is (§90).
+- The bottom bar: no glass lens (the bubble that lifted, magnified and followed the finger). A tap marks the tab at once
+  and only the selected pill slides to it, with the switch motion of Earn's and Coins' tabs (TOKENS 9.1); then the
+  page changes. Exit keeps its press.

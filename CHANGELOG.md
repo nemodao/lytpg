@@ -19,8 +19,10 @@ and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
   `assets/images/tiers/*`, `TRACKING.md`, `tools/check-tracking.mjs`, `tools/build-data-contract.py`, `spec.md`.
 - Part C, small fixes (spec §90): the header no longer grows when the page is pulled past the top; Earn's header pill
   follows the scroll smoothly; pull to refresh on Home, Earn and Coins (data refreshed in place); the Tada link is asked
-  once at a time (locked while on its way and 1.5 s after). New file `shared/pull-refresh.js`, token
-  `--pull-refresh-settle`.
+  once at a time (locked while on its way and 1.5 s after). New file `shared/pull-refresh.js`.
+- Part D, after the UAT build (spec §91): pull to refresh is the HSB app's own loader and motion (new
+  `shared/pull-loader.js`, a copy of the app's file with its colours from the tokens; new tokens `--pull-dot`,
+  `--pull-glow`); the bottom bar loses its glass lens and only the pill slides (`shared/nav-lens.js` removed).
 - `DATA.md` changed (`catalog[]` on Home); `STATES.md` changed (4 tier states, 11 catalog states). 11 new copy keys.
 
 ## Handoff 14 — A trading account that was never funded (26 Nov 2026)

@@ -133,16 +133,35 @@ never the flat grid instead.
    idle time was 0.15 ms and `html[data-scrolling]` came and went on every scroll event (182 times in one swipe). Each
    toggle restyled the page and paused and restarted every looping animation; on Earn (the hero's animations) the main
    thread fell behind and the pill shook. Read the token in ms or s (`cssMs`). Home had the same cost and gets the fix.
-3. **Pull to refresh** on Home, Earn and Coins (`shared/pull-refresh.js`, CSS `.pull-refresh*`, new timing token
-   `--pull-refresh-settle`): from the top of the page, a pull brings a round loader down under the header (half the
-   finger's travel, at most 96px); past 64px, letting go refreshes while the loader spins; less, it slides back. Not
-   while a sheet is open. **In the app: revalidate every request of the page in place (SWR), do not reload the
-   document**: the token lives in memory only, and a reload can land on Loyalty's first page. Same page, tab, state
-   and chosen account afterwards.
+3. **Pull to refresh** on Home, Earn and Coins: the loader and its motion are replaced by the HSB app's (D1 below).
+   What stays: not while a sheet is open; **in the app, revalidate every request of the page in place (SWR), do not
+   reload the document** (the token lives in memory only, and a reload can land on Loyalty's first page); same page,
+   tab, state and chosen account afterwards.
 4. **Tada link asked once at a time:** wherever a tap leads to Tada (`redeem`, `reward` intents: Redeem, reward cards,
    deals, See all, Explore), the `redeem/session` call is locked while one is on its way and for 1.5 s after the Tada
    page opened; taps during the lock do nothing (no call, no second webview). A failed call frees the lock at once.
    Lock the call, not the buttons, so every way in shares it.
+
+## D. After the UAT build (spec §91, 2 Dec 2026)
+
+1. **Pull to refresh as in the HSB app.** The loader is the app's own file, copied as `shared/pull-loader.js`
+   (`HsbPullLoader`: canvas drawing of the H logo, the pixel burst and the turns; the app's Flutter port follows the
+   same file). Two changes from it: an ES module, and its colours come from the tokens (`--logo-stop-1..3`, new
+   `--pull-dot` and `--pull-glow`, each for light, dark and Premium). Copy it as it is; do not redraw it.
+   `shared/pull-refresh.js` is the gesture host, a port of the app's: at the top of the page, after 8px of finger
+   travel (1.4 times more down than sideways), the whole page (`#app`) moves down by `150 · (1 − e^(−d/150))`, and the
+   loader draws in a box (`.pull-refresh`) from the top safe area to the page. Each frame: `loader.step(dt)`,
+   `loader.render()`, and once the finger is up the page's offset is `loader.offset()`. Let go at `armY` (72) or more:
+   `loader.release(true)`, run the refresh, then `loader.done()` (the logo turns until then); less: `release(false)`.
+   When the loader is idle again, remove it. The move that belongs to the pull is `preventDefault`ed (no native bounce
+   on top of it). Gesture numbers from the tokens `--hsb-pull-gesture-band`, `-slop`, `-vertical-ratio`. The round
+   chip, `.pull-refresh__chip` and the token `--pull-refresh-settle` are gone. **In the app:** `onRefresh` is the
+   in-place revalidation of part C3 (a promise that resolves when the requests are back).
+2. **Bottom bar without the lens.** `shared/nav-lens.js` is gone, with the lens markup (`.nav__lens`, `.nav__mag`,
+   `.nav__lrow`, `.nav__hole`) and its CSS. A tap marks the tab at once (`aria-current`, colour, selected artwork) and
+   the pill (`.nav__sel`) slides to it with the switch motion (`--hsb-motion-switch-move-dur` / `-ease`, as Earn's and
+   Coins' tabs); here the page then changes once it has arrived. **In the app** the bar stays mounted: mark the tapped
+   tab at once and route; the pill's CSS transition does the rest. Exit keeps its press (bubble).
 
 ## In your build
 

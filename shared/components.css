@@ -473,39 +473,15 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 .nav__exit .icon { width: var(--size-icon-tab); height: var(--size-icon-tab); stroke-width: 2.4; }
 .nav__box { position: relative; flex: 1; min-width: 0; pointer-events: auto; }
 .nav__tabs { height: 100%; display: flex; gap: var(--spacing-2); padding: var(--spacing-4); touch-action: pan-y; }
-/* The resting pill; shared/nav-lens.js moves it and lifts it into the lens. */
-.nav__sel { position: absolute; left: 0; top: var(--spacing-4); bottom: var(--spacing-4); border-radius: var(--radius-pill); background: var(--ui-nav-tab-active); }
+/* The selected tab's pill; shared/nav.js places it and a tap slides it (the switch motion of Earn's and Coins' tabs). */
+.nav__sel { position: absolute; left: 0; top: var(--spacing-4); bottom: var(--spacing-4); border-radius: var(--radius-pill); background: var(--ui-nav-tab-active); transition: transform var(--hsb-motion-switch-move-dur) var(--hsb-motion-switch-move-ease), width var(--hsb-motion-switch-move-dur) var(--hsb-motion-switch-move-ease); }
 .nav__tab { position: relative; }
 .nav__tab { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--size-stroke); padding: var(--spacing-4) 0; border-radius: var(--radius-pill); font: var(--font-role-tab); color: var(--tab-inactive); }
 .nav__tab[aria-current="page"] { color: var(--ui-text-brand); font: var(--font-role-tab-on); }
-/* While the lens is up every real tab is grey: the only colour on the bar is what the lens shows. */
-.nav__box.is-lensing .nav__tab[aria-current="page"] { color: var(--tab-inactive); font: var(--font-role-tab); }
 /* Until the app has said who this is (initWebview), no brand colour: gold could otherwise follow lime. */
 .is-unsettled .nav__tab[aria-current="page"] { color: var(--ui-text-primary); }
 /* The same for a selected tab in a loading skeleton (Earn, Coins). */
 .is-unsettled .tab[aria-selected="true"] { color: var(--ui-text-primary); }
-/* The lens (8.2): clear glass, bright rim, a soap-bubble fringe anchored top-left. Inside it a copy of the row at 118%,
-   on the bar's colour, cut to the bar's shape. No refraction of the screen behind it since 19 Nov 2026 (it was a
-   Chromium-only SVG filter, heavy on Android). */
-.nav__lens {
-  position: absolute; z-index: 3; left: 0; top: var(--spacing-4); bottom: var(--spacing-4); overflow: hidden; opacity: 0; pointer-events: none; border-radius: var(--radius-pill);
-  background: var(--lens-fill); box-shadow: var(--lens-shadow);
-}
-.nav__mag { position: absolute; z-index: 0; left: 0; right: 0; top: calc(var(--lift, 0px) - var(--spacing-4)); height: var(--barh, 0px); overflow: hidden; background: var(--lens-backing); font-style: normal; clip-path: inset(0 var(--cr, 0px) 0 var(--cl, 0px) round var(--rl, 0px) var(--rr, 0px) var(--rr, 0px) var(--rl, 0px)); }
-.nav__lrow { position: absolute; top: 0; left: calc(-1 * var(--lx, 0px)); width: var(--barw, 0px); height: 100%; padding: var(--spacing-4); display: grid; grid-template-columns: repeat(var(--tabs), 1fr); gap: var(--spacing-2); transform-origin: var(--ox, 50%) 50%; transform: scale(var(--mag, 1)); }
-.nav__lrow .nav__tab { color: var(--ui-text-brand); font: var(--font-role-tab-on); }
-/* Light: the screen behind the lens is shaded a little, so the bar keeps its colour and stands out. */
-.nav__hole { position: absolute; z-index: 1; left: calc(-1 * var(--lx, 0px)); top: calc(var(--lift, 0px) - var(--spacing-4)); width: var(--barw, 0px); height: var(--barh, 0px); border-radius: var(--radius-pill); box-shadow: var(--lens-hole); }
-.nav__lens::before, .nav__lens::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; }
-.nav__lens::before { padding: var(--size-stroke); background: var(--lens-rim); opacity: var(--lens-rim-opacity); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-@property --swirl { syntax: "<angle>"; inherits: true; initial-value: 286deg; }
-@property --swirl2 { syntax: "<angle>"; inherits: true; initial-value: 105deg; }
-.nav__lens::after {
-  opacity: var(--lens-fringe-opacity); filter: blur(var(--spacing-2)); background: var(--lens-fringe);
-  -webkit-mask-image: var(--lens-ring), var(--fmask, var(--lens-ring-idle));
-  mask-image: var(--lens-ring), var(--fmask, var(--lens-ring-idle));
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
 .nav__art { position: relative; display: block; }
 /* "HOT" badge on a tab's icon, top-right, overlapping the corner, floating up and down. */
 .nav__hot {
@@ -728,20 +704,11 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 .tier-card__name { font: var(--font-role-label-em); }
 .tier-card__target { font: var(--font-role-label-em); color: var(--ui-text-brand); }
 
-/* ---- Pull to refresh (shared/pull-refresh.js, the user, 1 Dec 2026) ----
-   A round chip with the loader comes down from the top as the page is pulled (--pull); the loader turns with the pull
-   (--pull-turn), then spins while the page refreshes. Hidden at rest. */
+/* ---- Pull to refresh (shared/pull-refresh.js, the HSB app's, spec §90) ----
+   The whole page moves down on the pull; the gap it opens under the top safe area is this box, where the HSB loader
+   (shared/pull-loader.js) draws on its canvas. The box clips the drawing; it is empty and 0 tall at rest. */
 .pull-refresh {
-  position: fixed; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + var(--spacing-8)); z-index: 30;
-  display: flex; justify-content: center; pointer-events: none;
-  transform: translateY(calc(var(--pull, 0px) - 100% - var(--spacing-8)));
-  opacity: 0;
+  position: fixed; z-index: 35; top: env(safe-area-inset-top, 0px); left: calc(50% - var(--app-width) / 2); width: var(--app-width);
+  height: 0; overflow: hidden; pointer-events: none;
 }
-.pull-refresh.is-pulling, .pull-refresh.is-busy { opacity: 1; }
-.pull-refresh:not(.is-pulling) { transition: transform var(--pull-refresh-settle) ease-out, opacity var(--pull-refresh-settle) ease-out; }
-.pull-refresh__chip {
-  display: grid; place-items: center; width: var(--size-control-sm); height: var(--size-control-sm);
-  border-radius: var(--radius-pill); background: var(--card-surface); box-shadow: var(--card-shadow);
-}
-.pull-refresh.is-pulling .spinner { animation: none; transform: rotate(var(--pull-turn, 0deg)); }
-.pull-refresh.is-pulling:not(.is-ready) .spinner { opacity: 0.6; }
+.is-pulled .app { will-change: transform; }
