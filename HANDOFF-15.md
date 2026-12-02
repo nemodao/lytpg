@@ -170,8 +170,11 @@ part A `3d9912e`, `25dbaca`; part B `14ae7c9`, `a5bd356`, `496774d`, `95f6db3`; 
 (scroll pause, Earn jitter), `e2efbef` (pull to refresh, `components/organisms/PullRefresh`, SWR revalidate of the
 mounted requests), `2c51258` (Tada lock, `core/webview/redeem-lock.ts`); docs `2b88e28`, `39b141a`; kit and test fixes
 `e0d42da`, `c70db0b`; after the live API check (2 Dec) `025ef91` (whole-second timestamp), `973c0e8` (tests on the
-live answer's shape). The switch is `NEXT_PUBLIC_CATALOG_STRATEGIC` (off unless exactly `true`). Checked: lint,
-lint:css, typecheck, 1271 unit tests, 104 e2e, parity 283/283 (twice).
+live answer's shape), `d1d781a` (sync); part D (on top of what is on UAT) `fce43c7` (sync), `b84c7e7` (pull to
+refresh: `core/pull/pull-loader.js` copied as it is, `components/organisms/PullRefresh` the gesture host), `8879cf2`
+(bottom bar: `core/r3/lens.ts` removed, the pill slides), `6813d5b` (api test on Node 22), `212700f` (docs). The switch
+is `NEXT_PUBLIC_CATALOG_STRATEGIC` (off unless exactly `true`). Checked after part D: lint, lint:css, typecheck,
+tokens:check, 1273 unit tests, 104 e2e, parity 283/283 (twice).
 
 ## Checks
 
