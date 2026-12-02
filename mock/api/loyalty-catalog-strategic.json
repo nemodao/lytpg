@@ -70,7 +70,10 @@
         "description": null,
         "badge": "",
         "showOnHome": true,
-        "section": "p2"
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 202,
@@ -81,7 +84,10 @@
         "description": null,
         "badge": "",
         "showOnHome": true,
-        "section": "p2"
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 203,
@@ -92,7 +98,10 @@
         "description": null,
         "badge": "",
         "showOnHome": true,
-        "section": "p2"
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 204,
@@ -103,7 +112,10 @@
         "description": null,
         "badge": "hot",
         "showOnHome": true,
-        "section": "p2"
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 205,
@@ -114,7 +126,10 @@
         "description": null,
         "badge": "",
         "showOnHome": true,
-        "section": "p2"
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 206,
@@ -125,7 +140,10 @@
         "description": null,
         "badge": "new",
         "showOnHome": true,
-        "section": "p2"
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 301,
@@ -136,7 +154,10 @@
         "description": null,
         "badge": "",
         "showOnHome": true,
-        "section": "p3"
+        "section": "p3",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 302,
@@ -147,7 +168,10 @@
         "description": null,
         "badge": "",
         "showOnHome": true,
-        "section": "p3"
+        "section": "p3",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 303,
@@ -158,7 +182,10 @@
         "description": null,
         "badge": "",
         "showOnHome": true,
-        "section": "p3"
+        "section": "p3",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 304,
@@ -169,7 +196,10 @@
         "description": null,
         "badge": "",
         "showOnHome": true,
-        "section": "p3"
+        "section": "p3",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       }
     ]
   }

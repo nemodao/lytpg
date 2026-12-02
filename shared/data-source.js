@@ -38,8 +38,9 @@ const getJSON = (path) =>
   });
 
 // API: one call to the loyalty API. `endpoint` is the path after /pointSys/app/point/, e.g. 'tradingTask/get'.
-// Real call: POST, JSON body { clientId, timestamp (seconds), ...body }, same authentication as the app's check-in
-// calls. Anything other than `success === true` is a failure: throw, and the page shows its error view (spec §44).
+// Real call: POST, JSON body { clientId, timestamp (whole seconds: catalog_strategic answers 400 to a fraction), ...body },
+// same authentication as the app's check-in calls. Anything other than `success === true` is a failure: throw, and the
+// page shows its error view (spec §44).
 // Here: the sample answer in mock/api/<endpoint with every "/" replaced by "-">.json.
 const cache = new Map();
 function request(endpoint, body = {}) {

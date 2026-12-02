@@ -70,7 +70,10 @@
         "description": null,
         "badge": "hot",
         "showOnHome": true,
-        "section": "p2"
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 102,
@@ -81,7 +84,10 @@
         "description": null,
         "badge": "",
         "showOnHome": true,
-        "section": "p2"
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 103,
@@ -92,7 +98,10 @@
         "description": null,
         "badge": "new",
         "showOnHome": true,
-        "section": "p2"
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 104,
@@ -103,7 +112,10 @@
         "description": null,
         "badge": "",
         "showOnHome": true,
-        "section": "p2"
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 201,
@@ -114,7 +126,10 @@
         "description": null,
         "badge": "",
         "showOnHome": true,
-        "section": "p2"
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       },
       {
         "id": 203,
@@ -125,7 +140,10 @@
         "description": null,
         "badge": "",
         "showOnHome": true,
-        "section": "p2"
+        "section": "p2",
+        "discountPct": null,
+        "originalPoints": null,
+        "discountExpiration": null
       }
     ]
   }

@@ -54,11 +54,17 @@ Answer `{ success, result: { rewards: [...] } }`. Each reward has the `/catalog`
 `image` as a full URL, `category`, `badge`, `showOnHome`, …) plus:
 
 - `section`: `"p1"` (deals, up to 4), `"p2"` (pricier, up to 6), `"p3"` (cheaper, up to 4); any other value is dropped;
-- P1 only: `discountPct` (whole %), `originalPoints` (the struck price, above `points`), `discountExpiration` (UTC ISO,
-  the same on every P1 item: one countdown).
+- P1: `discountPct` (whole %), `originalPoints` (the struck price, above `points`), `discountExpiration` (UTC ISO,
+  the same on every P1 item: one countdown). P2 and P3 carry the same three fields as `null` (not left out): test the
+  value, not the key.
 
-`points` is the real price. The backend sends P1, P2, P3 in that order and orders each part itself: keep the order.
-It sends no lots, coins short or progress: the page computes them. Sample answers:
+`image` and `badge` can be empty strings (no picture, no badge). `points` is the real price. The backend sends P1, P2,
+P3 in that order and orders each part itself: keep the order.
+It sends no lots, coins short or progress: the page computes them. An empty `rewards` is an answer, not an error.
+
+**`timestamp` in whole seconds.** Checked live on UAT (2 Dec 2026): `catalog_strategic` answers HTTP 400 to a timestamp
+with a fraction (`Date.now() / 1000`), which the older endpoints accept. Send `Math.floor(Date.now() / 1000)` on every
+call. Sample answers:
 `mock/api/loyalty-catalog-strategic.json`, `…-guest.json`. Adapter `shared/api-adapter.js` `toStrategicRewards`;
 data contract `DATA.md` `catalog[]` (Home).
 
@@ -144,7 +150,8 @@ Applied in your code on branch `handoff-15` from `uat` (`hsb-loyalty-handoff-15`
 part A `3d9912e`, `25dbaca`; part B `14ae7c9`, `a5bd356`, `496774d`, `95f6db3`; part C `6a23b12` (header), `187d619`
 (scroll pause, Earn jitter), `e2efbef` (pull to refresh, `components/organisms/PullRefresh`, SWR revalidate of the
 mounted requests), `2c51258` (Tada lock, `core/webview/redeem-lock.ts`); docs `2b88e28`, `39b141a`; kit and test fixes
-`e0d42da`, `c70db0b`. The switch is `NEXT_PUBLIC_CATALOG_STRATEGIC` (off unless exactly `true`). Checked: lint,
+`e0d42da`, `c70db0b`; after the live API check (2 Dec) `025ef91` (whole-second timestamp), `973c0e8` (tests on the
+live answer's shape). The switch is `NEXT_PUBLIC_CATALOG_STRATEGIC` (off unless exactly `true`). Checked: lint,
 lint:css, typecheck, 1271 unit tests, 104 e2e, parity 283/283 (twice).
 
 ## Checks
