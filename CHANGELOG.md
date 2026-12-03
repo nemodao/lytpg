@@ -3,6 +3,19 @@
 One entry per handoff to developers, newest first. Each entry says what changed for the user, which files changed,
 and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
 
+## Handoff 16 — Limited Sales in orange only, no Premium theme (3 Dec 2026)
+
+**Full description for developers: `HANDOFF-16.md`.** Spec §92.
+
+- The Limited Sales card blends orange tones only (no red): card, title outline, bolt, countdown, % off tag and the
+  deals' progress fill; the title is a little smaller (85% of the card's width).
+- No Premium theme: light and dark on the brand colours only; `isPremium` is not read, `data-premium` is never set,
+  the gold bottom-bar art and the Premium token values are gone.
+- Files: `pages/dashboard.{js,css}`, `pages/trading-task.css`, `shared/{theme,app,nav,pull-refresh,components}.js`,
+  `shared/components.css`, `tokens/{tokens.json,tokens.css,build.py}`, `assets/images/nav/*-on-gold.png` (removed),
+  `spec.md`.
+- `DATA.md` and `STATES.md` unchanged.
+
 ## Handoff 15 — Tier card on Home, tier badges, Home's catalog in three parts (1 Dec 2026)
 
 **Full description for developers: `HANDOFF-15.md`.** Spec §88, §89.
