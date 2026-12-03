@@ -3,6 +3,15 @@
 One entry per handoff to developers, newest first. Each entry says what changed for the user, which files changed,
 and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
 
+## Handoff 18 — Coin source "newbie" in Coins (3 Dec 2026)
+
+**Full description for developers: `HANDOFF-18.md`.** Spec §94.
+
+- Coins from the Newbie tasks read "New user bonus" (id "Bonus Pengguna Baru", zh "新手奖励") in Available, Expired and
+  History instead of the raw word "newbie". Must be live before the Newbie tasks are turned on.
+- Files: `pages/point-balance.js`, `copy/{en,id,zh}.json`, `mock/point-balance.json`, `spec.md`.
+- `DATA.md` changed (source lists `"newbie"`); `STATES.md` changed (Coins state `newbie-coins`).
+
 ## Handoff 17 — Tracking of the discount items and the tier card on Home (3 Dec 2026)
 
 **Full description for developers: `HANDOFF-17.md`.** Spec §93.
