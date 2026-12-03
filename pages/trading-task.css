@@ -1,7 +1,7 @@
 /* Trading Task-only styles: account selector, rules, history. (The options in the account sheet, .option / .radio, are
    shared: components.css.) */
 
-/* Night sky behind the header and cup, the same in both themes, gold on Premium. It ends in a clean edge halfway down
+/* Night sky behind the header and cup, the same in both themes. It ends in a clean edge halfway down
    the Today card: .hero-bg covers the header and cup, and the card's .hero-card__sky continues it down to its middle.
    Elements carrying data-theme="dark" resolve the surface tokens to their dark values. */
 /* --sky-light colours the rays. */

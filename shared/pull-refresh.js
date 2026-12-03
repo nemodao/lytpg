@@ -62,7 +62,7 @@ export function mountPullRefresh(onRefresh = previewRefresh) {
   function pull(distance) {
     y = band(distance);
     armed = y >= ARM;
-    loader ??= HsbPullLoader.create(gap, { style: 'tech', surface: root.dataset.theme === 'dark' ? 'dark' : 'light', premium: root.hasAttribute('data-premium') });
+    loader ??= HsbPullLoader.create(gap, { style: 'tech', surface: root.dataset.theme === 'dark' ? 'dark' : 'light' });
     loader.pull(y);
     run();
   }

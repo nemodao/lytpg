@@ -1134,3 +1134,13 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
 - The bottom bar: no glass lens (the bubble that lifted, magnified and followed the finger). A tap marks the tab at once
   and only the selected pill slides to it, with the switch motion of Earn's and Coins' tabs (TOKENS 9.1); then the
   page changes. Exit keeps its press.
+
+## 92. Limited Sales in orange only; no Premium theme (the user, 3 Dec 2026, new package)
+
+- The Limited Sales card (§89) blends orange tones only, no red: orange into red was hard on the eyes. The card's fire
+  runs amber, orange, then a deeper orange (the HOT orange deepened); the title's outline and its hard shadow, the
+  bolt's outline and the countdown's text are a burnt orange (the HOT orange darkened); the countdown's dot is orange;
+  the % off tag runs orange to the deeper orange; the deals' progress fill runs amber to the deeper orange. The yellow
+  letters, the white countdown pill and the deal cards stay as they are. The HOT label on the bottom bar is unchanged.
+- No Premium theme: Loyalty has light and dark only, on the brand colours. The app's `isPremium` is not read,
+  `data-premium` is never set, and the gold versions (bottom bar's selected tab, gold brand tokens) are gone.

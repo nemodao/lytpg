@@ -262,7 +262,7 @@ export function rateRangeLine(ui, common) {
 // with the API it repeats the page's requests.
 // `scope` goes with loyalty_error_view as error_scope: 'page' (the page's data), or 'order' (one order, Redemption history).
 // `skeleton` is the page's own shimmer, the same shapes as its content (TOKENS 9.4b).
-// API: while `isWebviewSettled()` is false nothing is known about the user, Premium included: keep .is-unsettled on
+// API: while `isWebviewSettled()` is false nothing is known about the user: keep .is-unsettled on
 // <html> so no brand colour shows, then the brand colour comes in.
 export function showStatus(ui, common, app, header, scope = 'page', skeleton = '') {
   if (!common.view) return false;

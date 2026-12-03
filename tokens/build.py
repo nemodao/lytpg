@@ -12,16 +12,15 @@ import pathlib
 here = pathlib.Path(__file__).parent
 d = json.loads((here / "tokens.json").read_text(encoding="utf-8"))
 
-# Scopes. R3 switches on data-mode (light by default) and data-premium. Declaring the single-value lines on every scope
-# makes them re-resolve on a nested element that carries its own data-mode (the Earn sky, the Terms page).
-EVERY = ":root, [data-mode], [data-premium]"
+# Scopes. R3 switches on data-mode (light by default). Loyalty has no Premium theme (the user, 3 Dec 2026): R3's
+# [data-premium] layer in hsb-tokens.css stays as copied but is never switched on. Declaring the single-value lines on
+# every scope makes them re-resolve on a nested element that carries its own data-mode (the Earn sky, the Terms page).
+EVERY = ":root, [data-mode]"
 SCOPES = [
     ("light", ':root, [data-mode="light"]'),
     ("dark", '[data-mode="dark"]'),
-    ("premiumLight", "[data-premium]"),
-    ("premiumDark", '[data-premium][data-mode="dark"], [data-premium] [data-mode="dark"]'),
 ]
-MODE_KEYS = {"all", "light", "dark", "premiumLight", "premiumDark"}
+MODE_KEYS = {"all", "light", "dark"}
 
 
 def value_of(entry):
@@ -50,9 +49,6 @@ for block in ("alias", "tokGap", "logicTiming", "exception", "layout", "legacy")
         per_mode[k].append(f"  /* {block} */")
     for name, entry in d[block].items():
         vals = value_of(entry) if block == "alias" else {k: v for k, v in entry.items() if k in MODE_KEYS}
-        # [data-premium] comes after [data-mode="dark"] with the same weight, so a Premium light value needs its dark one.
-        if "premiumLight" in vals and "premiumDark" not in vals:
-            vals["premiumDark"] = vals["dark"]
         if "all" in vals:
             every.append(f"  --{name}: {vals['all']};{note(block, entry, vals['all'])}")
             continue

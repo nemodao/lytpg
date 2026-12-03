@@ -1,10 +1,9 @@
 // Floating bottom navigation, shared by every page: [ Exit ]  [ Home | Earn | Points ].
 // To add, remove or reorder tabs, edit TABS: one entry per tab (id, label copy key, page file, artwork).
-// Artwork comes in three versions (assets/images/nav/<id>-<version>.png):
+// Artwork comes in these versions (assets/images/nav/<id>-<version>.png):
 //   light — not selected, light mode (silver glass)
 //   dark  — not selected, dark mode (dark glass)
 //   on    — selected, both modes (lime glass)
-//   on-gold — selected on Premium, both modes
 //   hot   — optional; with `flash: true`, the unselected icon turns into this version every few seconds
 // `hot: true` adds the floating "HOT" badge on the icon's top-right corner, to draw attention to that tab
 // (only while the tab is not selected).
@@ -24,8 +23,8 @@ const TABS = [
 const hot = `<img class="nav__hot" src="../assets/images/nav/hot.png" alt="">`;
 const art = (id, version, extraClass = '') => `<img class="nav__image ${extraClass}" src="../assets/images/nav/${id}-${version}.png" alt="">`;
 
-// The selected artwork in both brands; CSS shows the gold one on Premium ([data-premium] on <html>).
-const selected = (id) => art(id, 'on', 'nav__image--brand') + art(id, 'on-gold', 'nav__image--gold');
+// The selected artwork (no Premium gold version since 3 Dec 2026).
+const selected = (id) => art(id, 'on');
 
 // `active` is the id of the current page's tab. Tabs marked `needsTask` are left out when the programme runs no
 // trading task (`program.tradingTask: false`, the `no-task-trading` state).

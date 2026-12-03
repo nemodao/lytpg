@@ -315,7 +315,7 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 /* The tier's badge before its name in every tier label (the Coins card, Earn's account field and account sheet). */
 .badge.tier { gap: var(--spacing-4); }
 .badge.tier .tier-icon { height: var(--size-icon-sm); width: auto; flex: none; }
-/* Tier tag (spec §51, §55): grey, blue, violet, gold, in that order. Platinum never swaps on Premium. */
+/* Tier tag (spec §51, §55): grey, blue, violet, gold, in that order. */
 .tier--micro { --tier-surface: var(--ui-tier-micro-surface); background: var(--tier-surface); color: var(--ui-tier-micro-text); }
 .tier--standard { --tier-surface: var(--ui-tier-standard-surface); background: var(--tier-surface); color: var(--ui-tier-standard-text); }
 .tier--vip { --tier-surface: var(--ui-tier-vip-surface); background: var(--tier-surface); color: var(--ui-tier-vip-text); }
@@ -478,7 +478,7 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 .nav__tab { position: relative; }
 .nav__tab { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--size-stroke); padding: var(--spacing-4) 0; border-radius: var(--radius-pill); font: var(--font-role-tab); color: var(--tab-inactive); }
 .nav__tab[aria-current="page"] { color: var(--ui-text-brand); font: var(--font-role-tab-on); }
-/* Until the app has said who this is (initWebview), no brand colour: gold could otherwise follow lime. */
+/* Until the app has said who this is (initWebview), no brand colour. */
 .is-unsettled .nav__tab[aria-current="page"] { color: var(--ui-text-primary); }
 /* The same for a selected tab in a loading skeleton (Earn, Coins). */
 .is-unsettled .tab[aria-selected="true"] { color: var(--ui-text-primary); }
@@ -502,9 +502,6 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 .nav__image--on-dark { display: none; }
 [data-theme="dark"] .nav__image--on-light { display: none; }
 [data-theme="dark"] .nav__image--on-dark { display: block; }
-.nav__image--gold { display: none; }
-[data-premium] .nav__image--gold { display: block; }
-[data-premium] .nav__image--brand { display: none; }
 
 /* ---- Recent activity on Home and Earn (spec §50): flat sunk strip: icon, message (two lines at most), time. ---- */
 .activity { display: flex; padding: var(--spacing-8) var(--spacing-12); border-radius: var(--radius-box); transition: background-color var(--hsb-loyalty-gift-entry-fade-ms) ease; }
