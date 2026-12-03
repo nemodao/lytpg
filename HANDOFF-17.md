@@ -40,6 +40,15 @@ In tracking, the deals of the "Limited Sales" card are **discount items**, so th
 - GTM: add the four Data Layer Variables to the GA4 tag. GA4: register them as event-scoped custom dimensions before
   this goes live (`TRACKING.md`, "Setting up GTM and GA4", step 4).
 
+## In your build
+
+Applied in your code on branch `handoff-17` from `uat` f17b6d9 (handoff 16), package `hsb-loyalty-handoff-17`:
+`4a8d842` (§1–§3: `core/tracking/index.ts` with the four parameters and `timeLeftRange`; `DealCard.tsx` with
+`discountAttrs` and the Trade button's item; `CatalogSection.tsx` with the discount items' view; `TierSection.tsx`
+with the card's view, `next_tier` and the bar's event; `TierLadder.tsx` takes `track`; unit tests and
+`e2e/tracking-check.spec.ts`, 41 events), `52bb84c` (docs map), `33191e9` (handoff sync). Checked: typecheck, eslint,
+1273 unit tests, 109 e2e (tracking scenarios included), parity 275/275.
+
 ## Checks
 
 - `node tools/check-tracking.mjs`: new scenarios for the tier card (bar, rest of the card, below Platinum) and the
