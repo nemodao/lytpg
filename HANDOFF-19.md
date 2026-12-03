@@ -40,7 +40,9 @@ New page `pages/newbie.{html,js,css}` (route of your choice, e.g. `/missions`).
   (`shared/nav.js`), Home's `Earn more coins` card and the reward page's `Earn more`. The HOT label sits on that tab,
   only while it is not the one open. The bottom bar keeps Earn while there are missions, even without a trading task.
 - **Home's shortcuts island** (`earnLinks` in `pages/dashboard.js`): Trade to Earn (with a trading task) and Missions
-  (with missions), between the activity feed and the rewards. Position to be confirmed by the product side.
+  (with missions), right under the Coin Balance and its tier card, above check-in and the activity feed (spec §97,
+  option B chosen by the product side). With the island between them, the activity feed keeps a section's gap from
+  what is above it (`.balance + .activity` no longer applies).
 - **Earn's hero** (switch on): the trading terminal art `assets/images/earn/trade-kv.webp`, no HOT badge.
 
 ## 3. Terms & Conditions (spec §95)

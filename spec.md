@@ -1206,7 +1206,8 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
 - Newbie never takes coins back: the status `clawed_back` and its "Taken back" line are gone. Statuses: todo,
   processing, done, not_eligible, expired. Review case L3 is now sign-up done, KYC not eligible, first deposit to do
   (state `kyc-not-eligible`).
-- Home's shortcuts island on the current Home (tier card, activity feed, Limited Sales): between the activity feed and
-  the rewards, the place §96 gave it ("above the rewards"). To be confirmed by Nemo.
+- Home's shortcuts island on the current Home (Nemo, 3 Dec 2026, option B): right under the Coin Balance (and its tier
+  card, when shown), above check-in and the activity feed. Replaces §96's "above `Redeem coins for rewards`". The
+  activity feed then keeps a section's gap from the island.
 - Preview: `?state=missions` turns the switch on (Home, Earn); the Missions page always previews with it on; links keep
   it on.

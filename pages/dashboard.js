@@ -84,7 +84,8 @@ const earnCard = () => {
   </a>`;
 };
 
-// Shortcuts island above the rewards (27 Nov): Trade to Earn (Earn) and Missions, each its own small card straight on
+// Shortcuts island under the Coin Balance (and its tier card), above the activity feed (Nemo, 3 Dec, option B; was above
+// the rewards on 27 Nov): Trade to Earn (Earn) and Missions, each its own small card straight on
 // the page (no card around them), with a picture and its name. Trade to
 // Earn shows with a trading task, Missions while the user has missions (`common.missions`); no island without either.
 // Only with the Missions switch on (data-source MISSIONS, spec §97): off, Home is as before.
@@ -494,9 +495,9 @@ if (showStatus(ui, common, app, header, 'page', homeSkeleton)) {
     ${header}
     ${balanceBlock(ui, common, { href: balanceHref })}
     ${tierCard(ui, common)}
+    ${earnLinks()}
     ${checkInCard()}
     ${feed.html()}
-    ${earnLinks()}
     ${STRATEGIC_HOME ? `<div class="home-catalog">${catalogHtml()}</div>` : rewards.length ? `
     <div class="rewards-head">
       <h2 class="section-title">${ui.t('rewards.title')}</h2>

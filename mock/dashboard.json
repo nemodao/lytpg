@@ -176,7 +176,7 @@
       ],
       "descriptions": {
         "no-missions": "Switch on, newbieTask false: no Missions shortcut in the island (Trade to Earn alone).",
-        "missions": "Missions switch on (PREVIEW ONLY; data-source MISSIONS, off by default): the shortcuts island (Trade to Earn, Missions) between the activity feed and the rewards."
+        "missions": "Missions switch on (PREVIEW ONLY; data-source MISSIONS, off by default): the shortcuts island (Trade to Earn, Missions) right under the Coin Balance and its tier card, above the activity feed."
       }
     }
   ],

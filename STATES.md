@@ -51,7 +51,7 @@ File: `mock/dashboard.json` · page: `pages/dashboard.html`
 | Home catalog P1/P2/P3 (catalog_strategic; any catalog state turns it on, PREVIEW ONLY) | `catalog-empty` ("Catalog: empty") | No rewards (empty pool or group without a programme): no rewards sections; the Explore card stays. | `common.balance.available = 800`<br>`page.catalog = []` |
 | Home catalog P1/P2/P3 (catalog_strategic; any catalog state turns it on, PREVIEW ONLY) | `catalog-error` ("Catalog: failed") | catalog_strategic failed: the rewards section shows an error with Try again; the rest of Home stays. | `common.balance.available = 800`<br>`page.catalog = null` |
 | Home catalog P1/P2/P3 (catalog_strategic; any catalog state turns it on, PREVIEW ONLY) | `catalog-guest` ("Catalog: guest") | Guest (clientGroup direct_client): the four cheapest gifts as deals, no about-N-lots line, Earn N more is the full price. | `common.guest = true`<br>`common.balance.available = 0`<br>`common.accounts = []`<br>`common.selectedAccountId = null`<br>`common.program.joinRequirement = "signup"`<br>`page.catalog = [10 items]` |
-| Missions | `missions` · shared | Missions switch on (PREVIEW ONLY; data-source MISSIONS, off by default): the shortcuts island (Trade to Earn, Missions) between the activity feed and the rewards. | ` = {}` |
+| Missions | `missions` · shared | Missions switch on (PREVIEW ONLY; data-source MISSIONS, off by default): the shortcuts island (Trade to Earn, Missions) right under the Coin Balance and its tier card, above the activity feed. | ` = {}` |
 | Missions | `no-missions` · shared | Switch on, newbieTask false: no Missions shortcut in the island (Trade to Earn alone). | `common.missions = false` |
 
 ## Daily Trading (Earn tab)
