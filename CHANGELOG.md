@@ -3,6 +3,17 @@
 One entry per handoff to developers, newest first. Each entry says what changed for the user, which files changed,
 and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
 
+## Handoff 17 — Tracking of the discount items and the tier card on Home (3 Dec 2026)
+
+**Full description for developers: `HANDOFF-17.md`.** Spec §93.
+
+- Nothing changes on screen. New events `loyalty_discount_items_view`, `loyalty_tier_card_view`,
+  `loyalty_tier_bar_click`; taps on a discount item carry `tap`, `discount_pct`, `short_range`; `loyalty_card_click`
+  `target=deal` is renamed `target=discount_item`; the tier card's events carry `next_tier`. Four new GA4 dimensions.
+- Files: `pages/dashboard.js`, `shared/components.js`, `shared/tracking.js`, `TRACKING.md`,
+  `tools/check-tracking.mjs`, `spec.md`.
+- `DATA.md` and `STATES.md` unchanged.
+
 ## Handoff 16 — Limited Sales in orange only, no Premium theme (3 Dec 2026)
 
 **Full description for developers: `HANDOFF-16.md`.** Spec §92.
