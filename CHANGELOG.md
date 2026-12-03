@@ -3,6 +3,18 @@
 One entry per handoff to developers, newest first. Each entry says what changed for the user, which files changed,
 and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
 
+## Handoff 19 — Missions (Newbie tasks), behind a switch that is off (3 Dec 2026)
+
+**Full description for developers: `HANDOFF-19.md`.** Spec §95, §96, §97.
+
+- With the switch on: the Missions page (Newbie tasks), Earn's tabs Trade to Earn | Missions, Home's shortcuts island,
+  the trading terminal art on Earn, and "go to Earn" opening Missions before the first deposit. Off (default): nothing
+  changes for the user.
+- Files: `pages/newbie.*` (new), `pages/dashboard.{js,css}`, `pages/trading-task.js`, `pages/reward.js`,
+  `shared/{components,nav,app,data-source,api-adapter,tracking}.js`, `shared/components.css`, copy, mocks, tokens,
+  assets (`earn/trade-kv*`, `newbie/*`), `TRACKING.md`, `tools/check-tracking.mjs`, `spec.md`.
+- `DATA.md` changed (`common.missions`, page `newbie`); `STATES.md` changed (Missions page, `missions`, `no-missions`).
+
 ## Handoff 18 — Coin source "newbie" in Coins (3 Dec 2026)
 
 **Full description for developers: `HANDOFF-18.md`.** Spec §94.

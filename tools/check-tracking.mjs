@@ -147,6 +147,22 @@ await run('home: discount items, guest', 'dashboard.html?state=catalog-guest', [
   ['loyalty_card_click', { target: 'discount_item', tap: 'start', tier: undefined, short_range: undefined }],
 ]);
 await run('home: no discount items, the rewards view still sent', 'dashboard.html?state=catalog-no-p1', ['scroll-slowly'], [['loyalty_rewards_view']]);
+// Spec §96, §97: Missions, behind its switch (?state=missions turns it on; the Missions page previews with it on).
+await run('home: Missions shortcut', 'dashboard.html?state=missions', ['stay', '.earn-link[data-track-target="missions"]', '.earn-link[data-track-target="trade"]'], [
+  ['loyalty_card_click', { target: 'missions', page: 'home' }],
+  ['loyalty_card_click', { target: 'trade', page: 'home' }],
+]);
+await run('earn: Missions tab', 'trading-task.html?state=missions', ['stay', '.earn-tabs [data-track-tab="missions"]'], [['loyalty_tab_click', { tab: 'missions', page: 'earn' }]]);
+await run('missions: page, deposit, terms, Trade to Earn tab', 'newbie.html', ['stay', '[data-intent="deposit"]', '[data-intent="terms"]', '.earn-tabs [data-track-tab="trade"]'], [
+  ['loyalty_page_view', { page: 'missions' }],
+  ['loyalty_deposit_click', { source: 'missions', page: 'missions' }],
+  ['loyalty_terms_open', { page: 'missions' }],
+  ['loyalty_tab_click', { tab: 'trade', page: 'missions' }],
+]);
+await run('missions: guest', 'newbie.html?state=guest', ['stay', '[data-intent="signup"]', '[data-intent="login"]'], [
+  ['loyalty_signup_click', { source: 'missions' }],
+  ['loyalty_login_click', { source: 'missions' }],
+]);
 await run('home: page error', 'dashboard.html?state=error', [], [['loyalty_error_view', { error_scope: 'page' }]]);
 await run('home: tour', 'dashboard.html', [], [
   ['loyalty_tour_start', { trigger: 'auto', step_count: '5' }],

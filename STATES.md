@@ -7,7 +7,7 @@ A state is a named override of the mock data that shows one situation of a page.
 `mock/common.json` plus its own `mock/<page>.json`; a state merges its `common` and `page` parts over the
 default data (objects merge key by key, arrays and plain values replace).
 
-**Shared states** mean the same thing on every page and carry over through links between pages: `guest`, `empty`, `needs-kyc`, `needs-deposit`, `expiring`, `activity-empty`, `plan-b`, `big-balance`.
+**Shared states** mean the same thing on every page and carry over through links between pages: `guest`, `empty`, `needs-kyc`, `needs-deposit`, `expiring`, `activity-empty`, `plan-b`, `big-balance`, `missions`, `no-missions`.
 
 Guided tour: `?tour=<step>` resumes a step, `?tour=off` keeps it closed (use it for screenshots).
 
@@ -51,8 +51,8 @@ File: `mock/dashboard.json` · page: `pages/dashboard.html`
 | Home catalog P1/P2/P3 (catalog_strategic; any catalog state turns it on, PREVIEW ONLY) | `catalog-empty` ("Catalog: empty") | No rewards (empty pool or group without a programme): no rewards sections; the Explore card stays. | `common.balance.available = 800`<br>`page.catalog = []` |
 | Home catalog P1/P2/P3 (catalog_strategic; any catalog state turns it on, PREVIEW ONLY) | `catalog-error` ("Catalog: failed") | catalog_strategic failed: the rewards section shows an error with Try again; the rest of Home stays. | `common.balance.available = 800`<br>`page.catalog = null` |
 | Home catalog P1/P2/P3 (catalog_strategic; any catalog state turns it on, PREVIEW ONLY) | `catalog-guest` ("Catalog: guest") | Guest (clientGroup direct_client): the four cheapest gifts as deals, no about-N-lots line, Earn N more is the full price. | `common.guest = true`<br>`common.balance.available = 0`<br>`common.accounts = []`<br>`common.selectedAccountId = null`<br>`common.program.joinRequirement = "signup"`<br>`page.catalog = [10 items]` |
-| Missions | `missions` | Missions switch on (PREVIEW ONLY; data-source MISSIONS, off by default): the shortcuts island (Trade to Earn, Missions) between the activity feed and the rewards. | ` = {}` |
-| Missions | `no-missions` | Switch on, newbieTask false: no Missions shortcut in the island (Trade to Earn alone). | `common.missions = false` |
+| Missions | `missions` · shared | Missions switch on (PREVIEW ONLY; data-source MISSIONS, off by default): the shortcuts island (Trade to Earn, Missions) between the activity feed and the rewards. | ` = {}` |
+| Missions | `no-missions` · shared | Switch on, newbieTask false: no Missions shortcut in the island (Trade to Earn alone). | `common.missions = false` |
 
 ## Daily Trading (Earn tab)
 
@@ -83,8 +83,8 @@ File: `mock/trading-task.json` · page: `pages/trading-task.html`
 | Account tier | `tier-reached-far` ("Tier: deposit reached, tiers skipped") | Selected account is still Micro (Direct\Mini400) but has $50,000 deposited, past every threshold up to Platinum: the row and the sheet point to Platinum (“$50,000 of $5,000 deposited”, the upgrade is on its way), not to Standard (spec §76). | `common.accounts = [4 items]`<br>`page.previewAccountId = "50000234"` |
 | Account tier | `tier-unknown` ("Tier: unknown group") | Selected account's MT5 group is not one of the four tiers (1F\Direct\Mini10, matched exactly): no tier label and no upgrade row. | `common.accounts = [4 items]`<br>`page.previewAccountId = "50000234"` |
 | Redemption mode | `plan-b` ("Plan B: Reward Store") · shared | Plan B (spec §59, §61): Redeem opens the in-webview Reward Store and a reward card opens that reward's page, for everyone; the recent activity shows coin entries only. Off: Redeem goes to Tada (users who need KYC or a deposit get the How to start sheet). | `common.rewardStore = true` |
-| Missions | `missions` | Missions switch on (PREVIEW ONLY; data-source MISSIONS, off by default): Earn's tabs (Trade to Earn \| Missions) as the header, the trading terminal art in place of the cup. | ` = {}` |
-| Missions | `no-missions` | Switch on, newbieTask false: no Missions tab: Earn without the tab bar, the trading terminal art stays. | `common.missions = false` |
+| Missions | `missions` · shared | Missions switch on (PREVIEW ONLY; data-source MISSIONS, off by default): Earn's tabs (Trade to Earn \| Missions) as the header, the trading terminal art in place of the cup. | ` = {}` |
+| Missions | `no-missions` · shared | Switch on, newbieTask false: no Missions tab: Earn without the tab bar, the trading terminal art stays. | `common.missions = false` |
 
 ## Coin Balance (Coins tab)
 
@@ -135,7 +135,7 @@ File: `mock/store.json` · page: `pages/store.html`
 | Catalog | `few-rewards` | Only 6 rewards in the catalog: Home Store fills F&B and Travel first, then Popular gets what is left. | `page.rewards = [6 items]` |
 | Redemption mode | `plan-b` ("Plan B: Reward Store") · shared | Plan B (spec §59, §61): Redeem opens the in-webview Reward Store and a reward card opens that reward's page, for everyone; the recent activity shows coin entries only. Off: Redeem goes to Tada (users who need KYC or a deposit get the How to start sheet). | `common.rewardStore = true` |
 
-## Newbie tasks (own route for now, entry point not decided)
+## Missions (Newbie tasks; behind the MISSIONS switch, spec §97)
 
 File: `mock/newbie.json` · page: `pages/newbie.html`
 

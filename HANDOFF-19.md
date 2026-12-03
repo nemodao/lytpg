@@ -1,0 +1,68 @@
+# Handoff 19 — Missions (Newbie tasks), behind a switch that is off
+
+**Who this is for:** developers (and their AI assistants) who have applied handoff 18. Everything not named here is
+unchanged. Spec §95, §96, §97.
+
+Exact line changes are in `CHANGES-since-handoff-18.diff` in the package.
+
+## 0. The switch (spec §97)
+
+Everything below ships behind one build setting, **off by default** (`MISSIONS` in `shared/data-source.js`; in your
+build an env, as `CATALOG_STRATEGIC`). Off, the app is exactly as in handoff 18:
+
+- no `newbieTask/get` call, `common.missions` is `false`;
+- no shortcuts island on Home, no tabs on Earn, Earn's hero keeps the cup and its HOT badge;
+- the bottom bar's Earn, Home's `Earn more coins` and the reward page's `Earn more` open Trade to Earn;
+- a direct link to the Missions page goes to Home (same address parameters).
+
+PREVIEW ONLY: `?state=missions` turns it on (Home, Earn); the Missions page always previews with it on, and links keep
+it on (`PREVIEW_MISSIONS`, `shared/app.js` `href`).
+
+## 1. Missions page (spec §96)
+
+New page `pages/newbie.{html,js,css}` (route of your choice, e.g. `/missions`).
+
+- Data: `newbieTask/get` (signed in) or `guest/newbieTask/get` with `clientGroup: "direct_client"` (signed out), read
+  by `toNewbie` in `shared/api-adapter.js`, `newbieFromApi` in `shared/data-source.js`. Shape: `DATA.md`, page
+  `newbie`. Mocks: `mock/newbie.json`, `mock/api/newbieTask-get.json`, `mock/api/guest-newbieTask-get.json`.
+- Statuses as sent, never worked out: todo, processing, done, not_eligible, expired (no `clawed_back`: Newbie never
+  takes coins back). An event or status not in those lists is left out.
+- Vault banner, one card per task (3D art `assets/images/newbie/<event>.webp`), a reward box with the coins and the
+  button or status, a finger on the next task, the coin expiry rule and `Terms & Conditions` (intent `terms`).
+- `newbieTask` false: a "not available" message with a way back to Home.
+
+## 2. Entry points (spec §96)
+
+- **Earn's tabs** `Trade to Earn | Missions` (`earnTabs` in `shared/components.js`) are the header of Earn and of
+  Missions while `common.missions` is true; each tab is a link to its page. `appHeader` takes `tabs`.
+- **Where "go to Earn" lands** (`earnFile`, `missionsFirst`): Missions while the user has missions and no first
+  deposit yet (`program.joinRequirement` not `none`, guests too), else Trade to Earn. Used by the bottom bar
+  (`shared/nav.js`), Home's `Earn more coins` card and the reward page's `Earn more`. The HOT label sits on that tab,
+  only while it is not the one open. The bottom bar keeps Earn while there are missions, even without a trading task.
+- **Home's shortcuts island** (`earnLinks` in `pages/dashboard.js`): Trade to Earn (with a trading task) and Missions
+  (with missions), between the activity feed and the rewards. Position to be confirmed by the product side.
+- **Earn's hero** (switch on): the trading terminal art `assets/images/earn/trade-kv.webp`, no HOT badge.
+
+## 3. Terms & Conditions (spec §95)
+
+Opens in the app's own webview (intent `terms` with `data-url`) on Earn and Missions; the sheet and its CSS are gone.
+Your build already does this: nothing to change.
+
+## 4. Tracking
+
+`page=missions`; `loyalty_card_click` `target=trade|missions` (the island); `loyalty_tab_click` `tab=trade|missions`;
+`source=missions` on the KYC, deposit, sign-up and log-in clicks of the Missions page; `loyalty_terms_open` on
+Missions too. `TRACKING.md`; `tools/check-tracking.mjs` has scenarios for each.
+
+## 5. Data, states, copy, tokens
+
+- `DATA.md`: `common.missions`, page `newbie`.
+- `STATES.md`: Home and Earn `missions`, `no-missions`; Missions page states (`kyc-not-eligible` replaces the idea's
+  `clawed-back`).
+- Copy: `earn.tab.*`, `nb.*` (en, id, zh).
+- Tokens: `size-banner-art`, `size-banner-min`, `size-banner-text-inset`.
+
+## Checks
+
+- `python3 tools/check-copy.py`, `node mock/api/check.mjs`, `sh tools/check-tokens.sh`, `node tools/check-tracking.mjs`.
+- Switch off: Home and Earn as in handoff 18.
