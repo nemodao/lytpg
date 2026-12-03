@@ -328,21 +328,22 @@ export const tierIcon = (key) => `<img class="tier-icon" src="../assets/images/t
 // The four tiers as one segmented bar (the user, 27 Nov 2026; replaces the dot stepper), the account's tier at `at`:
 // each segment holds its tier's badge and name; the tiers below are filled with the brand, the
 // account's own stands out as a larger raised block with a soft glow, later ones stay on the grey track. Earn's tier
-// sheet and Home's tier card.
-export function tierLadder(ui, at) {
+// sheet and Home's tier card. `attrs`: extra attributes on the bar (Home: its own click event).
+export function tierLadder(ui, at, attrs = '') {
   const steps = TIERS.map((tier, index) => {
     const state = index < at ? 'done' : index === at ? 'current' : 'later';
     // Every tier shows its badge (the tiers passed too, 27 Nov).
     const mark = tierIcon(tier.key);
     return `<li class="tierbar__step tierbar__step--${state}"${state === 'current' ? ' aria-current="step"' : ''}>${mark}<span class="tierbar__name">${ui.t(`tier.${tier.key}`)}</span></li>`;
   }).join('');
-  return `<ol class="tierbar">${steps}</ol>`;
+  return `<ol class="tierbar"${attrs}>${steps}</ol>`;
 }
 
 // Home's tier card, under the balance (the user, 27 Nov 2026): the account's tier and the next one (targetTier, as on
 // Earn), then the four tiers as one bar (tierLadder). No mark before the tier's name. Same account and same conditions as the tier label on the balance
 // (balanceTier): none for guests, without a trading task, once ended, before the first deposit, or when the account
-// is on no tier. Opens Earn on the account field, like that label.
+// is on no tier. Opens Earn on the account field, like that label. Events (spec §93): a tap on the bar sends
+// loyalty_tier_bar_click, a tap anywhere else on the card loyalty_card_click target=tier; both with tier and next_tier.
 export function tierCard(ui, common) {
   const { accounts = [], program } = common;
   if (common.guest || program.tradingTask === false || program.ended || program.joinRequirement) return '';
@@ -352,15 +353,16 @@ export function tierCard(ui, common) {
   const { key } = TIERS[at];
   const target = targetTier(item, at);
   const href = ui.href('trading-task.html');
+  const tiers = ` data-track-tier="${key}" data-track-next_tier="${target?.key ?? 'none'}"`;
   return `
-  <a class="card tier-card" href="${href}${href.includes('?') ? '&' : '?'}focus=account" data-track="loyalty_card_click" data-track-target="tier" data-track-tier="${key}">
+  <a class="card tier-card" href="${href}${href.includes('?') ? '&' : '?'}focus=account" data-track="loyalty_card_click" data-track-target="tier"${tiers}>
     <span class="tier-card__head">
       <span class="tier-card__item"><span class="t-caption c-2">${ui.t('tierCard.current')}</span><span class="tier-card__name">${ui.t(`tier.${key}`)}</span></span>
       ${target
         ? `<span class="tier-card__item"><span class="t-caption c-2">${ui.t('tierCard.next')}</span><span class="tier-card__target">${ui.t(`tier.${target.key}`)}</span></span>`
         : `<span class="t-caption c-2">${ui.t('tierCard.top')}</span>`}
     </span>
-    ${tierLadder(ui, at)}
+    ${tierLadder(ui, at, ` data-track="loyalty_tier_bar_click"${tiers}`)}
   </a>`;
 }
 

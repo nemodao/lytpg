@@ -123,6 +123,30 @@ await run('home: guest', 'dashboard.html?state=guest', ['.balance .card-link'], 
 await run('home: tier card (highest tier by default)', 'dashboard.html', ['stay', '.tier-card'], [
   ['loyalty_card_click', { target: 'tier', tier: 'platinum' }],
 ]);
+// Spec §93: Home's tier card (seen, its bar, the rest of it) and the discount items of the sale card.
+await run('home: tier card seen, bar and card taps', 'dashboard.html', ['stay', '.tier-card .tierbar', '.tier-card .tier-card__head'], [
+  ['loyalty_tier_card_view', { tier: 'platinum', next_tier: 'none' }],
+  ['loyalty_tier_bar_click', { tier: 'platinum', next_tier: 'none', target: undefined }],
+  ['loyalty_card_click', { target: 'tier', tier: 'platinum', next_tier: 'none' }],
+]);
+await run('home: tier card below Platinum', 'dashboard.html?state=tier-standard', ['stay', '.tier-card .tierbar'], [
+  ['loyalty_tier_card_view', { tier: 'standard', next_tier: 'vip' }],
+  ['loyalty_tier_bar_click', { tier: 'standard', next_tier: 'vip' }],
+]);
+await run('home: discount items', 'dashboard.html?state=catalog', ['scroll-slowly', 'stay', '.sale .deal__main', '.sale .deal__trade'], [
+  ['loyalty_discount_items_view', { reward_count: '4', affordable_count: '0', time_left: '3d+' }],
+  ['loyalty_reward_click', { part: 'p1', tap: 'card', position: '1', discount_pct: '15', short_range: '1-999' }],
+  ['loyalty_card_click', { target: 'discount_item', tap: 'trade', position: '1', discount_pct: '15', short_range: '1-999', part: undefined }],
+]);
+await run('home: discount item covered', 'dashboard.html?state=catalog-afford', ['scroll-slowly', 'stay', '.sale .deal .btn--soft'], [
+  ['loyalty_discount_items_view', { affordable_count: '3' }],
+  ['loyalty_reward_click', { part: 'p1', tap: 'redeem', short_range: undefined }],
+]);
+await run('home: discount items, guest', 'dashboard.html?state=catalog-guest', ['scroll-slowly', 'stay', '.sale .deal__trade'], [
+  ['loyalty_discount_items_view', { affordable_count: undefined }],
+  ['loyalty_card_click', { target: 'discount_item', tap: 'start', tier: undefined, short_range: undefined }],
+]);
+await run('home: no discount items, the rewards view still sent', 'dashboard.html?state=catalog-no-p1', ['scroll-slowly'], [['loyalty_rewards_view']]);
 await run('home: page error', 'dashboard.html?state=error', [], [['loyalty_error_view', { error_scope: 'page' }]]);
 await run('home: tour', 'dashboard.html', [], [
   ['loyalty_tour_start', { trigger: 'auto', step_count: '5' }],

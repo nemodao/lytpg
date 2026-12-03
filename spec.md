@@ -1146,3 +1146,18 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
   grows past half again the letters' size).
 - No Premium theme: Loyalty has light and dark only, on the brand colours. The app's `isPremium` is not read,
   `data-premium` is never set, and the gold versions (bottom bar's selected tab, gold brand tokens) are gone.
+
+## 93. Tracking of the discount items and the tier card on Home (the user, 3 Dec 2026, new package)
+
+- The deals of the sale card are called **discount items** in tracking, so they are not read as trades. The value
+  `target=deal` of `loyalty_card_click` becomes `target=discount_item`.
+- New `loyalty_discount_items_view`: the sale card was seen (its first item at least half on screen), once per page
+  load, with the number of items, how many the balance covers and the time left before they end (as a range).
+- Every tap on a discount item says which part of the card was tapped (`tap`: the card, Redeem, Trade N lots more or
+  Start earning), its % off and the coins still needed (as a range). The Trade button also names the item, so it shows
+  which item sends users to trade.
+- New `loyalty_tier_card_view`: Home's tier card was seen, once per page load, with the tier and the next tier.
+- New `loyalty_tier_bar_click` (the user: "thêm cả event click vào progress bar"): a tap on the tier bar of that card.
+  A tap elsewhere on the card stays `loyalty_card_click` `target=tier`; both now carry the next tier too. Both open Earn
+  on the account field as before.
+- Details and GA4 setup in `TRACKING.md`. Nothing changes on screen.

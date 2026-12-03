@@ -4,7 +4,7 @@ import { load } from '../shared/app.js';
 import { mountNav } from '../shared/nav.js';
 import { mountTour } from '../shared/tour.js';
 import { createActivityFeed } from '../shared/activity-feed.js';
-import { initTracking, priceRange, trackView } from '../shared/tracking.js';
+import { initTracking, priceRange, shortRange, timeLeftRange, trackView } from '../shared/tracking.js';
 import { appHeader, balanceBlock, coin, mountJoinSheet, tierCard, mountStoreLinks, redeemAttrs, showStatus, tourButton } from '../shared/components.js';
 import { refit } from '../shared/fit.js';
 import { STRATEGIC_HOME, fetchHomeCatalog, previewClockShift } from '../shared/data-source.js';
@@ -144,13 +144,22 @@ function timeLeft() {
   return days ? ui.t('catalog.countdown.days', { days, time }) : time;
 }
 
+// What every tap on a discount item carries (spec §93; "discount item", not "deal", so it is not read as a trade):
+// which item, its % off, the part of the card tapped (`tap`) and the coins still needed, as a range (not for guests,
+// and not once the balance covers the price). The card and Redeem add them to loyalty_reward_click (rewardAttrs, which
+// names the item already); the Trade button names the item here.
+const itemAttrs = (item, position) => ` data-track-position="${position}" data-track-reward_id="${ui.esc(item.id)}" data-track-reward_name="${ui.esc(item.name)}"`;
+function discountAttrs(item, tap, short) {
+  return ` data-track-tap="${tap}"${item.discountPct ? ` data-track-discount_pct="${item.discountPct}"` : ''}${!common.guest && short > 0 ? ` data-track-short_range="${shortRange(short)}"` : ''}`;
+}
+
 // Not yet covered: "Trade N lots more" to Earn, on the account the lots are counted with (kept for the session, so Earn
 // opens on it, spec §55). Without lots (guests, no tier yet): "Start earning", to Earn as it opens.
-function tradeButton(short) {
+function tradeButton(item, position, short) {
   const lots = lotRate ? lotsFor(short) : 0;
   const label = lotRate ? ui.t('catalog.trade', { lots: ui.lots(lots), lotUnit: ui.lotUnit(lots) }) : ui.t('rewards.earn.button');
   const account = lotRate ? ` data-deal-account="${ui.esc(lotAccount.id)}" data-track-tier="${TIERS[tierIndex(lotAccount)].key}"` : '';
-  return `<a class="btn btn--primary btn--sm btn--block deal__trade num" href="${ui.href('trading-task.html')}"${account} data-track="loyalty_card_click" data-track-target="deal">${label}</a>`;
+  return `<a class="btn btn--primary btn--sm btn--block deal__trade num" href="${ui.href('trading-task.html')}"${account} data-track="loyalty_card_click" data-track-target="discount_item"${itemAttrs(item, position)}${discountAttrs(item, lotRate ? 'trade' : 'start', short)}>${label}</a>`;
 }
 
 function dealCard(item, position, wide) {
@@ -160,13 +169,13 @@ function dealCard(item, position, wide) {
   const toEarn = hasTask && !common.program.ended;
   const earn = ui.tHtml('catalog.earnMore', { points: `<span class="deal__coins">${coin('coin--xs')}${ui.num(short)}</span>` });
   const goal = short <= 0
-    ? `<button class="btn btn--soft btn--sm btn--block" type="button" ${rewardAttrs(item, position)}>${ui.t('balance.redeem')}</button>`
+    ? `<button class="btn btn--soft btn--sm btn--block" type="button" ${rewardAttrs(item, position)}${discountAttrs(item, 'redeem', short)}>${ui.t('balance.redeem')}</button>`
     : `<span class="deal__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><i style="width:${progress}%"></i></span>
       <span class="deal__earn num">${earn}</span>
-      ${toEarn ? tradeButton(short) : ''}`;
+      ${toEarn ? tradeButton(item, position, short) : ''}`;
   return `
   <article class="card card--solid deal${wide ? ' deal--wide' : ''}">
-    <button class="deal__main" type="button" ${rewardAttrs(item, position)}>
+    <button class="deal__main" type="button" ${rewardAttrs(item, position)}${discountAttrs(item, 'card', short)}>
       <span class="reward-card__art deal__art">${item.image ? `<img src="${ui.esc(item.image)}" alt="" loading="lazy" decoding="async">` : ''}${item.discountPct ? `<b class="deal__off num">${ui.t('catalog.off', { pct: item.discountPct })}</b>` : ''}</span>
       <span class="deal__info">
         <span class="reward-card__name">${ui.esc(item.name)}</span>
@@ -345,6 +354,7 @@ function renderCatalog() {
   host.innerHTML = catalogHtml();
   fitPrices();
   fitSaleWord();
+  watchDiscountItems(); // new items after the old ones ended (still sent once per page load)
   clearInterval(ticker);
   if (dealsLive()) ticker = setInterval(tick, 1000);
 }
@@ -398,6 +408,36 @@ function watchRewards() {
   }, { threshold: 0.5 }).observe(grid.firstElementChild);
 }
 
+// loyalty_discount_items_view (spec §93): the sale card with the discount items was seen (its first item at least half
+// on screen), once per page load; the denominator of the taps on them. Not sent while the items are plain (ended).
+function watchDiscountItems() {
+  const first = app.querySelector('.sale .deal');
+  if (!first) return;
+  const items = (catalog ?? []).filter((item) => item.section === 'p1');
+  const balance = common.balance.available;
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    trackView('loyalty_discount_items_view', {
+      reward_count: items.length,
+      affordable_count: common.guest ? undefined : items.filter((item) => balance >= item.points).length,
+      time_left: timeLeftRange(endAt - Date.now()),
+    });
+  }, { threshold: 0.5 }).observe(first);
+}
+
+// loyalty_tier_card_view (spec §93): Home's tier card was seen (at least half on screen), once per page load; the
+// denominator of the taps on it (loyalty_card_click target=tier, loyalty_tier_bar_click).
+function watchTierCard() {
+  const card = app.querySelector('.tier-card');
+  if (!card) return;
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    trackView('loyalty_tier_card_view', { tier: card.dataset.trackTier, next_tier: card.dataset.trackNext_tier });
+  }, { threshold: 0.5 }).observe(card);
+}
+
 // A price too long to share its row with Redeem pushes Redeem onto its own line. When that happens on one card, every
 // card gets the same layout (price, then Redeem under it), so the grid stays even (spec §49). Then the prices share one
 // ratio down to their floor, and wrap (TOKENS §3.4). fit.js does both, watching the grid's width and the web font;
@@ -442,6 +482,8 @@ if (showStatus(ui, common, app, header, 'page', homeSkeleton)) {
 
   feed.start(app);
   watchRewards();
+  watchTierCard();
+  if (STRATEGIC_HOME) watchDiscountItems();
   fitPrices();
   if (STRATEGIC_HOME) mountCatalog();
   mountNav(ui, common, 'home');

@@ -19,7 +19,8 @@ import { highestTier } from './tiers.js';
 
 const PARAMS = ['source', 'from', 'target', 'tab', 'range', 'trigger', 'capped', 'eligible', 'tier', 'next_tier', 'position',
   'reward_id', 'reward_name', 'affordable', 'reward_count', 'has_earn_card', 'status', 'kind', 'item_type', 'error_scope',
-  'tour_step', 'step_count', 'section', 'filter', 'category', 'badge', 'outcome', 'price_range', 'short_range', 'part'];
+  'tour_step', 'step_count', 'section', 'filter', 'category', 'badge', 'outcome', 'price_range', 'short_range', 'part',
+  'tap', 'discount_pct', 'affordable_count', 'time_left'];
 const CLEARED = Object.fromEntries(PARAMS.map((name) => [name, undefined]));
 const MAX_VALUE = 100; // GA4: longer values are cut
 
@@ -31,6 +32,9 @@ const balanceRange = (coins) => (coins <= 0 ? '0' : coins < 1000 ? '1-999' : coi
 // The cut-offs follow the mock catalog (1,000–150,000 coins); confirm them against the real catalog before launch.
 export const priceRange = (points) => (points < 5000 ? '1-4999' : points < 20000 ? '5000-19999' : points < 50000 ? '20000-49999' : '50000+');
 export const shortRange = (coins) => (coins < 1000 ? '1-999' : coins < 5000 ? '1000-4999' : coins < 20000 ? '5000-19999' : '20000+');
+// Home's discount items (spec §93): the time left before they end, as a range.
+const HOUR = 3600e3;
+export const timeLeftRange = (ms) => (ms < 24 * HOUR ? '0-1d' : ms < 72 * HOUR ? '1-3d' : '3d+');
 
 const text = (params) => Object.fromEntries(Object.entries(params)
   .filter(([, value]) => value !== undefined && value !== null)
