@@ -23,6 +23,14 @@ zh "新手奖励").
 - `STATES.md`: new Coins state `newbie-coins` (PREVIEW ONLY): the 10 Oct lot and its three History credits come from
   `newbie`.
 
+## In your build
+
+Applied in your code on branch `handoff-18` from `uat` f9744c3 (handoff 17), package `hsb-loyalty-handoff-18`:
+`53590a9` (handoff sync: copy en/id/zh, Coins mock with `newbie-coins`), `893e92b` (`SOURCES` in
+`features/CoinBalance/utils/labels.ts` gains `newbie`; `labels.test.ts` covers it in en, id and zh; parity cases
+`newbie-coins` and `newbie-coins-history-id` in `e2e/parity/coins.spec.ts`). Checked: typecheck, eslint, stylelint,
+1276 unit tests, 109 e2e, parity 279/279.
+
 ## Checks
 
 - `python3 tools/check-copy.py`, `node mock/api/check.mjs`.
