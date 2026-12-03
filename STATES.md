@@ -100,6 +100,7 @@ File: `mock/point-balance.json` · page: `pages/point-balance.html`
 | Tabs | `expired-empty` | The Expired tab has nothing: “No expired coins in this period.” | `page.empty.expired = true` |
 | Tabs | `history-empty` | The History tab has nothing: “No activity in this period.” | `page.empty.history = true` |
 | Tabs | `has-used` | Adds fully used lots: two still before expiry, shown muted in a “Fully used” section at the end of Available (Remain 0), and one used up and then expired, shown in Expired with “Expired 0” (inside Last 7 days). | `page.usedItems = [3 items]` |
+| Tabs | `newbie-coins` | Coins from the Newbie tasks (source "newbie"): the 10 Oct lot in Available and its three credits in History read "New user bonus" instead of "Trading". | `page.items = [9 items]`<br>`page.history = [26 items]` |
 | Tabs | `more-error` | The next page of a long list failed to load: “Couldn’t load more. Try again” at the end of the list (open the History tab with Last 30 days). | `page.loadMoreError = true` |
 | Redemption mode | `plan-b` ("Plan B: Reward Store") · shared | Plan B (spec §59, §61): Redeem opens the in-webview Reward Store and a reward card opens that reward's page, for everyone; the recent activity shows coin entries only. Off: Redeem goes to Tada (users who need KYC or a deposit get the How to start sheet). | `common.rewardStore = true` |
 

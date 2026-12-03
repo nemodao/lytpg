@@ -57,6 +57,7 @@
         "expired-empty",
         "history-empty",
         "has-used",
+        "newbie-coins",
         "more-error"
       ],
       "descriptions": {
@@ -64,7 +65,8 @@
         "expired-empty": "The Expired tab has nothing: “No expired coins in this period.”",
         "history-empty": "The History tab has nothing: “No activity in this period.”",
         "has-used": "Adds fully used lots: two still before expiry, shown muted in a “Fully used” section at the end of Available (Remain 0), and one used up and then expired, shown in Expired with “Expired 0” (inside Last 7 days).",
-        "more-error": "The next page of a long list failed to load: “Couldn’t load more. Try again” at the end of the list (open the History tab with Last 30 days)."
+        "more-error": "The next page of a long list failed to load: “Couldn’t load more. Try again” at the end of the list (open the History tab with Last 30 days).",
+        "newbie-coins": "Coins from the Newbie tasks (source \"newbie\"): the 10 Oct lot in Available and its three credits in History read \"New user bonus\" instead of \"Trading\"."
       }
     },
     {
@@ -570,6 +572,286 @@
         "balance": {
           "available": 9876543210
         }
+      }
+    },
+    "newbie-coins": {
+      "page": {
+        "items": [
+          {
+            "source": "trading",
+            "earnedOn": "2026-10-14",
+            "total": 310,
+            "remaining": 310,
+            "status": "earning",
+            "expiresAt": null,
+            "list": "available",
+            "expiringSoon": false
+          },
+          {
+            "source": "trading",
+            "earnedOn": "2026-09-25",
+            "total": 2000,
+            "remaining": 1200,
+            "status": "active",
+            "expiresAt": "2026-10-28",
+            "list": "available",
+            "expiringSoon": false
+          },
+          {
+            "source": "trading",
+            "earnedOn": "2026-10-06",
+            "total": 540,
+            "remaining": 540,
+            "status": "active",
+            "expiresAt": "2026-11-08",
+            "list": "available",
+            "expiringSoon": false
+          },
+          {
+            "source": "trading",
+            "earnedOn": "2026-10-08",
+            "total": 2000,
+            "remaining": 1000,
+            "status": "active",
+            "expiresAt": "2026-11-10",
+            "list": "available",
+            "expiringSoon": false
+          },
+          {
+            "source": "newbie",
+            "earnedOn": "2026-10-10",
+            "total": 360,
+            "remaining": 360,
+            "status": "active",
+            "expiresAt": "2026-11-12",
+            "list": "available",
+            "expiringSoon": false
+          },
+          {
+            "source": "trading",
+            "earnedOn": "2026-09-09",
+            "total": 1200,
+            "remaining": 200,
+            "status": "expired",
+            "expiresAt": "2026-10-12",
+            "list": "expired",
+            "expiringSoon": false
+          },
+          {
+            "source": "trading",
+            "earnedOn": "2026-09-01",
+            "total": 2000,
+            "remaining": 300,
+            "status": "expired",
+            "expiresAt": "2026-10-04",
+            "list": "expired",
+            "expiringSoon": false
+          },
+          {
+            "source": "trading",
+            "earnedOn": "2026-08-20",
+            "total": 800,
+            "remaining": 800,
+            "status": "expired",
+            "expiresAt": "2026-09-22",
+            "list": "expired",
+            "expiringSoon": false
+          },
+          {
+            "source": "trading",
+            "earnedOn": "2026-08-10",
+            "total": 1500,
+            "remaining": 450,
+            "status": "expired",
+            "expiresAt": "2026-09-12",
+            "list": "expired",
+            "expiringSoon": false
+          }
+        ],
+        "history": [
+          {
+            "happenedAt": "2026-10-14T14:12:00+07:00",
+            "date": "2026-10-14",
+            "type": "earn",
+            "source": "trading",
+            "points": 80
+          },
+          {
+            "happenedAt": "2026-10-14T11:47:00+07:00",
+            "date": "2026-10-14",
+            "type": "earn",
+            "source": "trading",
+            "points": 60
+          },
+          {
+            "happenedAt": "2026-10-14T10:05:00+07:00",
+            "date": "2026-10-14",
+            "type": "earn",
+            "source": "trading",
+            "points": 90
+          },
+          {
+            "happenedAt": "2026-10-14T09:21:00+07:00",
+            "date": "2026-10-14",
+            "type": "earn",
+            "source": "trading",
+            "points": 80
+          },
+          {
+            "happenedAt": "2026-10-13T16:40:00+07:00",
+            "date": "2026-10-13",
+            "type": "earn",
+            "source": "trading",
+            "points": 70
+          },
+          {
+            "happenedAt": "2026-10-13T10:18:00+07:00",
+            "date": "2026-10-13",
+            "type": "earn",
+            "source": "trading",
+            "points": 50
+          },
+          {
+            "happenedAt": "2026-10-12T23:59:00+07:00",
+            "date": "2026-10-12",
+            "type": "expire",
+            "source": "trading",
+            "points": -200
+          },
+          {
+            "happenedAt": "2026-10-10T15:02:00+07:00",
+            "date": "2026-10-10",
+            "type": "earn",
+            "source": "newbie",
+            "points": 150
+          },
+          {
+            "happenedAt": "2026-10-10T13:26:00+07:00",
+            "date": "2026-10-10",
+            "type": "earn",
+            "source": "newbie",
+            "points": 120
+          },
+          {
+            "happenedAt": "2026-10-10T09:48:00+07:00",
+            "date": "2026-10-10",
+            "type": "earn",
+            "source": "newbie",
+            "points": 90
+          },
+          {
+            "happenedAt": "2026-10-09T11:30:00+07:00",
+            "date": "2026-10-09",
+            "type": "refund",
+            "source": "redeem",
+            "points": 1000
+          },
+          {
+            "happenedAt": "2026-10-09T10:15:00+07:00",
+            "date": "2026-10-09",
+            "type": "consume",
+            "source": "redeem",
+            "points": -1000
+          },
+          {
+            "happenedAt": "2026-10-08T20:44:00+07:00",
+            "date": "2026-10-08",
+            "type": "consume",
+            "source": "redeem",
+            "points": -1000
+          },
+          {
+            "happenedAt": "2026-10-08T17:31:00+07:00",
+            "date": "2026-10-08",
+            "type": "earn",
+            "source": "trading",
+            "points": 300
+          },
+          {
+            "happenedAt": "2026-10-08T15:09:00+07:00",
+            "date": "2026-10-08",
+            "type": "earn",
+            "source": "trading",
+            "points": 450
+          },
+          {
+            "happenedAt": "2026-10-08T13:52:00+07:00",
+            "date": "2026-10-08",
+            "type": "earn",
+            "source": "trading",
+            "points": 500
+          },
+          {
+            "happenedAt": "2026-10-08T11:20:00+07:00",
+            "date": "2026-10-08",
+            "type": "earn",
+            "source": "trading",
+            "points": 400
+          },
+          {
+            "happenedAt": "2026-10-08T09:36:00+07:00",
+            "date": "2026-10-08",
+            "type": "earn",
+            "source": "trading",
+            "points": 350
+          },
+          {
+            "happenedAt": "2026-10-06T14:55:00+07:00",
+            "date": "2026-10-06",
+            "type": "earn",
+            "source": "trading",
+            "points": 240
+          },
+          {
+            "happenedAt": "2026-10-06T10:41:00+07:00",
+            "date": "2026-10-06",
+            "type": "earn",
+            "source": "trading",
+            "points": 300
+          },
+          {
+            "happenedAt": "2026-10-04T23:59:00+07:00",
+            "date": "2026-10-04",
+            "type": "expire",
+            "source": "trading",
+            "points": -300
+          },
+          {
+            "happenedAt": "2026-10-02T09:00:00+07:00",
+            "date": "2026-10-02",
+            "type": "adjust_positive",
+            "source": "adjust",
+            "points": 100
+          },
+          {
+            "happenedAt": "2026-09-25T16:12:00+07:00",
+            "date": "2026-09-25",
+            "type": "earn",
+            "source": "trading",
+            "points": 900
+          },
+          {
+            "happenedAt": "2026-09-25T11:03:00+07:00",
+            "date": "2026-09-25",
+            "type": "earn",
+            "source": "trading",
+            "points": 1100
+          },
+          {
+            "happenedAt": "2026-09-22T23:59:00+07:00",
+            "date": "2026-09-22",
+            "type": "expire",
+            "source": "trading",
+            "points": -800
+          },
+          {
+            "happenedAt": "2026-09-12T23:59:00+07:00",
+            "date": "2026-09-12",
+            "type": "expire",
+            "source": "trading",
+            "points": -450
+          }
+        ]
       }
     }
   }

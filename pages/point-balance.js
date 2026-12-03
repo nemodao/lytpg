@@ -43,7 +43,10 @@ const moreRow = (total) => (total > shown[tab] ? loadMoreRow(ui, loadFailed) : '
 
 // A date never breaks inside itself at narrow widths ("25 Sep / 2026"): its spaces are non-breaking.
 const day = (iso) => ui.date(iso).replace(/ /g, '\u00a0');
-const source = (item) => (['trading', 'daily_checkin', 'adjust'].includes(item.source) ? ui.t(`pb.source.${item.source}`) : ui.esc(item.source));
+// API: lot and ledger sources with a label (copy pb.source.<source>); any other source shows as received.
+// `newbie`: coins from the Newbie tasks (Newbie spec Story 9); the label must be live before Newbie is.
+const SOURCES = ['trading', 'daily_checkin', 'adjust', 'newbie'];
+const source = (item) => (SOURCES.includes(item.source) ? ui.t(`pb.source.${item.source}`) : ui.esc(item.source));
 
 const expiredLots = empty.expired ? [] : items.filter(inExpired);
 // Expired and History each keep their own time filter: last 7 days by default, like the Trading Task history.
@@ -122,8 +125,7 @@ function expiredTab() {
 // One movement of the balance (spec §43). Every credit is its own row with its time: coins from trading arrive several
 // times a day and are not merged.
 // API: `coin/ledger` items = { happenedAt, date, type, source, points }. type: earn | consume | refund | expire |
-// adjust_positive | adjust_negative. For `earn` the label is the source (trading, daily_checkin, adjust).
-const SOURCES = ['trading', 'daily_checkin', 'adjust'];
+// adjust_positive | adjust_negative. For `earn` the label is the source (SOURCES above).
 function historyLabel(entry) {
   if (entry.type === 'earn') return SOURCES.includes(entry.source) ? ui.t(`pb.source.${entry.source}`) : ui.esc(entry.source);
   if (entry.type.startsWith('adjust')) return ui.t('hist.adjust');

@@ -99,7 +99,7 @@ FIELDS = {
         'history[].capped': ('true when that day reached the maximum ("Reached Max Coins").', ''),
     },
     'point-balance': {
-        'items[].source': ('Where the lot came from; its label is copy key pb.source.<source>.', '"trading" | "daily_checkin" | "adjust"'),
+        'items[].source': ('Where the lot came from; its label is copy key pb.source.<source>.', '"trading" | "daily_checkin" | "adjust" | "newbie"'),
         'items[].earnedOn': ('Day the coins reached the balance (not the trading day).', 'YYYY-MM-DD'),
         'items[].total': ('Coins earned in this lot ("Earned").', ''),
         'items[].remaining': ('Coins of this lot not yet spent ("Remain"); for an expired lot, the coins that expired unspent.', ''),
@@ -110,7 +110,7 @@ FIELDS = {
         'history[].happenedAt': ('When the movement happened. Its time is shown after the label; rows are ordered by it, newest first.', 'ISO 8601'),
         'history[].date': ('Local day of happenedAt. Rows are grouped under it.', 'YYYY-MM-DD'),
         'history[].type': ('Kind of movement. earn shows the source as its label; consume = "Redeemed reward"; refund = "Refund"; expire = "Expired"; adjust_* = "Adjustment".', '"earn" | "consume" | "refund" | "expire" | "adjust_positive" | "adjust_negative"'),
-        'history[].source': ('Where the coins came from or went to; label of an earn row (copy key pb.source.<source>).', '"trading" | "daily_checkin" | "adjust" | "redeem"'),
+        'history[].source': ('Where the coins came from or went to; label of an earn row (copy key pb.source.<source>).', '"trading" | "daily_checkin" | "adjust" | "newbie" | "redeem"'),
         'history[].points': ('Signed amount: positive added, negative taken. One row per credit: several earn rows a day are normal and are not merged.', ''),
         'usedItems[]': ('PREVIEW ONLY. Lots added by the has-used state. Same remark.', 'same shape as items[]'),
         'loadMoreError': ('PREVIEW ONLY. Shows the failed-to-load row at the end of a long list.', 'optional'),

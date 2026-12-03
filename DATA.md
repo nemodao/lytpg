@@ -113,7 +113,7 @@ Example file: `mock/point-balance.json` (`default`)
 
 | Field | Type | Example | Meaning |
 |---|---|---|---|
-| `items[].source` | "trading" | "daily_checkin" | "adjust" | `"trading"` | Where the lot came from; its label is copy key pb.source.<source>. |
+| `items[].source` | "trading" | "daily_checkin" | "adjust" | "newbie" | `"trading"` | Where the lot came from; its label is copy key pb.source.<source>. |
 | `items[].earnedOn` | YYYY-MM-DD | `"2026-10-14"` | Day the coins reached the balance (not the trading day). |
 | `items[].total` | number | `310` | Coins earned in this lot ("Earned"). |
 | `items[].remaining` | number | `310` | Coins of this lot not yet spent ("Remain"); for an expired lot, the coins that expired unspent. |
@@ -124,7 +124,7 @@ Example file: `mock/point-balance.json` (`default`)
 | `history[].happenedAt` | ISO 8601 | `"2026-10-14T14:12:00+07:00"` | When the movement happened. Its time is shown after the label; rows are ordered by it, newest first. |
 | `history[].date` | YYYY-MM-DD | `"2026-10-14"` | Local day of happenedAt. Rows are grouped under it. |
 | `history[].type` | "earn" | "consume" | "refund" | "expire" | "adjust_positive" | "adjust_negative" | `"earn"` | Kind of movement. earn shows the source as its label; consume = "Redeemed reward"; refund = "Refund"; expire = "Expired"; adjust_* = "Adjustment". |
-| `history[].source` | "trading" | "daily_checkin" | "adjust" | "redeem" | `"trading"` | Where the coins came from or went to; label of an earn row (copy key pb.source.<source>). |
+| `history[].source` | "trading" | "daily_checkin" | "adjust" | "newbie" | "redeem" | `"trading"` | Where the coins came from or went to; label of an earn row (copy key pb.source.<source>). |
 | `history[].points` | number | `80` | Signed amount: positive added, negative taken. One row per credit: several earn rows a day are normal and are not merged. |
 | `usedItems[]` | same shape as items[] | `[]` | PREVIEW ONLY. Lots added by the has-used state. Same remark. |
 | `loadMoreError` | optional |  | PREVIEW ONLY. Shows the failed-to-load row at the end of a long list. |

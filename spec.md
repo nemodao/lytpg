@@ -1161,3 +1161,11 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
   A tap elsewhere on the card stays `loyalty_card_click` `target=tier`; both now carry the next tier too. Both open Earn
   on the account field as before.
 - Details and GA4 setup in `TRACKING.md`. Nothing changes on screen.
+
+## 94. Coin source "newbie" in Coins (Nemo, through the Newbie Task session, 3 Dec 2026, new package)
+
+- Coins from the Newbie tasks reach Coins with `source = "newbie"` (lots in Available and Expired, earn rows in
+  History). They read **New user bonus** (id "Bonus Pengguna Baru", zh "新手奖励"), copy key `pb.source.newbie`.
+- This label must be live on PRD before the Newbie tasks are turned on; otherwise the raw word "newbie" shows.
+- Newbie never takes coins back: there is no clawback row type to handle.
+- Preview: `?state=newbie-coins` on Coins.

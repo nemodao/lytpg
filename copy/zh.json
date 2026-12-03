@@ -109,6 +109,7 @@
   "pb.source.trading": "交易",
   "pb.source.daily_checkin": "每日签到",
   "pb.source.adjust": "调整",
+  "pb.source.newbie": "新手奖励",
   "pb.item.active.meta": "{date} 过期",
   "pb.item.expired": "{date} 已过期",
   "pb.noActive": "暂无可用金币。",
