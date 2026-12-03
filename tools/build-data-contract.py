@@ -39,7 +39,7 @@ FIELDS = {
         'program.expiryWarningDays': ('Size of the "expiring soon" window in days: the balance warning text and the red highlight on lots.', ''),
         'program.tradingTask': ('false when the trading task is off or hidden for this user: Home hides the "earn coins" card of the rewards grid and the bottom bar drops the Earn tab.', ''),
         'program.joinRequirement': ('Guests (no token): "signup". Otherwise NOT SENT BY THE LOYALTY API: derive it from the app sign-in data (kycApproveTime = 0 -> "kyc"; kycApproveTime > 0 and firstDepositTime = 0 -> "deposit"; else null). When set, the Today card on Earn shows "How to start" instead of today\'s figures, Earn shows no account picker and no rates table, and every Redeem button (Home, Coins) opens the "How to start" sheet instead of Tada.', 'null | "signup" | "kyc" | "deposit"'),
-        'program.termsUrl': ('Address of the Terms & Conditions document. Earn shows a `Terms & Conditions` text button under the How it works rules; it opens this address inside a bottom sheet. The document is a PDF. Null or missing hides the button. The mock points at a sample PDF.', 'URL of a PDF, or null'),
+        'program.termsUrl': ('Address of the Terms & Conditions document. Earn shows a `Terms & Conditions` text button under the How it works rules; the app opens this address in its own in-app webview (intent `terms`, spec §95). The document is a PDF. Null or missing hides the button. The mock points at a sample PDF.', 'URL of a PDF, or null'),
         'program.rateRange': ('Lowest and highest earning rate of the programme, or null when it has no rate yet. Shown as "70–100 coins per lot" to users without a trading account, and its max in tour step 2. Null hides both.', 'object or null'),
         'program.rateRange.min': ('Lowest coins per lot.', ''),
         'program.rateRange.max': ('Highest coins per lot. One figure is shown when min = max.', ''),
@@ -48,6 +48,7 @@ FIELDS = {
         'accounts[].group': ('Full MT5 group name of the account, e.g. Direct\\VIP1 (tradingTask/get, spec §51). A tier only when it is exactly (any case) Direct\\Mini400 = Micro, Direct\\Mini10 = Standard, Direct\\VIP1 = VIP, Direct\\MIVIP = Platinum; others (e.g. 1F\\Direct\\Mini10) show no tier and no upgrade row.', ''),
         'accounts[].lifetimeDeposit': ('Approved deposits into this account, USD; 0 when none (every account, eligible or not). The tier sheet compares it with the next tier\'s threshold, fixed in the page: 0, 200, 1,000, 5,000.', 'number'),
         'accounts[].active': ('false when the account has never been funded (tradingTask/get `activateTime` = 0, a newly opened account); true otherwise, also when the API does not send `activateTime`. An eligible inactive account shows a notice and `Deposit to account …` (Deposit for that account) in place of the trade button.', 'boolean'),
+        'missions': ('Whether the user has missions: newbieTask/get (guest/newbieTask/get signed out) answered newbieTask true (27 Nov). True: Earn\'s tabs (Trade to Earn, Missions) are the header of Earn and Missions, and Home shows the Missions shortcut; with no first deposit yet (`program.joinRequirement` not none, guests too) the bottom bar\'s Earn opens Missions and Missions carries HOT, else Earn opens Trade to Earn with HOT on it. False or a failed call hides them.', ''),
         'rewardStore': ('Plan B (spec §59, §61): true while the in-webview Reward Store stands in for Tada. Redeem buttons then open store.html / reward.html for everyone, and the recent activity shows coin entries only. A config switch on HSB\'s side (not from the loyalty API); false by default.', ''),
         'selectedAccountId': ('The trading account the app currently trades with (tradingTask/get `selectedAccountId`); null for guests. Used only as a tie-break: the pages show the eligible account on the highest tier, and among several on that tier this one (spec §55).', 'string | null'),
         'accounts[].rates[].type': ('Kind of rate row. Empty list for an account that is not eligible.', '"symbol" | "symbol_group" | "any"'),
@@ -163,6 +164,24 @@ FIELDS = {
         'details[].recipient.address': ('Address.', ''),
         'details[].recipient.postalCode': ('Postal code.', ''),
     },
+    'newbie': {
+        'newbieTask': ('false: nothing to show (no task for the client group, not started, more than 7 days after the end, blacklisted, or every task hidden). The answer then has no other field; the page says the campaign is not available, and the entry points (not decided yet) are hidden.', ''),
+        'now': ('serverTime of newbieTask/get: the time the statuses were worked out at (on UAT it may be simulated with currentTime). Not shown.', 'ISO 8601 UTC'),
+        'program.taskId': ('The Newbie task id. Tracking only, never shown.', ''),
+        'program.periodFrom': ('Campaign start. Not shown (the dates line was removed, 27 Nov).', 'ISO 8601 UTC'),
+        'program.periodTo': ('Campaign end, an open end (the last day is the day of periodTo minus 1 second). Not shown.', 'ISO 8601 UTC'),
+        'program.tzMinutes': ('The task\'s time zone, minutes east of UTC (420 = GMT+7). Every date and time on the page uses it, not the device\'s.', ''),
+        'program.expiryDays': ('pointExpirationWindow: days the coins can be used after they arrive ("Coins can be used for N days"). null hides the rule.', 'number or null'),
+        'program.ended': ('true after the end (the API sends the page up to 7 days after it): no buttons and no finger; tasks not done come as expired; the vault banner says the missions have ended (unless every task is done).', ''),
+        'program.termsUrl': ('Terms & Conditions document (a PDF); the app opens it in its own webview (intent `terms`, as on Earn, spec §95); null hides the button. The mock points at a sample PDF.', 'URL or null'),
+        'totalPoints': ('totalPoint: sum of the points of the tasks sent. The vault banner: "Unlock up to {total} coins".', ''),
+        'earnedPoints': ('earnedPoint: sum of the points of the done tasks. The vault banner once every task is done: "You unlocked {earned} coins".', ''),
+        'tasks[].event': ('eventType: one card per task sent, always in the order signup, kyc, ftd. A task not sent is not drawn.', '"signup" | "kyc" | "ftd"'),
+        'tasks[].status': ('Shown as sent, never worked out by the page: Every card has a reward box on the right: the coins, and under them todo = a button (signed in: Verify / Deposit; signed out: Sign up on signup, Log in on the others; signup is never todo when signed in; a finger taps the first one that is not signup), processing = "Crediting", done = "Completed" (received date and use-by date under the name), not_eligible and expired = dimmed with a tag.', '"todo" | "processing" | "done" | "not_eligible" | "expired"'),
+        'tasks[].points': ('point: coins earned (done) or to earn (the others).', ''),
+        'tasks[].issuedAt': ('issueTime: when the coins arrived; done only, else null.', 'ISO 8601 UTC or null'),
+        'tasks[].expiresAt': ('pointExpirationTime: last moment the coins can be used; done only, else null.', 'ISO 8601 UTC or null'),
+    },
 }
 SOURCES = [
     ('common', 'mock/common.json', None, 'Shared by all pages — `fetchCommon()`'),
@@ -171,6 +190,7 @@ SOURCES = [
     ('point-balance', 'mock/point-balance.json', 'default', 'Coins — `fetchPage(\'point-balance\')`'),
     ('redemptions', 'mock/redemptions.json', 'default', 'Redemption history — `fetchPage(\'redemptions\')` (list) and `fetchOrder(ref)` (one order, shape of `details[]`)'),
     ('store', 'mock/store.json', 'default', 'Reward Store and its reward page — `fetchPage(\'store\')`: the whole catalog (spec §59)'),
+    ('newbie', 'mock/newbie.json', 'default', 'Newbie tasks — `fetchPage(\'newbie\')`: newbieTask/get or guest/newbieTask/get read by `toNewbie` (Newbie spec, Story 9)'),
 ]
 TYPES = {'str': 'string', 'int': 'number', 'float': 'number', 'bool': 'boolean', 'NoneType': 'null', 'list': 'array', 'dict': 'object'}
 

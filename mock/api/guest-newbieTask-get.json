@@ -1,0 +1,45 @@
+{
+  "success": true,
+  "code": 200,
+  "message": "",
+  "result": {
+    "newbieTask": true,
+    "serverTime": "2027-01-06T03:15:00Z",
+    "program": {
+      "taskId": 4101,
+      "periodFrom": "2026-12-31T17:00:00Z",
+      "periodTo": "2027-06-30T17:00:00Z",
+      "tzMinutes": 420,
+      "pointExpirationWindow": 180,
+      "ended": false,
+      "termsUrl": "../assets/docs/terms-sample.pdf"
+    },
+    "totalPoint": 10000,
+    "earnedPoint": 0,
+    "tasks": [
+      {
+        "eventType": "signup",
+        "status": "todo",
+        "point": 3000,
+        "issueTime": null,
+        "pointExpirationTime": null
+      },
+      {
+        "eventType": "kyc",
+        "status": "todo",
+        "point": 3000,
+        "issueTime": null,
+        "pointExpirationTime": null
+      },
+      {
+        "eventType": "ftd",
+        "status": "todo",
+        "point": 4000,
+        "issueTime": null,
+        "pointExpirationTime": null
+      }
+    ]
+  },
+  "extraData": null,
+  "timestamp": 1799205300000
+}

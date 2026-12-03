@@ -1,11 +1,12 @@
 // Trading Task (spec §4, §15): header, today's progress, account + rates + trade button, then rules and history as tabs.
 import { load } from '../shared/app.js';
+import { MISSIONS_ON } from '../shared/data-source.js';
 import { mountNav } from '../shared/nav.js';
 import { createActivityFeed } from '../shared/activity-feed.js';
 import { createDateFilter } from '../shared/date-filter.js';
 import { initTracking, trackView } from '../shared/tracking.js';
 import { TIERS, chosenAccountId, rememberAccount, sameGroup, targetTier } from '../shared/tiers.js';
-import { appHeader, badge, coin, joinPanel, mountTabs, notice, rateRangeLine, rulesList, showStatus, tierIcon, tierLadder, waitChip, watchAccountTags } from '../shared/components.js';
+import { appHeader, badge, coin, earnTabs, joinPanel, mountTabs, notice, rateRangeLine, rulesList, showStatus, tierIcon, tierLadder, waitChip, watchAccountTags } from '../shared/components.js';
 import { tokMs, tokNum } from '../shared/tokens.js';
 
 const { common, page, ui } = await load('trading-task');
@@ -18,12 +19,18 @@ const ended = program.ended;
 const app = document.getElementById('app');
 
 // Decorative sky behind the top of the page: a halo and rays of light spreading out from the cup (CSS only).
+// With missions, the header is Earn's tabs (Trade to Earn, Missions; 27 Nov); without, the page's title.
+const header = () => appHeader(ui, common.missions ? { tabs: earnTabs(ui, common, 'trade') } : { title: ui.t('task.title') });
+// The hero's art: with the Missions switch on, the trading terminal (spec §96, no HOT badge); off, the cup and its HOT
+// badge as before.
+const HERO_ART = MISSIONS_ON ? '../assets/images/earn/trade-kv.webp' : '../assets/images/cups/lime.webp';
+const heroArt = () => `<img class="today-cup" src="${HERO_ART}" alt="">${MISSIONS_ON || ended ? '' : '<img class="hero-hot" src="../assets/images/hot-badge.png" alt="">'}`;
 const heroBg = '<div class="hero-bg" data-theme="dark" data-mode="dark" aria-hidden="true"><div class="hero-rays"></div></div>';
 
 // Rewards close behind the cup, in an arc that frames it: name, x and y of its centre from the cup's centre (px), width
 // (px), tilt (deg), and how far it dims (opacity at rest; the whitest ones dim further). Listed back to front, so the
 // nearer ones cover the ones behind. On the first draw they burst out from behind the cup, the nearest first, while the
-// cup pops up with a flash of light and the HOT badge; then they dim so only the cup and the badge stay bright. Later
+// cup (since 27 Nov the trade box art; no HOT badge) pops up with a flash of light; then they dim so only it stays bright. Later
 // draws (an account switch, a sheet) show them settled.
 const GIFTS = [
   ['starbucks', -116, 10, 50, -8], ['ewallet', 104, 18, 56, 8],
@@ -42,7 +49,6 @@ const giftField = () => `<div class="hero-gifts" aria-hidden="true">${GIFTS.map(
 // PREVIEW ONLY: `previewAccountId` lets a state show one account in particular.
 let selectedId = chosenAccountId(common.accounts, page.selectedAccountId, page.previewAccountId);
 let sheetOpen = false;
-let termsOpen = false; // Terms & Conditions sheet
 let upgradeOpen = false; // tier sheet (spec §51)
 let nudged = false; // the join button's nudge plays on the first render only
 // Rules and history share one card, switched by tabs; rules show first (spec §15).
@@ -386,32 +392,13 @@ function infoCard() {
     </section>`;
 }
 
-// Terms & Conditions (spec §40): a text button after the rules opens the document in a bottom sheet.
-// API: `program.termsUrl` (new field) is the document's address, served by the backend; null or missing hides the
-// button. The document is a PDF (decided, spec §40). Check it in the real app: an in-app webview may not display a PDF
-// inside an iframe (Android shows nothing). If so, draw it with a PDF viewer library inside `.doc`, or have the app
-// open the PDF in its own viewer when the button is tapped.
+// Terms & Conditions (spec §40, §95): a text button after the rules. The app opens the document (a PDF) in its own
+// in-app webview, as it opens an e-voucher's link (intent `terms` with `data-url`); no sheet here.
+// API: `program.termsUrl` is the document's address, served by the backend; null or missing hides the button.
 const termsButton = () =>
   program.termsUrl
-    ? `<button class="text-btn" type="button" data-action="open-terms" aria-haspopup="dialog" data-track="loyalty_terms_open">${ui.t('tt.terms')}${ui.icon('right', 'icon--sm')}</button>`
+    ? `<button class="text-btn" type="button" data-intent="terms" data-url="${ui.esc(program.termsUrl)}" data-track="loyalty_terms_open">${ui.t('tt.terms')}${ui.icon('right', 'icon--sm')}</button>`
     : '';
-
-function termsSheet() {
-  return `
-    <div class="scrim" data-action="close-sheet">
-      <div class="sheet sheet--doc" role="dialog" aria-modal="true" aria-label="${ui.t('tt.terms')}">
-        <span class="sheet__grab"></span>
-        <div class="sheet__head">
-          <h2 class="t-title-s grow">${ui.t('tt.terms')}</h2>
-          <button class="header-action" type="button" data-action="close-terms" aria-label="${ui.t('common.close')}">${ui.icon('close')}</button>
-        </div>
-        <div class="doc" data-theme="light" data-mode="light">
-          <p class="doc__loading t-body c-3">${ui.t('tt.terms.loading')}</p>
-          <iframe class="doc__frame" src="${ui.esc(program.termsUrl)}" title="${ui.t('tt.terms')}"></iframe>
-        </div>
-      </div>
-    </div>`;
-}
 
 function sheet() {
   // Eligible accounts first (spec §4.3).
@@ -433,25 +420,23 @@ function sheet() {
 
 function render() {
   app.innerHTML = `
-    ${appHeader(ui, { title: ui.t('task.title') })}
+    ${header()}
     <div class="hero${ended ? ' hero--ended' : heroPlayed ? ' hero--settled' : ' hero--burst'}">
       ${heroBg}
       ${ended ? '' : giftField()}
       <div class="today-cup-wrap">
         ${ended ? '' : '<span class="hero-glow" aria-hidden="true"></span>'}
-        <img class="today-cup" src="../assets/images/cups/lime.webp" alt="">
-        ${ended ? '' : '<img class="hero-hot" src="../assets/images/hot-badge.png" alt="">'}
+        ${heroArt()}
       </div>
     </div>
     ${ended ? endedCard() : `${progressCard()}${feed.html()}${accountsCard()}${infoCard()}`}
     ${sheetOpen ? sheet() : ''}
-    ${termsOpen ? termsSheet() : ''}
     ${upgradeOpen ? upgradeSheet() : ''}
     ${historyFilter.sheet()}`;
   feed.start(app);
   nudged = true;
   heroPlayed = true;
-  mountTabs(app.querySelector('.tabs-box'));
+  app.querySelectorAll('.tabs-box').forEach((box) => mountTabs(box)); // Earn's tabs at the top, and How it works / History
   watchAccountTags(app);
   // API: `waitChip()` while the app switches the account. PREVIEW ONLY: ?pending=1 shows it.
   if (new URLSearchParams(location.search).get('pending') === '1' && !document.querySelector('.wait')) document.body.insertAdjacentHTML('beforeend', waitChip(ui));
@@ -474,8 +459,6 @@ app.addEventListener('click', (event) => {
   const action = target.dataset.action;
   if (historyFilter.handle(target, event)) { render(); return; }
   if (action === 'open-sheet') sheetOpen = true;
-  else if (action === 'open-terms') termsOpen = true;
-  else if (action === 'close-terms') termsOpen = false;
   else if (action === 'open-upgrade') upgradeOpen = true;
   else if (action === 'close-upgrade') upgradeOpen = false;
   else if (action === 'tab') tab = target.dataset.tab;
@@ -483,7 +466,6 @@ app.addEventListener('click', (event) => {
   else if (action === 'close-sheet') {
     if (event.target !== target) return; // taps inside the sheet do not close it
     sheetOpen = false;
-    termsOpen = false;
     upgradeOpen = false;
   } else return;
   render();
@@ -551,7 +533,7 @@ function watchHeroTouch() {
 watchHeroTouch();
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && (sheetOpen || termsOpen || upgradeOpen || historyFilter.isOpen())) { sheetOpen = false; termsOpen = false; upgradeOpen = false; historyFilter.close(); render(); }
+  if (event.key === 'Escape' && (sheetOpen || upgradeOpen || historyFilter.isOpen())) { sheetOpen = false; upgradeOpen = false; historyFilter.close(); render(); }
 });
 
 // Loading or failed to load: the header on its sky and a placeholder, nothing else (spec §44).
@@ -588,7 +570,7 @@ const earnSkeleton = `
       <div class="text-btn">${bar('s')}</div>
     </section>
   </div>`;
-const cup = '<div class="today-cup-wrap"><img class="today-cup" src="../assets/images/cups/lime.webp" alt=""></div>';
+const cup = `<div class="today-cup-wrap"><img class="today-cup" src="${HERO_ART}" alt=""></div>`;
 // While the night sky is under the header, the pill and title stay on the sky, and the fade behind them takes the
 // sky's colour, turning into the page's as the sky's edge passes under it. The pill turns as soon as the card's top
 // reaches its middle: the card is in the page's colour, so a sky pill over it would be a dark blob in light mode.
@@ -605,7 +587,7 @@ function watchSky() {
 }
 addEventListener('scroll', watchSky, { passive: true });
 // Loading or failed to load: the header on its sky and a placeholder, nothing else (spec §44).
-if (!showStatus(ui, common, app, `${appHeader(ui, { title: ui.t('task.title') })}<div class="hero hero--loading">${heroBg}${common.view === 'loading' ? cup : ''}</div>`, 'page', earnSkeleton)) {
+if (!showStatus(ui, common, app, `${header()}<div class="hero hero--loading">${heroBg}${common.view === 'loading' ? cup : ''}</div>`, 'page', earnSkeleton)) {
   render();
   // Opened from the tier label on Home or Coins (?focus=account, spec §55): bring the account field into view.
   if (new URLSearchParams(location.search).get('focus') === 'account') app.querySelector('[data-account-card]')?.scrollIntoView({ block: 'start' });

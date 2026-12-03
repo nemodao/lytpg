@@ -195,3 +195,11 @@
 .skeleton__redeem { flex: none; height: var(--size-control-xs); margin-left: auto; padding: 0 var(--spacing-6); border-radius: var(--radius-pill); font: var(--font-role-small-em); }
 .skeleton--home .reward-card__price { flex: none; width: var(--size-skeleton-price); }
 .skeleton--home .reward-card__art.skeleton__bar { height: auto; border-radius: var(--radius-tile); }
+
+/* Shortcuts island (Trade to Earn, Missions) above the rewards: the shortcuts side by side straight on the page, each a
+   small card with a picture, its name and a chevron. */
+.earn-links { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--spacing-12); }
+.earn-link { flex-direction: row; align-items: center; gap: var(--spacing-8); padding: var(--spacing-12); color: var(--ui-text-primary); text-decoration: none; }
+.earn-link .t-row { flex: 1; min-width: 0; }
+.earn-link__art { flex: none; width: var(--size-avatar); height: var(--size-avatar); object-fit: contain; }
+.earn-link__go { flex: none; color: var(--ui-icon-secondary); }

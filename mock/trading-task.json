@@ -115,6 +115,17 @@
       "descriptions": {
         "plan-b": "Plan B (spec §59, §61): Redeem opens the in-webview Reward Store and a reward card opens that reward's page, for everyone; the recent activity shows coin entries only. Off: Redeem goes to Tada (users who need KYC or a deposit get the How to start sheet)."
       }
+    },
+    {
+      "title": "Missions",
+      "states": [
+        "missions",
+        "no-missions"
+      ],
+      "descriptions": {
+        "no-missions": "Switch on, newbieTask false: no Missions tab: Earn without the tab bar, the trading terminal art stays.",
+        "missions": "Missions switch on (PREVIEW ONLY; data-source MISSIONS, off by default): Earn's tabs (Trade to Earn | Missions) as the header, the trading terminal art in place of the cup."
+      }
     }
   ],
   "default": {
@@ -1786,6 +1797,12 @@
         "selectedAccountId": "50000940",
         "previewAccountId": "50000940"
       }
-    }
+    },
+    "no-missions": {
+      "common": {
+        "missions": false
+      }
+    },
+    "missions": {}
   }
 }

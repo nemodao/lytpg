@@ -38,7 +38,7 @@ Example file: `mock/common.json`
 | `program.expiryWarningDays` | number | `10` | Size of the "expiring soon" window in days: the balance warning text and the red highlight on lots. |
 | `program.tradingTask` | boolean | `true` | false when the trading task is off or hidden for this user: Home hides the "earn coins" card of the rewards grid and the bottom bar drops the Earn tab. |
 | `program.joinRequirement` | null | "signup" | "kyc" | "deposit" | `null` | Guests (no token): "signup". Otherwise NOT SENT BY THE LOYALTY API: derive it from the app sign-in data (kycApproveTime = 0 -> "kyc"; kycApproveTime > 0 and firstDepositTime = 0 -> "deposit"; else null). When set, the Today card on Earn shows "How to start" instead of today's figures, Earn shows no account picker and no rates table, and every Redeem button (Home, Coins) opens the "How to start" sheet instead of Tada. |
-| `program.termsUrl` | URL of a PDF, or null | `"../assets/docs/terms-sample.pdf"` | Address of the Terms & Conditions document. Earn shows a `Terms & Conditions` text button under the How it works rules; it opens this address inside a bottom sheet. The document is a PDF. Null or missing hides the button. The mock points at a sample PDF. |
+| `program.termsUrl` | URL of a PDF, or null | `"../assets/docs/terms-sample.pdf"` | Address of the Terms & Conditions document. Earn shows a `Terms & Conditions` text button under the How it works rules; the app opens this address in its own in-app webview (intent `terms`, spec §95). The document is a PDF. Null or missing hides the button. The mock points at a sample PDF. |
 | `program.rateRange` | object or null |  | Lowest and highest earning rate of the programme, or null when it has no rate yet. Shown as "70–100 coins per lot" to users without a trading account, and its max in tour step 2. Null hides both. |
 | `program.rateRange.min` | number | `70` | Lowest coins per lot. |
 | `program.rateRange.max` | number | `100` | Highest coins per lot. One figure is shown when min = max. |
@@ -47,6 +47,7 @@ Example file: `mock/common.json`
 | `accounts[].group` | string | `"Direct\\VIP1"` | Full MT5 group name of the account, e.g. Direct\VIP1 (tradingTask/get, spec §51). A tier only when it is exactly (any case) Direct\Mini400 = Micro, Direct\Mini10 = Standard, Direct\VIP1 = VIP, Direct\MIVIP = Platinum; others (e.g. 1F\Direct\Mini10) show no tier and no upgrade row. |
 | `accounts[].lifetimeDeposit` | number | `2350` | Approved deposits into this account, USD; 0 when none (every account, eligible or not). The tier sheet compares it with the next tier's threshold, fixed in the page: 0, 200, 1,000, 5,000. |
 | `accounts[].active` | boolean | `true` | false when the account has never been funded (tradingTask/get `activateTime` = 0, a newly opened account); true otherwise, also when the API does not send `activateTime`. An eligible inactive account shows a notice and `Deposit to account …` (Deposit for that account) in place of the trade button. |
+| `missions` | boolean | `true` | Whether the user has missions: newbieTask/get (guest/newbieTask/get signed out) answered newbieTask true (27 Nov). True: Earn's tabs (Trade to Earn, Missions) are the header of Earn and Missions, and Home shows the Missions shortcut; with no first deposit yet (`program.joinRequirement` not none, guests too) the bottom bar's Earn opens Missions and Missions carries HOT, else Earn opens Trade to Earn with HOT on it. False or a failed call hides them. |
 | `rewardStore` | boolean | `false` | Plan B (spec §59, §61): true while the in-webview Reward Store stands in for Tada. Redeem buttons then open store.html / reward.html for everyone, and the recent activity shows coin entries only. A config switch on HSB's side (not from the loyalty API); false by default. |
 | `selectedAccountId` | string | null | `"50000234"` | The trading account the app currently trades with (tradingTask/get `selectedAccountId`); null for guests. Used only as a tie-break: the pages show the eligible account on the highest tier, and among several on that tier this one (spec §55). |
 | `accounts[].rates[].type` | "symbol" | "symbol_group" | "any" | `"symbol_group"` | Kind of rate row. Empty list for an account that is not eligible. |
@@ -186,3 +187,26 @@ Example file: `mock/store.json` (`default`)
 | `rewards[].description` | string or null | `"256GB, Desert Titanium"` | As dashboard rewards[].description. |
 | `rewards[].badge` | "hot" | "new" | null | `"hot"` | As dashboard rewards[].badge. |
 | `rewards[].showOnHome` | boolean | `true` | As dashboard rewards[].showOnHome (not used by the store). |
+
+## Newbie tasks — `fetchPage('newbie')`: newbieTask/get or guest/newbieTask/get read by `toNewbie` (Newbie spec, Story 9)
+
+Example file: `mock/newbie.json` (`default`)
+
+| Field | Type | Example | Meaning |
+|---|---|---|---|
+| `newbieTask` | boolean | `true` | false: nothing to show (no task for the client group, not started, more than 7 days after the end, blacklisted, or every task hidden). The answer then has no other field; the page says the campaign is not available, and the entry points (not decided yet) are hidden. |
+| `now` | ISO 8601 UTC | `"2027-01-06T03:15:00Z"` | serverTime of newbieTask/get: the time the statuses were worked out at (on UAT it may be simulated with currentTime). Not shown. |
+| `program.taskId` | number | `4101` | The Newbie task id. Tracking only, never shown. |
+| `program.periodFrom` | ISO 8601 UTC | `"2026-12-31T17:00:00Z"` | Campaign start. Not shown (the dates line was removed, 27 Nov). |
+| `program.periodTo` | ISO 8601 UTC | `"2027-06-30T17:00:00Z"` | Campaign end, an open end (the last day is the day of periodTo minus 1 second). Not shown. |
+| `program.tzMinutes` | number | `420` | The task's time zone, minutes east of UTC (420 = GMT+7). Every date and time on the page uses it, not the device's. |
+| `program.expiryDays` | number or null | `180` | pointExpirationWindow: days the coins can be used after they arrive ("Coins can be used for N days"). null hides the rule. |
+| `program.ended` | boolean | `false` | true after the end (the API sends the page up to 7 days after it): no buttons and no finger; tasks not done come as expired; the vault banner says the missions have ended (unless every task is done). |
+| `program.termsUrl` | URL or null | `"../assets/docs/terms-sample.pdf"` | Terms & Conditions document (a PDF); the app opens it in its own webview (intent `terms`, as on Earn, spec §95); null hides the button. The mock points at a sample PDF. |
+| `totalPoints` | number | `10000` | totalPoint: sum of the points of the tasks sent. The vault banner: "Unlock up to {total} coins". |
+| `earnedPoints` | number | `3000` | earnedPoint: sum of the points of the done tasks. The vault banner once every task is done: "You unlocked {earned} coins". |
+| `tasks[].event` | "signup" | "kyc" | "ftd" | `"signup"` | eventType: one card per task sent, always in the order signup, kyc, ftd. A task not sent is not drawn. |
+| `tasks[].status` | "todo" | "processing" | "done" | "not_eligible" | "expired" | `"done"` | Shown as sent, never worked out by the page: Every card has a reward box on the right: the coins, and under them todo = a button (signed in: Verify / Deposit; signed out: Sign up on signup, Log in on the others; signup is never todo when signed in; a finger taps the first one that is not signup), processing = "Crediting", done = "Completed" (received date and use-by date under the name), not_eligible and expired = dimmed with a tag. |
+| `tasks[].points` | number | `3000` | point: coins earned (done) or to earn (the others). |
+| `tasks[].issuedAt` | ISO 8601 UTC or null | `"2027-01-05T03:31:00Z"` | issueTime: when the coins arrived; done only, else null. |
+| `tasks[].expiresAt` | ISO 8601 UTC or null | `"2027-07-04T16:59:59Z"` | pointExpirationTime: last moment the coins can be used; done only, else null. |

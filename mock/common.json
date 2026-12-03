@@ -2,6 +2,7 @@
   "now": "2026-10-14T14:35:00+07:00",
   "guest": false,
   "rewardStore": false,
+  "missions": true,
   "balance": {
     "available": 3100,
     "expiring": null

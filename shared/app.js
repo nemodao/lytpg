@@ -1,7 +1,7 @@
 // Shared runtime: loads mock data and copy, applies ?state=, and formats values.
 // Pages never hold numbers or text themselves; they render what this module returns.
 
-import { fetchCommon, fetchCopy, fetchPage, fetchPreview } from './data-source.js';
+import { PREVIEW_MISSIONS, fetchCommon, fetchCopy, fetchPage, fetchPreview } from './data-source.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -23,7 +23,7 @@ document.addEventListener('contextmenu', (event) => event.preventDefault());
 
 // States that mean the same on several pages. Links between pages carry them along, so a Point Balance state
 // set on the Dashboard is still on when you open Point Balance (and back).
-const SHARED_STATES = ['guest', 'empty', 'needs-kyc', 'needs-deposit', 'expiring', 'activity-empty', 'plan-b', 'big-balance'];
+const SHARED_STATES = ['guest', 'empty', 'needs-kyc', 'needs-deposit', 'expiring', 'activity-empty', 'plan-b', 'big-balance', 'missions', 'no-missions'];
 
 export const activeStates = (params.get('state') || '')
   .split(',')
@@ -101,6 +101,8 @@ function makeUi(copy, common) {
     href: (file, states = []) => {
       const query = new URLSearchParams();
       const carried = [...new Set([...states, ...activeStates.filter((name) => SHARED_STATES.includes(name))])];
+      // PREVIEW ONLY: the Missions switch, on here by a state or by the Missions page itself, stays on across pages.
+      if (PREVIEW_MISSIONS && !carried.some((name) => /(^|-)missions$/.test(name))) carried.push('missions');
       if (carried.length) query.set('state', carried.join(','));
       if (params.get('theme')) query.set('theme', params.get('theme'));
       if (params.get('lang')) query.set('lang', params.get('lang'));

@@ -224,6 +224,13 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 .tab { position: relative; flex: 1; height: var(--size-strip); padding: 0 var(--spacing-8); border-radius: var(--radius-pill); font: var(--font-role-small); color: var(--tab-inactive); text-align: center; }
 .tab[aria-selected="true"] { background: var(--capsule-pill); box-shadow: var(--capsule-pill-shadow); font: var(--font-role-small-em); color: var(--ui-text-brand); }
 .tabs-box .tab[aria-selected="true"] { background: none; box-shadow: none; }
+/* Earn's tabs (Trade to Earn, Missions) are links to their pages, and the header of both pages: the bar takes the
+   header's whole width. The HOT label sits after the tab's name (inside the bar, so the screen's top never cuts it),
+   floating gently as on the bottom bar. */
+.app-header--tabs > .earn-tabs { grid-column: 1 / -1; }
+.earn-tabs .tab { display: flex; align-items: center; justify-content: center; gap: var(--spacing-4); text-decoration: none; }
+.earn-tabs__hot { flex: none; width: auto; height: var(--size-icon-sm); max-width: none; pointer-events: none; animation: nav-hot-float var(--nav-hot-float) ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .earn-tabs__hot { animation: none; } }
 .tabs .nav__sel { background: var(--capsule-pill); box-shadow: var(--capsule-pill-shadow); transition: transform var(--hsb-motion-switch-move-dur) var(--hsb-motion-switch-move-ease), width var(--hsb-motion-switch-move-dur) var(--hsb-motion-switch-move-ease); }
 
 /* ---- App header: Loyalty's own (the user, 3 Nov), the app's 7.26b pill on scroll but always centred ---- */
@@ -402,11 +409,7 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
 
 /* Document sheet (Terms & Conditions): fixed height, title row with a close button, and the document in a frame that
    scrolls by itself. The document is served by the backend and keeps its own (light) look in both themes. */
-.sheet--doc { height: calc(var(--hsb-sheet-height-cap) * 100vh); overflow: hidden; }
 .sheet__head { display: flex; align-items: center; gap: var(--spacing-12); }
-.doc { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: var(--radius-card-inner); background: var(--color-neutral-0); }
-.doc__loading { position: absolute; inset: 0; display: grid; place-items: center; }
-.doc__frame { position: relative; display: block; width: 100%; height: 100%; border: 0; }
 /* ---- Page status (spec §44): shimmer (9.4b) and load error ---- */
 .skeleton { display: flex; flex-direction: column; gap: var(--spacing-section); }
 .skeleton__card { gap: var(--spacing-12); }

@@ -8,7 +8,7 @@
 //   fetchOrder(ref)    -> one reward order, for Redemption history (spec §52)
 //
 // `page` is 'dashboard' | 'trading-task' | 'point-balance' | 'redemptions' | 'store' (the Reward Store and its reward
-// page, spec §59). The shapes are documented field by field in
+// page, spec §59) | 'newbie' (Newbie Task, its own API: newbieFromApi below). The shapes are documented field by field in
 // DATA.md.
 //
 // Two sources:
@@ -18,7 +18,7 @@
 // TO CONNECT THE REAL API: make `USE_API` true and replace the body of `request()` with the real call. Everything
 // else in this file, in the adapter and in the pages stays as it is.
 
-import { joinRequirementFrom, toAccounts, toActivity, toBalance, toDashboardPage, toOrder, toOrdersPage, toPointBalancePage, toProgram, toRewards, toStrategicRewards, toTiers, toTradingTaskPage } from './api-adapter.js';
+import { joinRequirementFrom, toNewbie, toAccounts, toActivity, toBalance, toDashboardPage, toOrder, toOrdersPage, toPointBalancePage, toProgram, toRewards, toStrategicRewards, toTiers, toTradingTaskPage } from './api-adapter.js';
 
 const USE_API = new URLSearchParams(location.search).get('source') === 'api';
 // API: Plan B (spec §61): true while the in-webview Reward Store stands in for Tada. Not sent by the loyalty API: a
@@ -30,6 +30,15 @@ const REWARD_STORE = false;
 const CATALOG_STRATEGIC = false;
 const previewCatalog = (new URLSearchParams(location.search).get('state') || '').split(',').some((s) => /^catalog(-|$)/.test(s.trim()));
 export const STRATEGIC_HOME = CATALOG_STRATEGIC || previewCatalog;
+// API: Missions (the Newbie tasks, spec §96, §97): true = Home's shortcuts island, Earn's tabs, the trading terminal art
+// on Earn and the Missions page; false = none of them, the app as before: no newbieTask call, `common.missions` false,
+// the Missions page sends the user to Home. Off until HSB turns it on (build setting).
+// PREVIEW ONLY: a state naming missions (`missions`, `no-missions`) or the Missions page itself turns it on here.
+const MISSIONS = false;
+const previewMissions = (new URLSearchParams(location.search).get('state') || '').split(',').some((s) => /(^|-)missions$/.test(s.trim()))
+  || /\/newbie\.html$/.test(location.pathname);
+export const MISSIONS_ON = MISSIONS || previewMissions;
+export const PREVIEW_MISSIONS = !MISSIONS && previewMissions; // PREVIEW ONLY: links keep it on (shared/app.js)
 
 const getJSON = (path) =>
   fetch(path).then((res) => {
@@ -98,8 +107,13 @@ const GUEST = USE_API && new URLSearchParams(location.search).get('guest') === '
 const TASK_ENDPOINT = GUEST ? 'guest/tradingTask/get' : 'tradingTask/get';
 const taskGet = () => result(TASK_ENDPOINT);
 
+// API: whether the user has missions (Earn's Missions tab, Home's Missions shortcut): newbieTask/get (guest/… signed
+// out) answers newbieTask true. A failed call hides the entry points; the Missions page shows its own error.
+const missionsFromApi = () => newbieFromApi().then((answer) => answer.newbieTask === true, () => false);
+
 async function commonFromApi() {
   const activity = activityList(); // asked for at once, alongside the other calls
+  const missions = MISSIONS_ON ? missionsFromApi() : false; // switch off: not asked
   if (GUEST) {
     const [taskAnswer, ui] = await Promise.all([request(TASK_ENDPOINT), uiOnly()]);
     const task = taskAnswer.result;
@@ -114,6 +128,7 @@ async function commonFromApi() {
       tiers: [],
       activity: await activity, // the recent activity API needs no token (spec §53)
       tour: ui.tour,
+      missions: await missions,
     };
   }
   const [taskAnswer, summary, user, ui] = await Promise.all([request('tradingTask/get'), result('coin/summary'), signin(), uiOnly()]);
@@ -129,6 +144,7 @@ async function commonFromApi() {
     tiers: toTiers(task),
     activity: await activity,
     tour: ui.tour,
+    missions: await missions,
   };
 }
 
@@ -187,8 +203,19 @@ export async function fetchHomeCatalog(previous) {
   const end = new Date(Date.parse(common.now) + 2 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');
   return page.default.catalog.map((item) => (item.section === 'p1' ? { ...item, discountExpiration: end } : item));
 }
+// API: Newbie Task (Story 9 of the Newbie spec). Signed in: POST /app/point/newbieTask/get { clientId, timestamp } with
+// the app token, as every loyalty call. Signed out (no token): POST /app/point/guest/newbieTask/get { clientGroup,
+// timestamp }, x-auth-key only. clientGroup is required; these pages serve HSB only, so it is always "direct_client"
+// (MiTrade builds its own page; the same group as the guests' catalog). UAT only: `currentTime` (Unix seconds) pretends the current time. Both answer the
+// same shape, read by toNewbie. A failed call (success false) is the page's error view; `newbieTask` false is not an
+// error: the page shows its "not available" message.
+// Here: mock/api/newbieTask-get.json, or guest-newbieTask-get.json.
+const newbieFromApi = () => (GUEST
+  ? result('guest/newbieTask/get', { clientGroup: GUEST_CLIENT_GROUP })
+  : result('newbieTask/get')).then(toNewbie);
 
 async function pageFromApi(page) {
+  if (page === 'newbie') return newbieFromApi(); // its own API: no trading task, no catalog
   if (GUEST && page === 'point-balance') return toPointBalancePage(null, null, null, null); // nothing to ask for
   if (GUEST && page === 'redemptions') return { orders: [], total: 0 }; // guests never reach it
   if (page === 'store') return { rewards: await rewardsList() }; // the Reward Store and its reward page (spec §59)
@@ -213,7 +240,7 @@ async function pageFromApi(page) {
   return toPointBalancePage(available, expired, ledger, task);
 }
 
-export const fetchCommon = () => (USE_API ? commonFromApi() : getJSON('../mock/common.json'));
+export const fetchCommon = () => (USE_API ? commonFromApi() : getJSON('../mock/common.json').then((common) => (MISSIONS_ON ? common : { ...common, missions: false })));
 
 export const fetchPage = (page) => (USE_API ? pageFromApi(page) : getJSON(`../mock/${page}.json`).then((file) => file.default));
 

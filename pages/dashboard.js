@@ -5,9 +5,9 @@ import { mountNav } from '../shared/nav.js';
 import { mountTour } from '../shared/tour.js';
 import { createActivityFeed } from '../shared/activity-feed.js';
 import { initTracking, priceRange, shortRange, timeLeftRange, trackView } from '../shared/tracking.js';
-import { appHeader, balanceBlock, coin, mountJoinSheet, tierCard, mountStoreLinks, redeemAttrs, showStatus, tourButton } from '../shared/components.js';
+import { appHeader, balanceBlock, coin, earnFile, mountJoinSheet, tierCard, mountStoreLinks, redeemAttrs, showStatus, tourButton } from '../shared/components.js';
 import { refit } from '../shared/fit.js';
-import { STRATEGIC_HOME, fetchHomeCatalog, previewClockShift } from '../shared/data-source.js';
+import { MISSIONS_ON, STRATEGIC_HOME, fetchHomeCatalog, previewClockShift } from '../shared/data-source.js';
 import { TIERS, rememberAccount, tierIndex, topAccount } from '../shared/tiers.js';
 
 const { common, page, ui } = await load('dashboard');
@@ -70,18 +70,41 @@ const rewardCard = (item, position) => `
     ${PRICE_TAX_NOTE ? `<span class="reward-card__tax">${ui.t('rewards.taxNote')}</span>` : ''}
   </button>`;
 
-// The "earn coins" card: opens Earn. A brand card (TOKENS 4.4), so it stands out among the rewards. Hidden without a
+// The "earn coins" card: opens Earn, on the tab the bottom bar's Earn would open (earnFile). A brand card (TOKENS
+// 4.4), so it stands out among the rewards. Hidden without a
 // trading task or once the programme has ended.
 const earnCard = () => {
   const max = common.program.rateRange?.max;
   return `
-  <a class="card card--solid card--brand reward-card reward-card--earn" href="${ui.href('trading-task.html')}" data-track="loyalty_card_click" data-track-target="earn">
+  <a class="card card--solid card--brand reward-card reward-card--earn" href="${ui.href(earnFile(common))}" data-track="loyalty_card_click" data-track-target="earn">
     <span class="reward-card__art"><img src="../assets/images/home/coin-cup.webp" alt=""><span class="earn-plus" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
     <span class="reward-card__name">${ui.t('rewards.earn.title')}</span>
     <span class="t-caption reward-card__note num">${max ? ui.t('rewards.earn.body', { max: ui.num(max) }) : ui.t('rewards.earn.bodyNoRate')}</span>
     <span class="btn btn--sm btn--onbrand btn--block reward-card__cta">${ui.t('rewards.earn.button')}</span>
   </a>`;
 };
+
+// Shortcuts island above the rewards (27 Nov): Trade to Earn (Earn) and Missions, each its own small card straight on
+// the page (no card around them), with a picture and its name. Trade to
+// Earn shows with a trading task, Missions while the user has missions (`common.missions`); no island without either.
+// Only with the Missions switch on (data-source MISSIONS, spec §97): off, Home is as before.
+function earnLinks() {
+  if (!MISSIONS_ON) return '';
+  const links = [
+    hasTask && ['trade', 'trading-task.html', 'earn/trade-kv-icon.webp', 'earn.tab.trade'],
+    common.missions && ['missions', 'newbie.html', 'newbie/vault.webp', 'earn.tab.missions'],
+  ].filter(Boolean);
+  if (!links.length) return '';
+  return `
+    <nav class="earn-links" aria-label="${ui.t('nav.earn')}">
+      ${links.map(([target, file, art, key]) => `
+      <a class="card earn-link" href="${ui.href(file)}" data-track="loyalty_card_click" data-track-target="${target}">
+        <img class="earn-link__art" src="../assets/images/${art}" alt="">
+        <span class="t-row">${ui.t(key)}</span>
+        ${ui.icon('right', 'icon--sm earn-link__go')}
+      </a>`).join('')}
+    </nav>`;
+}
 
 // Last card under the grid: the rest of the catalogue is in Tada (intent `redeem`, the store). Gated like every Redeem.
 // The line names the user's balance when there is one, as a reason to go and look. Without a grid above it, its title
@@ -473,6 +496,7 @@ if (showStatus(ui, common, app, header, 'page', homeSkeleton)) {
     ${tierCard(ui, common)}
     ${checkInCard()}
     ${feed.html()}
+    ${earnLinks()}
     ${STRATEGIC_HOME ? `<div class="home-catalog">${catalogHtml()}</div>` : rewards.length ? `
     <div class="rewards-head">
       <h2 class="section-title">${ui.t('rewards.title')}</h2>

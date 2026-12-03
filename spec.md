@@ -1169,3 +1169,44 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
 - This label must be live on PRD before the Newbie tasks are turned on; otherwise the raw word "newbie" shows.
 - Newbie never takes coins back: there is no clawback row type to handle.
 - Preview: `?state=newbie-coins` on Coins.
+
+## 95. Terms & Conditions opens in the app's own webview (the user, 27 Nov 2026; idea package, merged 3 Dec 2026)
+
+- Overrides the bottom sheet of §40 and §48. `Terms & Conditions` (Earn, under How it works; Missions, under the
+  rules) opens the document at `program.termsUrl` in the app's own in-app webview, as an e-voucher's link does (intent
+  `terms` with the address). This is how the app already works (the developer's build); the page has no sheet, no
+  frame and no PDF viewer for it.
+- Event unchanged: `loyalty_terms_open`, now on Missions too. `termsUrl` null or missing still hides the button.
+
+## 96. Missions and Earn's tabs (the user, 27 Nov 2026; idea package, merged 3 Dec 2026)
+
+- **Missions page** (Newbie spec, Story 9; approved as a whole on 27 Nov): the vault banner (what the missions are
+  worth; all done: what was unlocked; ended: that they are over; guests see the running text), one card per task (3D
+  art, name, received / use-by lines when done, a neutral reward box on the right with the coins over the button or
+  the status), a finger on the next task to do (never sign-up), how long the coins last and `Terms & Conditions`
+  (§95). No campaign dates or days left.
+- **Earn's tabs:** `Trade to Earn | Missions` is the header of Earn and of Missions while the user has missions
+  (`common.missions`, from newbieTask/get); without missions Earn keeps its title.
+- **First deposit decides the landing tab:** no first deposit yet (`program.joinRequirement` not none, guests too):
+  HOT on Missions, and Earn opens on Missions; after it: HOT on Trade to Earn, and Earn opens on it.
+  The HOT label shows only while its tab is not the one open (the user, 27 Nov).
+- **One rule for "go to Earn":** the bottom bar's Earn, Home's `Earn more coins` card and the reward page's
+  `Earn more` all land where that rule says (shared/components.js `earnFile`). Links to one tab on purpose (Home's
+  shortcuts, the tabs, the tier label) name their page.
+- **Home:** a shortcuts island above `Redeem coins for rewards`: `Trade to Earn` (the trading terminal art) and
+  `Missions` (the vault), small cards straight on the page; each shows only when its page applies.
+- **Earn hero:** the trading terminal art replaces the cup; the HOT badge beside it is gone.
+
+## 97. Missions behind a switch, no coins taken back (Nemo, through the Newbie Task session, 3 Dec 2026, new package)
+
+- The idea package (§95, §96; tag `idea-missions-1`) is merged into the main line. Missions ships **behind a switch**
+  (data-source `MISSIONS`, a build setting), **off by default**. Off: no newbieTask call, no shortcuts island on Home,
+  no tabs on Earn, the cup and its HOT badge on Earn's hero as before, the bottom bar's Earn opens Trade to Earn, and
+  a direct link to the Missions page goes to Home. On: everything in §96.
+- Newbie never takes coins back: the status `clawed_back` and its "Taken back" line are gone. Statuses: todo,
+  processing, done, not_eligible, expired. Review case L3 is now sign-up done, KYC not eligible, first deposit to do
+  (state `kyc-not-eligible`).
+- Home's shortcuts island on the current Home (tier card, activity feed, Limited Sales): between the activity feed and
+  the rewards, the place §96 gave it ("above the rewards"). To be confirmed by Nemo.
+- Preview: `?state=missions` turns the switch on (Home, Earn); the Missions page always previews with it on; links keep
+  it on.

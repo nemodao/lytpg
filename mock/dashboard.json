@@ -167,6 +167,17 @@
         "catalog-guest": "Guest (clientGroup direct_client): the four cheapest gifts as deals, no about-N-lots line, Earn N more is the full price.",
         "catalog-more-even": "Nine rewards under More rewards: with the earn coins card, five full rows; none hidden."
       }
+    },
+    {
+      "title": "Missions",
+      "states": [
+        "missions",
+        "no-missions"
+      ],
+      "descriptions": {
+        "no-missions": "Switch on, newbieTask false: no Missions shortcut in the island (Trade to Earn alone).",
+        "missions": "Missions switch on (PREVIEW ONLY; data-source MISSIONS, off by default): the shortcuts island (Trade to Earn, Missions) between the activity feed and the rewards."
+      }
     }
   ],
   "default": {
@@ -1900,6 +1911,12 @@
           }
         ]
       }
-    }
+    },
+    "no-missions": {
+      "common": {
+        "missions": false
+      }
+    },
+    "missions": {}
   }
 }

@@ -11,6 +11,7 @@
 // TOKENS 9.1), then the page changes. No glass lens (removed 2 Dec 2026, the user: only the pill moves).
 // API: the Exit button and other buttons that leave these pages carry data-intent; the host app attaches the real
 // deeplinks (table in spec.md §30 and HANDOFF.md). No handler is wired here.
+import { earnFile } from './components.js';
 import { tok, tokMs } from './tokens.js';
 import { mountPullRefresh } from './pull-refresh.js';
 
@@ -39,7 +40,9 @@ function closeSheen() {
 
 export function mountNav(ui, common, active) {
   mountPullRefresh(); // pull to refresh on the three pages with the bottom bar (spec §90)
-  const tabs = TABS.filter((item) => !(item.needsTask && common.program.tradingTask === false));
+  // Earn stays while there are missions, even without a trading task; it opens on Missions or Trade to Earn (earnFile).
+  const tabs = TABS.filter((item) => !(item.needsTask && common.program.tradingTask === false && !common.missions));
+  const fileOf = (item) => (item.id === 'earn' ? earnFile(common) : item.file);
   // A tab's artwork, selected (`on`) or not.
   const artwork = (item, on) => `
       <span class="nav__art ${item.flash && !on ? 'nav__art--flash' : ''}">
@@ -47,7 +50,7 @@ export function mountNav(ui, common, active) {
         ${item.hot && !on ? hot : ''}
       </span>`;
   const tab = (item) => `
-    <a class="nav__tab" href="${ui.href(item.file)}" ${item.id === active ? 'aria-current="page"' : ''} data-track="loyalty_nav_click" data-track-target="${item.id === 'points' ? 'coins' : item.id}">
+    <a class="nav__tab" href="${ui.href(fileOf(item))}" ${item.id === active ? 'aria-current="page"' : ''} data-track="loyalty_nav_click" data-track-target="${item.id === 'points' ? 'coins' : item.id}">
       ${artwork(item, item.id === active)}
       <span>${ui.t(item.label)}</span>
     </a>`;

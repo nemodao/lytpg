@@ -51,6 +51,8 @@ File: `mock/dashboard.json` · page: `pages/dashboard.html`
 | Home catalog P1/P2/P3 (catalog_strategic; any catalog state turns it on, PREVIEW ONLY) | `catalog-empty` ("Catalog: empty") | No rewards (empty pool or group without a programme): no rewards sections; the Explore card stays. | `common.balance.available = 800`<br>`page.catalog = []` |
 | Home catalog P1/P2/P3 (catalog_strategic; any catalog state turns it on, PREVIEW ONLY) | `catalog-error` ("Catalog: failed") | catalog_strategic failed: the rewards section shows an error with Try again; the rest of Home stays. | `common.balance.available = 800`<br>`page.catalog = null` |
 | Home catalog P1/P2/P3 (catalog_strategic; any catalog state turns it on, PREVIEW ONLY) | `catalog-guest` ("Catalog: guest") | Guest (clientGroup direct_client): the four cheapest gifts as deals, no about-N-lots line, Earn N more is the full price. | `common.guest = true`<br>`common.balance.available = 0`<br>`common.accounts = []`<br>`common.selectedAccountId = null`<br>`common.program.joinRequirement = "signup"`<br>`page.catalog = [10 items]` |
+| Missions | `missions` | Missions switch on (PREVIEW ONLY; data-source MISSIONS, off by default): the shortcuts island (Trade to Earn, Missions) between the activity feed and the rewards. | ` = {}` |
+| Missions | `no-missions` | Switch on, newbieTask false: no Missions shortcut in the island (Trade to Earn alone). | `common.missions = false` |
 
 ## Daily Trading (Earn tab)
 
@@ -81,6 +83,8 @@ File: `mock/trading-task.json` · page: `pages/trading-task.html`
 | Account tier | `tier-reached-far` ("Tier: deposit reached, tiers skipped") | Selected account is still Micro (Direct\Mini400) but has $50,000 deposited, past every threshold up to Platinum: the row and the sheet point to Platinum (“$50,000 of $5,000 deposited”, the upgrade is on its way), not to Standard (spec §76). | `common.accounts = [4 items]`<br>`page.previewAccountId = "50000234"` |
 | Account tier | `tier-unknown` ("Tier: unknown group") | Selected account's MT5 group is not one of the four tiers (1F\Direct\Mini10, matched exactly): no tier label and no upgrade row. | `common.accounts = [4 items]`<br>`page.previewAccountId = "50000234"` |
 | Redemption mode | `plan-b` ("Plan B: Reward Store") · shared | Plan B (spec §59, §61): Redeem opens the in-webview Reward Store and a reward card opens that reward's page, for everyone; the recent activity shows coin entries only. Off: Redeem goes to Tada (users who need KYC or a deposit get the How to start sheet). | `common.rewardStore = true` |
+| Missions | `missions` | Missions switch on (PREVIEW ONLY; data-source MISSIONS, off by default): Earn's tabs (Trade to Earn \| Missions) as the header, the trading terminal art in place of the cup. | ` = {}` |
+| Missions | `no-missions` | Switch on, newbieTask false: no Missions tab: Earn without the tab bar, the trading terminal art stays. | `common.missions = false` |
 
 ## Coin Balance (Coins tab)
 
@@ -130,3 +134,24 @@ File: `mock/store.json` · page: `pages/store.html`
 | Catalog | `no-travel` | No reward in Tour & Travel: that section of Home Store is hidden; the Categories tab's Tour & Travel chip shows only the “more coming soon” card. | `page.rewards = [41 items]` |
 | Catalog | `few-rewards` | Only 6 rewards in the catalog: Home Store fills F&B and Travel first, then Popular gets what is left. | `page.rewards = [6 items]` |
 | Redemption mode | `plan-b` ("Plan B: Reward Store") · shared | Plan B (spec §59, §61): Redeem opens the in-webview Reward Store and a reward card opens that reward's page, for everyone; the recent activity shows coin entries only. Off: Redeem goes to Tada (users who need KYC or a deposit get the How to start sheet). | `common.rewardStore = true` |
+
+## Newbie tasks (own route for now, entry point not decided)
+
+File: `mock/newbie.json` · page: `pages/newbie.html`
+
+| Group | State | What it shows | Data it changes |
+|---|---|---|---|
+| Page | `loading` | P1. Waiting for the answer: the header and three grey placeholder cards. | `common.view = "loading"` |
+| Page | `error` | P2. The call failed (success false or no network): the shared error view with “Try again”. | `common.view = "error"` |
+| Page | `not-available` | P3. newbieTask = false: nothing to show (no task for the client group, not started, more than 7 days after the end, or blacklisted). Opened directly, the page says the campaign is not available and offers Back to Home; the entry points are hidden. | `page.newbieTask = false` |
+| Signed in, campaign running | `all-done` | L2. All three tasks done. | `page.earnedPoints = 10000`<br>`page.tasks = [3 items]` |
+| Signed in, campaign running | `kyc-not-eligible` | L3. Sign-up done, KYC not eligible (dimmed), first deposit to do: the finger is on Deposit. | `page.earnedPoints = 3000`<br>`page.tasks = [3 items]` |
+| Signed in, campaign running | `not-eligible` | L4. KYC and first deposit not eligible: dimmed cards with “Not eligible”. | `page.earnedPoints = 3000`<br>`page.tasks = [3 items]` |
+| Signed in, campaign running | `two-tasks` | L5. Only two tasks sent (sign-up is not in tasks): only two cards. | `page.totalPoints = 7000`<br>`page.earnedPoints = 3000`<br>`page.tasks = [2 items]` |
+| Signed in, campaign running | `no-terms` | L6. termsUrl null: no Terms & Conditions button. | `page.program.termsUrl = null` |
+| Signed in, campaign running | `big-numbers` | N1. Large coin amounts with separators; sign-up received at 01:30 GMT+7 (18:30 UTC the day before). | `page.totalPoints = 100000`<br>`page.earnedPoints = 30000`<br>`page.tasks = [3 items]` |
+| Campaign ended | `ended` | E1. program.ended (within 7 days of the end): tasks not done are expired (dimmed), done ones stay. | `page.now = "2027-07-03T03:00:00Z"`<br>`page.program.ended = true`<br>`page.tasks = [3 items]` |
+| Signed out (guest API) | `guest` · shared | G1. Three tasks to do: Sign up on the sign-up card, Log in on the others. | `common.guest = true`<br>`common.program.joinRequirement = "signup"`<br>`page.earnedPoints = 0`<br>`page.tasks = [3 items]` |
+| Signed out (guest API) | `guest-ended` | G2. Signed out after the end: every card expired, no buttons. | `common.guest = true`<br>`common.program.joinRequirement = "signup"`<br>`page.now = "2027-07-03T03:00:00Z"`<br>`page.program.ended = true`<br>`page.earnedPoints = 0`<br>`page.tasks = [3 items]` |
+| First deposit (Earn opens on Missions, HOT on Missions) | `needs-kyc` · shared | KYC not done yet: no first deposit, so Earn opens on Missions and Missions carries HOT. | `common.program.joinRequirement = "kyc"` |
+| First deposit (Earn opens on Missions, HOT on Missions) | `needs-deposit` · shared | Verified, no first deposit yet: Earn opens on Missions and Missions carries HOT. | `common.program.joinRequirement = "deposit"` |

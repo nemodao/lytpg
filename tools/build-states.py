@@ -17,6 +17,7 @@ PAGES = [
     ('point-balance', 'Coin Balance (Coins tab)'),
     ('redemptions', 'Redemption history (from Coins)'),
     ('store', 'Reward Store and its reward page (from Redeem)'),
+    ('newbie', 'Newbie tasks (own route for now, entry point not decided)'),
 ]
 
 

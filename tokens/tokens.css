@@ -282,6 +282,9 @@
   --font-role-figure: 400 30px/36px "Stolzl", sans-serif;
   --letter-spacing-role-figure: -0.01em;
   --size-avatar-lg: 76px;
+  --size-banner-art: 46%;
+  --size-banner-min: 132px;
+  --size-banner-text-inset: 50%;
   --size-frame: 375px;
   --size-reward-width: 240px;
   --size-skeleton-price: 69px;

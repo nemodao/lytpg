@@ -1,0 +1,49 @@
+/* Newbie tasks (Newbie spec, Story 9). Shared parts (card, list rows, badges, buttons, skeleton) come from
+   shared/components.css; only the page's own pieces are here. */
+
+
+/* The vault banner: Home's Earn card charcoal (the same in both themes), words on the left, the vault on the right
+   rising a little above the card's top edge (hence the room above). */
+.nb-hero { position: relative; display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-6); min-height: var(--size-banner-min); margin-top: var(--spacing-24); padding: var(--spacing-16); padding-right: var(--size-banner-text-inset); border-radius: var(--radius-card); background: var(--earn-card); }
+.nb-hero__title { margin: 0; font: var(--font-title-m); color: var(--earn-card-text); text-wrap: balance; }
+.nb-hero__amount { color: var(--hsb-color-accent); }
+.nb-hero__body { margin: 0; font: var(--font-small-regular); color: var(--earn-card-text-soft); }
+.nb-hero__art { position: absolute; right: var(--spacing-4); bottom: var(--spacing-8); width: var(--size-banner-art); height: auto; pointer-events: none; }
+.nb-hero-skeleton { min-height: var(--size-banner-min); margin-top: var(--spacing-24); justify-content: center; }
+
+/* The task cards sit closer together than the page's sections: they read as one group. */
+.nb-tasks { display: flex; flex-direction: column; gap: var(--spacing-12); }
+/* One task per card: picture, name and lines, reward box. */
+.nb-task { flex-direction: row; align-items: center; gap: var(--spacing-12); }
+.nb-task__art { flex: none; width: var(--size-avatar); height: var(--size-avatar); object-fit: contain; }
+.nb-task__text { min-width: 0; }
+/* The reward box: a card inside the card, a neutral shade off the card's own surface (not brand). Same width on
+   every task so the boxes line up. */
+.nb-reward { flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-8); width: calc(var(--size-control-lg) * 2 + var(--spacing-8)); padding: var(--spacing-10) var(--spacing-8); border-radius: var(--radius-box); background: var(--ui-surface-soft); text-align: center; }
+.nb-reward .btn { align-self: stretch; }
+/* A coin amount: the coin, then the number. */
+.nb-coins { display: inline-flex; align-items: center; gap: var(--spacing-4); font: var(--font-role-label-em); color: var(--ui-text-primary); }
+/* The status under the coins: an icon and a word, in the status's colour. */
+.nb-status { display: inline-flex; align-items: flex-start; justify-content: center; gap: var(--spacing-4); font: var(--font-role-meta-em); }
+.nb-status .icon { flex: none; margin-top: calc(var(--spacing-2) / 2); }
+.nb-status--green { color: var(--ui-text-green); }
+.nb-status--green .icon { stroke-width: 2.6; }
+.nb-status--brand { color: var(--ui-text-brand); }
+.nb-status--red { color: var(--ui-text-red); }
+.nb-status--muted { color: var(--ui-text-tertiary); }
+/* The next thing to do: its card sits above the cards after it, so the finger under its button is not covered. */
+.nb-task--next { z-index: 1; }
+.nb-nudge { display: flex; align-self: stretch; }
+.nb-nudge .btn { flex: 1; }
+/* A smaller finger than Earn's, its tip just over the button's lower edge: the card under it keeps its own button clear. */
+.nb-nudge .join__finger { width: var(--size-control-sm); left: calc(50% - var(--size-control-sm) * 0.9); top: calc(100% - var(--spacing-6)); }
+/* Not eligible or expired: nothing left to do, so the task steps back. */
+.nb-task--dim .nb-task__art, .nb-task--dim .nb-coins { opacity: 0.45; }
+.nb-task--dim .t-row, .nb-task--dim .t-caption { color: var(--ui-text-tertiary); }
+
+
+/* Not available: the message and the way back. */
+.nb-off { align-items: center; text-align: center; padding-block: var(--spacing-24); }
+.nb-off__icon { display: grid; place-items: center; width: var(--size-control-lg); height: var(--size-control-lg); border-radius: var(--radius-pill); background: var(--ui-surface-soft); color: var(--ui-icon-secondary); }
+
+.nb-skeleton-row { display: flex; align-items: center; gap: var(--spacing-12); padding-block: var(--spacing-8); }
