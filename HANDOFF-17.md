@@ -37,8 +37,9 @@ In tracking, the deals of the "Limited Sales" card are **discount items**, so th
 ## 3. Event parameters and GA4
 
 - `PARAMS` in `shared/tracking.js` gains `tap`, `discount_pct`, `affordable_count`, `time_left` (each push clears them).
-- GTM: add the four Data Layer Variables to the GA4 tag. GA4: register them as event-scoped custom dimensions before
-  this goes live (`TRACKING.md`, "Setting up GTM and GA4", step 4).
+- GTM and GA4 are set up by the product side, not in the code: nothing to do there for developers. (For the record:
+  the four Data Layer Variables on the GA4 tag and four event-scoped custom dimensions, `TRACKING.md`, "Setting up GTM
+  and GA4", step 4.)
 
 ## In your build
 
