@@ -211,6 +211,8 @@ const SALE_ARC = 'M0 32 Q200 -32 400 32';
 // sprite can arrive after the first fit, and the drawing measured without it came out a pixel off now and then.
 const BOLT_PATH = 'M13.5 2 4.5 13.5h6L9 22l10.5-12.5h-6.5z';
 const SALE_MAX_SCALE = 1.5;
+// The title spans this share of the head's width, a little short of the full width (the user, 3 Dec 2026: too big).
+const SALE_WIDTH_SHARE = 0.85;
 const saleWord = (title) => {
   const word = ui.esc(boltSplit(title.toLocaleUpperCase()));
   const onArc = (cls, extra = '') => `<text class="${cls}"${extra}><textPath href="#sale-arc" startOffset="50%" text-anchor="middle">${word}</textPath></text>`;
@@ -264,10 +266,10 @@ function fitSaleWord() {
   const y = box.y - pad;
   const w = box.width + pad * 2;
   const h = box.height + pad * 2 + drop;
-  // Scaled to the sale card's width (the user): the drawing fills the head's width, but never grows past half again the
-  // letters' size (a short title, like the four Chinese characters, would turn huge).
+  // Scaled to the sale card's width (the user): the drawing spans SALE_WIDTH_SHARE of the head's width, but never grows
+  // past half again the letters' size (a short title, like the four Chinese characters, would turn huge).
   const head = svg.closest('.sale__head');
-  const scale = Math.min(head.clientWidth / w, SALE_MAX_SCALE);
+  const scale = Math.min((head.clientWidth * SALE_WIDTH_SHARE) / w, SALE_MAX_SCALE);
   svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
   svg.setAttribute('width', w * scale);
   svg.setAttribute('height', h * scale);

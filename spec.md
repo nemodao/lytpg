@@ -1142,5 +1142,7 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
   bolt's outline and the countdown's text are a burnt orange (the HOT orange darkened); the countdown's dot is orange;
   the % off tag runs orange to the deeper orange; the deals' progress fill runs amber to the deeper orange. The yellow
   letters, the white countdown pill and the deal cards stay as they are. The HOT label on the bottom bar is unchanged.
+- The title "LIMITED SALES" is a little smaller: it spans 85% of the card's width instead of all of it (it still never
+  grows past half again the letters' size).
 - No Premium theme: Loyalty has light and dark only, on the brand colours. The app's `isPremium` is not read,
   `data-premium` is never set, and the gold versions (bottom bar's selected tab, gold brand tokens) are gone.
