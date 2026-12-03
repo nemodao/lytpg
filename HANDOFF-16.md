@@ -47,11 +47,12 @@ Loyalty has light and dark only, on the brand colours. Undo the Premium wiring o
 ## In your build
 
 Applied in your code on branch `handoff-16` from `uat` 184795a (handoff 15 part D), package `hsb-loyalty-handoff-16`:
-`78f5df5` (§1: `features/Dashboard/components/CatalogSection/CatalogSection.module.css`, `SALE_WIDTH_SHARE` in
-`features/Dashboard/utils/catalog.ts`, used by `SaleCard.tsx`), `411a2f7` (§2: `isPremium` dropped from
+`1f974a1` (§1: `features/Dashboard/components/CatalogSection/CatalogSection.module.css`, `SALE_WIDTH_SHARE` in
+`features/Dashboard/utils/catalog.ts`, used by `SaleCard.tsx`), `4f4ba24` (§2: `isPremium` dropped from
 `core/webview/config.ts`, `app/webview-bridge.tsx`, `?premium=1` dropped from `core/preview`, `BottomNav` without
 gold art, `public/images/nav/*-on-gold.png` removed, `usePullRefresh` without `premium`, parity light and dark only),
-then the docs map and the handoff sync (`styles/tokens.css` without `[data-premium]`).
+`fcd9c2e` (docs map), `6237c6e` (handoff sync, `styles/tokens.css` without `[data-premium]`). Checked: typecheck,
+eslint, stylelint, tokens:check, 1273 unit tests, 104 e2e, parity 275/275 (283 less the 8 Premium cases).
 
 ## Checks
 
