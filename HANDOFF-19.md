@@ -62,6 +62,18 @@ Missions too. `TRACKING.md`; `tools/check-tracking.mjs` has scenarios for each.
 - Copy: `earn.tab.*`, `nb.*` (en, id, zh).
 - Tokens: `size-banner-art`, `size-banner-min`, `size-banner-text-inset`.
 
+## In your build
+
+Applied in your code on branch `handoff-19` from `handoff-18` (package `hsb-loyalty-handoff-19`, on top of
+`hsb-loyalty-handoff-18`): `6b65ab7` (handoff sync: copy, mocks with `newbie`, tokens, images `earn/trade-kv*` and
+`newbie/*`; `scripts/mocks-split.mjs` splits `newbie`), `7088e6b` (the switch `NEXT_PUBLIC_MISSIONS` in
+`config/env.ts`, off, and `.env.example`; `core/data-source/missions.ts`; `apiNewbie` and `toNewbie`; `common.missions`;
+`core/missions` `earnFile`; `EarnTabs` and `AppHeader` `tabs`; Home's `EarnLinks`; Earn's header and hero art;
+`/missions` with `features/Missions`; the bottom bar; unit tests, parity cases for Missions, Home and Earn, and the
+tracking scenarios), `76b36a7` (docs map). Checked: typecheck, eslint, stylelint, 1354 unit tests, 113 e2e (tracking
+scenarios included), parity 326/326. `.env.uat` is unchanged: the switch stays off on UAT until the product side turns
+it on (`NEXT_PUBLIC_MISSIONS=true`, then a new build).
+
 ## Checks
 
 - `python3 tools/check-copy.py`, `node mock/api/check.mjs`, `sh tools/check-tokens.sh`, `node tools/check-tracking.mjs`.

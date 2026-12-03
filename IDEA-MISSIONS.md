@@ -1,5 +1,8 @@
 # Idea package: Missions (not launched)
 
+**Merged on 3 Dec 2026 into handoff 19** (spec §95, §96, §97), behind the `MISSIONS` switch, off by default;
+`clawed_back` removed. This file stays as the record of the idea.
+
 Frozen on 27 Nov 2026 as tag `idea-missions-1` (branch `newbie/page`). The user calls this package **the idea**: it is
 approved in design but **not launched**. Work after this point goes into a new package built on the launched line
 (handoff 14, `ce64431`). That new package may ship first; this idea is merged in later.
