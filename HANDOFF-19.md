@@ -1,7 +1,7 @@
 # Handoff 19 — Missions (Newbie tasks), behind a switch that is off
 
 **Who this is for:** developers (and their AI assistants) who have applied handoff 18. Everything not named here is
-unchanged. Spec §95, §96, §97, §98.
+unchanged. Spec §95, §96, §97, §98, §99.
 
 Exact line changes are in `CHANGES-since-handoff-18.diff` in the package.
 
@@ -81,6 +81,12 @@ Missions too. `TRACKING.md`; `tools/check-tracking.mjs` has scenarios for each.
 - Tracking: `loyalty_trade_click` `source=missions` (`TRACKING.md`, new scenario in `tools/check-tracking.mjs`).
 - Mocks: five tasks in the default and most states; new states `just-signed-up` and `no-trade-tasks`;
   `mock/api/newbieTask-get.json` and `guest-newbieTask-get.json` with the five events.
+
+## 7. Which card a Missions click came from (spec §99, added 14 Dec 2026)
+
+Every Missions card button carries `data-track-task="<event>"` (`pages/newbie.js`), so its click event has `task`:
+`signup`, `first_trade_demo`, `kyc`, `ftd` or `first_trade_real`. `PARAMS` in `shared/tracking.js` gains `task`.
+`TRACKING.md` and the scenarios of `tools/check-tracking.mjs` updated. GTM is set up on the product side.
 
 ## In your build
 

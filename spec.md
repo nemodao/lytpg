@@ -1230,3 +1230,10 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
   totalPoint and earnedPoint are not read: they count tasks this version does not know too.
 - Art: one 3D picture per event as for the others (Animation session, 14 Dec 2026): the demo trade a trading screen on
   a stand with a graduation cap, the real trade a coin with $ and candles.
+
+## 99. Missions clicks say which card (the user, 14 Dec 2026)
+
+- Every button of a Missions card (`loyalty_trade_click`, `loyalty_kyc_click`, `loyalty_deposit_click`,
+  `loyalty_signup_click`, `loyalty_login_click` with `source=missions`) carries `task`: the card's event (`signup`,
+  `first_trade_demo`, `kyc`, `ftd`, `first_trade_real`). So `Verify` on the KYC card and on the first real trade
+  (§98) can be told apart. One new Data Layer Variable on the product side (GTM is set up there).

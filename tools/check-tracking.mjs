@@ -155,17 +155,17 @@ await run('home: Missions shortcut', 'dashboard.html?state=missions', ['stay', '
 await run('earn: Missions tab', 'trading-task.html?state=missions', ['stay', '.earn-tabs [data-track-tab="missions"]'], [['loyalty_tab_click', { tab: 'missions', page: 'earn' }]]);
 await run('missions: page, deposit, terms, Trade to Earn tab', 'newbie.html', ['stay', '[data-intent="deposit"]', '[data-intent="terms"]', '.earn-tabs [data-track-tab="trade"]'], [
   ['loyalty_page_view', { page: 'missions' }],
-  ['loyalty_deposit_click', { source: 'missions', page: 'missions' }],
+  ['loyalty_deposit_click', { source: 'missions', task: 'ftd', page: 'missions' }],
   ['loyalty_terms_open', { page: 'missions' }],
   ['loyalty_tab_click', { tab: 'trade', page: 'missions' }],
 ]);
 await run('missions: trade tasks (spec §98)', 'newbie.html?state=just-signed-up', ['stay', '[data-event="first_trade_demo"] [data-intent="trade"]', '[data-event="first_trade_real"] [data-intent="kyc"]'], [
-  ['loyalty_trade_click', { source: 'missions', page: 'missions' }],
-  ['loyalty_kyc_click', { source: 'missions', page: 'missions' }],
+  ['loyalty_trade_click', { source: 'missions', task: 'first_trade_demo', page: 'missions' }],
+  ['loyalty_kyc_click', { source: 'missions', task: 'first_trade_real', page: 'missions' }],
 ]);
 await run('missions: guest', 'newbie.html?state=guest', ['stay', '[data-intent="signup"]', '[data-intent="login"]'], [
-  ['loyalty_signup_click', { source: 'missions' }],
-  ['loyalty_login_click', { source: 'missions' }],
+  ['loyalty_signup_click', { source: 'missions', task: 'signup' }],
+  ['loyalty_login_click', { source: 'missions', task: 'first_trade_demo' }],
 ]);
 await run('home: page error', 'dashboard.html?state=error', [], [['loyalty_error_view', { error_scope: 'page' }]]);
 await run('home: tour', 'dashboard.html', [], [

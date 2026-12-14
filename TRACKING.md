@@ -45,10 +45,10 @@ Never sent: trading account numbers, exact balances, names, any personal data.
 | Event | Sent when | Extra parameters | Where |
 |---|---|---|---|
 | `loyalty_join_card_view` | "How to start" is shown: on the Today card on Earn and the guest card on Coins (once per page load), or in the sheet that Redeem, a reward, `Explore all rewards`, the guest balance or the guest `Redemption history` opens on Home, Coins and Redemption history (on every opening) | `source`: `card` \| `redeem` (the sheet); `from` (sheet only): `redeem` \| `balance` \| `reward` \| `explore` \| `history`, the button that opened it | `joinPanel`, `mountJoinSheet` in `shared/components.js`; `pages/point-balance.js` |
-| `loyalty_kyc_click` | `Verify my account` is tapped, or `Verify` on the Missions KYC task (or on the first real trade before KYC) | `source`, and `from` in the sheet, as on `loyalty_join_card_view`; `missions` (the Missions page) | button in `joinPanel`; `pages/newbie.js` |
-| `loyalty_deposit_click` | `Deposit now` is tapped | `source`: `card` \| `redeem` ("How to start", with `from` in the sheet) or `upgrade` (the tier sheet's button, with `tier` and `next_tier`) or `inactive` (`Deposit to account …` on the card of an account never funded, spec §87) or `missions` (`Deposit` on the Missions first-deposit task, or on the first real trade before the first deposit) | button in `joinPanel`; tier sheet and inactive card in `pages/trading-task.js`; `pages/newbie.js` |
+| `loyalty_kyc_click` | `Verify my account` is tapped, or `Verify` on the Missions KYC task (or on the first real trade before KYC) | `source`, and `from` in the sheet, as on `loyalty_join_card_view`; `missions` (the Missions page, with `task`: the card's event, spec §99) | button in `joinPanel`; `pages/newbie.js` |
+| `loyalty_deposit_click` | `Deposit now` is tapped | `source`: `card` \| `redeem` ("How to start", with `from` in the sheet) or `upgrade` (the tier sheet's button, with `tier` and `next_tier`) or `inactive` (`Deposit to account …` on the card of an account never funded, spec §87) or `missions` (`Deposit` on the Missions first-deposit task, or on the first real trade before the first deposit; with `task`, spec §99) | button in `joinPanel`; tier sheet and inactive card in `pages/trading-task.js`; `pages/newbie.js` |
 | `loyalty_open_account_click` | `Open a trading account` is tapped | | `pages/trading-task.js` |
-| `loyalty_trade_click` | `Trade now` / `Trade with account …` is tapped, or `Trade` on a Missions trade task | `capped`: `true` \| `false`; `source`: `upgrade` with `tier` = `platinum` and `next_tier` = `none` when it is the tier sheet's button on Platinum (none of these on the Trading account card), or `missions` (the first demo or real trade on the Missions page, spec §98; no `capped`) | `pages/trading-task.js`; `pages/newbie.js` |
+| `loyalty_trade_click` | `Trade now` / `Trade with account …` is tapped, or `Trade` on a Missions trade task | `capped`: `true` \| `false`; `source`: `upgrade` with `tier` = `platinum` and `next_tier` = `none` when it is the tier sheet's button on Platinum (none of these on the Trading account card), or `missions` (the first demo or real trade on the Missions page, spec §98; no `capped`; with `task`, spec §99) | `pages/trading-task.js`; `pages/newbie.js` |
 
 ### B. Interest in rewards
 
@@ -96,8 +96,8 @@ without a trading task (no step 2); `3` when both.
 | Event | Sent when | Extra parameters | Where |
 |---|---|---|---|
 | `loyalty_login_prompt_view` | A guest gets the sign-up sheet (on every opening), or taps `Checkout` on a reward's page | `from`: `redeem` \| `balance` \| `reward` \| `explore` \| `history` (the button tapped) \| `checkout` (Reward Store) | `mountJoinSheet` in `shared/components.js` |
-| `loyalty_signup_click` | `Sign up` is tapped | `source`: `card` (Earn's "How to start", the Coins card) \| `redeem` (the sheet, with `from`) \| `checkout` (the reward page's sheet, with `from` = `checkout` and the reward's parameters) \| `missions` (the Missions sign-up task, signed out) | `joinPanel`, `pages/point-balance.js`, `pages/newbie.js` |
-| `loyalty_login_click` | `Log in` is tapped | `source` and `from`: as above (including `checkout`, and `missions` on the Missions tasks, signed out) | `joinPanel`, `pages/point-balance.js`, `pages/newbie.js` |
+| `loyalty_signup_click` | `Sign up` is tapped | `source`: `card` (Earn's "How to start", the Coins card) \| `redeem` (the sheet, with `from`) \| `checkout` (the reward page's sheet, with `from` = `checkout` and the reward's parameters) \| `missions` (the Missions sign-up task, signed out; with `task`, spec §99) | `joinPanel`, `pages/point-balance.js`, `pages/newbie.js` |
+| `loyalty_login_click` | `Log in` is tapped | `source` and `from`: as above (including `checkout`, and `missions` on the Missions tasks, signed out, with `task`, spec §99) | `joinPanel`, `pages/point-balance.js`, `pages/newbie.js` |
 
 The guest sheet sends both `loyalty_login_prompt_view` and `loyalty_join_card_view` (`source` = `redeem`) on each
 opening: count one or the other, never both added together. Guests' events carry `join_step` = `signup`.
@@ -209,7 +209,8 @@ sheet, the banner, the balance pill, or scrolling a row.
    `item_type`, `error_scope`, `tour_step`, `step_count`; for the Reward Store (register them before Plan B is
    turned on, or its first days are lost) `redeem_mode`, `entry`, `section`, `filter`, `category`, `badge`, `outcome`,
    `price_range`, `short_range`, `part` (Home catalog in three parts, spec §89), `tap`, `discount_pct`,
-   `affordable_count`, `time_left` (discount items and tier card on Home, spec §93); user-scoped `loyalty_tier`.
+   `affordable_count`, `time_left` (discount items and tier card on Home, spec §93), `task` (the Missions card a button
+   belongs to, spec §99); user-scoped `loyalty_tier`.
 5. In GA4: set data retention to 14 months; turn off "Page changes based on browser history events" in the web
    stream's enhanced measurement (the tour changes the address without a new page); mark `loyalty_kyc_click`,
    `loyalty_deposit_click`, `loyalty_signup_click`, `loyalty_trade_click`, `loyalty_redeem_click`,

@@ -5,7 +5,7 @@ and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
 
 ## Handoff 19 — Missions (Newbie tasks), behind a switch that is off (3 Dec 2026)
 
-**Full description for developers: `HANDOFF-19.md`.** Spec §95, §96, §97, §98.
+**Full description for developers: `HANDOFF-19.md`.** Spec §95, §96, §97, §98, §99.
 
 - With the switch on: the Missions page (Newbie tasks), Earn's tabs Trade to Earn | Missions, Home's shortcuts island,
   the trading terminal art on Earn, and "go to Earn" opening Missions before the first deposit. Off (default): nothing
@@ -13,6 +13,7 @@ and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
 - Missions shows up to five tasks: first demo trade and first real trade join sign-up, KYC and first deposit (Newbie
   Change 1, spec §98); the banner adds up the cards shown. New art `newbie/first_trade_demo.webp`,
   `newbie/first_trade_real.webp`.
+- Tracking: Missions card clicks carry `task` (the card's event).
 - Files: `pages/newbie.*` (new), `pages/dashboard.{js,css}`, `pages/trading-task.js`, `pages/reward.js`,
   `shared/{components,nav,app,data-source,api-adapter,tracking}.js`, `shared/components.css`, copy, mocks, tokens,
   assets (`earn/trade-kv*`, `newbie/*`), `TRACKING.md`, `tools/check-tracking.mjs`, `spec.md`.

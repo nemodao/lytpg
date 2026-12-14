@@ -78,12 +78,12 @@ function action(task) {
   // Signed out: sign up on the sign-up task, log in on the others (the guest API sends every task as todo).
   if (common.guest) {
     const [intent, key] = task.event === 'signup' ? ['signup', 'nb.cta.signup'] : ['login', 'nb.cta.login'];
-    return `<button class="btn btn--primary btn--sm" type="button" data-intent="${intent}" data-track="loyalty_${intent}_click" data-track-source="missions">${ui.t(key)}</button>`;
+    return `<button class="btn btn--primary btn--sm" type="button" data-intent="${intent}" data-track="loyalty_${intent}_click" data-track-source="missions" data-track-task="${task.event}">${ui.t(key)}</button>`;
   }
   // Signed in, sign-up is never todo (the account exists): no button for it.
   if (!ACTION[task.event]) return '';
   const [intent, key] = ACTION[task.event]();
-  return `<button class="btn btn--primary btn--sm" type="button" data-intent="${intent}" data-track="loyalty_${intent}_click" data-track-source="missions">${ui.t(key)}</button>`;
+  return `<button class="btn btn--primary btn--sm" type="button" data-intent="${intent}" data-track="loyalty_${intent}_click" data-track-source="missions" data-track-task="${task.event}">${ui.t(key)}</button>`;
 }
 // Coin amounts show the coin, never the word.
 const coins = (text) => `<span class="nb-coins num">${coin('coin--xs')}${text}</span>`;
