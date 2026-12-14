@@ -97,9 +97,8 @@ Applied in your code on branch `handoff-19` from `handoff-18` (package `hsb-loya
 `core/missions` `earnFile`; `EarnTabs` and `AppHeader` `tabs`; Home's `EarnLinks`; Earn's header and hero art;
 `/missions` with `features/Missions`; the bottom bar; unit tests, parity cases for Missions, Home and Earn, and the
 tracking scenarios), `76b36a7` (docs map), `6e2bfae` and `5482a3b` (option B: the island under the balance and its
-tier card, `earnLinks` decides whether check-in and the activity feed still join the balance). Then §6 (Newbie Change 1): `f187769` and `5d16522` (handoff sync: copy, mocks, the two pictures), `9e81bce` (`TNewbieEvent`, `NEWBIE_EVENTS`, `toNewbie` adds up the banner, `taskAction` with `joinRequirement`; unit tests, tracking scenario). Checked: typecheck, eslint, stylelint, 1364 unit tests, 114 e2e (tracking scenarios included), parity 330/330
-against the handoff pages and 114/114 in the app. `.env.uat` is unchanged: the switch stays off on UAT until the product side turns
-it on (`NEXT_PUBLIC_MISSIONS=true`, then a new build).
+tier card, `earnLinks` decides whether check-in and the activity feed still join the balance). Then §6 (Newbie Change 1): `f187769` and `5d16522` (handoff sync: copy, mocks, the two pictures), `9e81bce` (`TNewbieEvent`, `NEWBIE_EVENTS`, `toNewbie` adds up the banner, `taskAction` with `joinRequirement`; unit tests, tracking scenario). Then §7: `dde6215` (handoff sync), `3f0965d` (`task` in `core/tracking` and on the Missions buttons). And `c1c0874` turns Missions on in `.env.uat` only (`NEXT_PUBLIC_MISSIONS=true`); `.env.prod` stays off. Checked: typecheck, eslint, stylelint, 1364 unit tests, 114 e2e (tracking scenarios included), parity 330/330
+against the handoff pages and 330/330 in the app. The switch is on in `.env.uat` (`c1c0874`, the product side asked for it on 14 Dec 2026) and off in production.
 
 ## Checks
 
