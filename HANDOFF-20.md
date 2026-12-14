@@ -1,4 +1,4 @@
-# Handoff 20 — Back on the page the app opened leaves Loyalty
+# Handoff 20 — Back on the page the app opened leaves Loyalty; first real trade without a programme
 
 **Who this is for:** developers (and their AI assistants) who have applied handoff 19. Everything not named here is
 unchanged. Spec §100.
@@ -25,6 +25,21 @@ Opened on Home, nothing changes. No new parameter from the app: Loyalty remember
 - Where: `app/webview-bridge.tsx` (`window.goBack`), with a ref holding the first path and one saying whether the user
   is still on it.
 - Static pages (`pages/*.html`) have no app back, so nothing changes there.
+
+## 2. First real trade without a trading programme
+
+Found in the UAT test of Missions (14 Dec 2026): when `tradingTask/get` answers `tradingTask: false`, `toProgram` sets
+`program.joinRequirement` to null, so the first real trade showed `Trade` to a user who has not done KYC.
+
+- New field `common.accountStep` ("kyc", "deposit" or null), in `DATA.md`: the same rule as `program.joinRequirement`
+  (`kycApproveTime`, `firstDepositTime` of the user data), but set whatever the programme. Guests: null.
+- Missions' first real trade reads `common.accountStep` (was `common.program.joinRequirement`): Verify, Deposit, else
+  Trade. The finger follows, as before.
+- Nothing else reads it: Home's catalog, "go to Earn" and Earn still read `program.joinRequirement` (the user chose to
+  fix Missions only).
+- Design source: `shared/data-source.js` (`accountStep: joinRequirementFrom(user)`, null for guests), `pages/newbie.js`,
+  `mock/common.json` (`accountStep: null`), `mock/newbie.json` (`just-signed-up`, `needs-kyc`, `needs-deposit` set it;
+  new state `no-trading-deposit`: no programme, verified, no deposit: the first real trade shows Deposit).
 
 ## In your build
 

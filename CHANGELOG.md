@@ -3,15 +3,18 @@
 One entry per handoff to developers, newest first. Each entry says what changed for the user, which files changed,
 and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
 
-## Handoff 20 — Back on the page the app opened leaves Loyalty (14 Dec 2026)
+## Handoff 20 — Back on the page the app opened leaves Loyalty; first real trade without a programme (14 Dec 2026)
 
 **Full description for developers: `HANDOFF-20.md`.** Spec §100.
 
 - The app can open Loyalty straight on Missions (its Go Real card). Back on the page Loyalty was opened on now returns
   to the app, as on Home, until the user moves to another page. An open sheet still closes first. Opened on Home,
   nothing changes.
-- Files: `HANDOFF-20.md`, `spec.md` (no page, mock or copy change; the code is the developer's `app/webview-bridge.tsx`).
-- `DATA.md` and `STATES.md` unchanged.
+- Missions: the first real trade shows Verify or Deposit to a user who still needs them, also without a trading
+  programme (new `common.accountStep`). Nothing else changes.
+- Files: `HANDOFF-20.md`, `spec.md`, `shared/data-source.js`, `pages/newbie.{js,html}`, `mock/common.json`,
+  `mock/newbie.json`, `tools/build-data-contract.py`; the back rule is in the developer's `app/webview-bridge.tsx`.
+- `DATA.md` changed (`accountStep`); `STATES.md` changed (Missions `no-trading-deposit`).
 
 ## Handoff 19 — Missions (Newbie tasks), behind a switch that is off (3 Dec 2026)
 

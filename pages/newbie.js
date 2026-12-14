@@ -64,14 +64,14 @@ function hero() {
 
 // One task, in its own card: its picture, its name (and a line or two), and the reward box on the right. Not eligible and
 // expired tasks are dimmed.
-// The first real trade needs a funded live account: until then its button is the step still missing, as on Earn's "How to
-// start" (`program.joinRequirement`), then Trade (spec §98). Both trades use the `trade` intent (Market screen, current
+// The first real trade needs a funded live account: until then its button is the step still missing (`accountStep`, read
+// from the user data even without a trading programme, spec §100), then Trade (spec §98). Both trades use the `trade` intent (Market screen, current
 // account), which does not pick the demo or the live account: the user decided that is enough (14 Dec 2026).
 const ACTION = {
   first_trade_demo: () => ['trade', 'nb.cta.trade'],
   kyc: () => ['kyc', 'nb.cta.kyc'],
   ftd: () => ['deposit', 'nb.cta.ftd'],
-  first_trade_real: () => ({ kyc: ['kyc', 'nb.cta.kyc'], deposit: ['deposit', 'nb.cta.ftd'] })[common.program.joinRequirement] || ['trade', 'nb.cta.trade'],
+  first_trade_real: () => ({ kyc: ['kyc', 'nb.cta.kyc'], deposit: ['deposit', 'nb.cta.ftd'] })[common.accountStep] || ['trade', 'nb.cta.trade'],
 };
 function action(task) {
   if (task.status !== 'todo' || page.program.ended) return '';

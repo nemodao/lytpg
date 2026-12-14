@@ -1251,3 +1251,15 @@ The app's Go Real card on its Home is to get a "View all missions" link that ope
   leaves.
 - An open sheet still closes first, on the first page too.
 - Opened on Home, nothing changes.
+
+### First real trade without a trading programme (the user, 14 Dec 2026)
+
+Found in the UAT test of Missions: a user without a trading programme (`tradingTask/get` answers `tradingTask: false`)
+had no KYC or deposit step at all (`program.joinRequirement` is null then), so the first real trade showed `Trade` even
+before KYC.
+
+- New `common.accountStep` ("kyc", "deposit" or null): the same rule as `program.joinRequirement`, read from the user
+  data whatever the programme. Null for guests.
+- Missions reads it for the first real trade's button: Verify, Deposit, else Trade.
+- Nothing else changes: Home's catalog, "go to Earn" and Earn keep reading `program.joinRequirement` (the user chose to
+  fix Missions only).

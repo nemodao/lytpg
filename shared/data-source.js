@@ -123,6 +123,7 @@ async function commonFromApi() {
       now: new Date(taskAnswer.timestamp).toISOString(),
       balance: { available: 0, expiring: null },
       program: { ...toProgram(task, null), joinRequirement: 'signup' },
+      accountStep: null,
       accounts: toAccounts(task),
       selectedAccountId: null,
       tiers: [],
@@ -139,6 +140,8 @@ async function commonFromApi() {
     now: new Date(taskAnswer.timestamp).toISOString(), // server time
     balance: toBalance(summary),
     program: toProgram(task, user),
+    // The user's own next step (KYC, first deposit), whatever the programme: the first real trade on Missions (spec §100).
+    accountStep: joinRequirementFrom(user),
     accounts: toAccounts(task),
     selectedAccountId: task.selectedAccountId != null ? String(task.selectedAccountId) : null, // the account the app trades with
     tiers: toTiers(task),

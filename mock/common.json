@@ -27,6 +27,7 @@
     "minHoldSeconds": 180,
     "tzMinutes": 420
   },
+  "accountStep": null,
   "accounts": [
     {
       "id": "50000234",

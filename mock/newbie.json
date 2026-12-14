@@ -23,7 +23,8 @@
         "two-tasks",
         "no-terms",
         "big-numbers",
-        "no-trade-tasks"
+        "no-trade-tasks",
+        "no-trading-deposit"
       ],
       "descriptions": {
         "all-done": "L2. All five tasks done.",
@@ -33,7 +34,8 @@
         "big-numbers": "N1. Large coin amounts with separators; sign-up received at 01:30 GMT+7 (18:30 UTC the day before).",
         "kyc-not-eligible": "L3. Sign-up and first demo trade done, KYC not eligible, first deposit and first real trade to do.",
         "just-signed-up": "L7. Just signed up, KYC not done (joinRequirement kyc): the finger on Trade of the first demo trade; the first real trade shows Verify, the step still missing (spec §98).",
-        "no-trade-tasks": "L8. The admin has the two trade events off: the three cards of before (sign-up, KYC, first deposit)."
+        "no-trade-tasks": "L8. The admin has the two trade events off: the three cards of before (sign-up, KYC, first deposit).",
+        "no-trading-deposit": "L9. No trading programme for this user (tradingTask false), verified, no first deposit yet: the first real trade still shows Deposit, read from the user data (spec §100)."
       }
     },
     {
@@ -183,7 +185,8 @@
       "common": {
         "program": {
           "joinRequirement": "kyc"
-        }
+        },
+        "accountStep": "kyc"
       },
       "page": {
         "totalPoints": 15000,
@@ -567,14 +570,25 @@
       "common": {
         "program": {
           "joinRequirement": "kyc"
-        }
+        },
+        "accountStep": "kyc"
       }
     },
     "needs-deposit": {
       "common": {
         "program": {
           "joinRequirement": "deposit"
-        }
+        },
+        "accountStep": "deposit"
+      }
+    },
+    "no-trading-deposit": {
+      "common": {
+        "program": {
+          "tradingTask": false,
+          "joinRequirement": null
+        },
+        "accountStep": "deposit"
       }
     }
   }
