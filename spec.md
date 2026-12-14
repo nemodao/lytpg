@@ -1237,3 +1237,17 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
   `loyalty_signup_click`, `loyalty_login_click` with `source=missions`) carries `task`: the card's event (`signup`,
   `first_trade_demo`, `kyc`, `ftd`, `first_trade_real`). So `Verify` on the KYC card and on the first real trade
   (§98) can be told apart. One new Data Layer Variable on the product side (GTM is set up there).
+
+## 100. Back on the page the app opened leaves Loyalty (the user, 14 Dec 2026)
+
+The app's Go Real card on its Home is to get a "View all missions" link that opens Loyalty straight on Missions
+(`<loyalty host>/missions?…`, the language still in `?lang=`), not on Home.
+
+- Back (the app's back, which calls `goBack()`, Android's system back included) on **the page Loyalty was opened on**
+  leaves Loyalty and returns to the app, as on Home. Opened on Missions from the card: one back and the user is back
+  on the app's Home.
+- That holds until the user goes to another page. Once they have moved (a tab, a card, a link), back works as
+  before: an open sheet closes first, Redemption history follows its back link, the other pages go to Home, Home
+  leaves.
+- An open sheet still closes first, on the first page too.
+- Opened on Home, nothing changes.
