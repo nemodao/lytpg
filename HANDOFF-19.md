@@ -75,8 +75,8 @@ Missions too. `TRACKING.md`; `tools/check-tracking.mjs` has scenarios for each.
 - Buttons (`ACTION` in `pages/newbie.js`, now one function per event): the first demo trade shows `Trade`
   (`data-intent="trade"`); the first real trade shows the step still missing by `common.program.joinRequirement`:
   `Verify` (`kyc`), `Deposit` (`deposit`), else `Trade`. Signed out: `Log in`, as on the other cards.
-- Art: `ART` in `pages/newbie.js` shows `earn/trade-kv-icon.webp` for both trade events **for now**; their own
-  `newbie/first_trade_demo.webp` and `newbie/first_trade_real.webp` come in a later drop, which removes `ART`.
+- Art: `assets/images/newbie/first_trade_demo.webp` (a trading screen on a stand with a graduation cap: practice) and
+  `first_trade_real.webp` (a coin with $ and candles: real money), 132×132 like the other three.
 - Copy: `nb.task.first_trade_demo`, `nb.task.first_trade_real`, `nb.cta.trade` (en, id, zh).
 - Tracking: `loyalty_trade_click` `source=missions` (`TRACKING.md`, new scenario in `tools/check-tracking.mjs`).
 - Mocks: five tasks in the default and most states; new states `just-signed-up` and `no-trade-tasks`;

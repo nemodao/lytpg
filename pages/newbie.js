@@ -128,9 +128,7 @@ function lines(task) {
   return [];
 }
 // The task's picture on the left: 3D art, one per event (assets/images/newbie/<event>.webp).
-// TEMPORARY: the trade events show the trading terminal until their own art arrives (asked of Animation, 14 Dec).
-const ART = { first_trade_demo: 'earn/trade-kv-icon.webp', first_trade_real: 'earn/trade-kv-icon.webp' };
-const art = (task) => `<img class="nb-task__art" src="../assets/images/${ART[task.event] || `newbie/${task.event}.webp`}" alt="">`;
+const art = (task) => `<img class="nb-task__art" src="../assets/images/newbie/${task.event}.webp" alt="">`;
 const taskRow = (task) => {
   const dim = task.status === 'not_eligible' || task.status === 'expired';
   const next = task === nextTask();

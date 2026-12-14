@@ -11,7 +11,8 @@ and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
   the trading terminal art on Earn, and "go to Earn" opening Missions before the first deposit. Off (default): nothing
   changes for the user.
 - Missions shows up to five tasks: first demo trade and first real trade join sign-up, KYC and first deposit (Newbie
-  Change 1, spec §98); the banner adds up the cards shown.
+  Change 1, spec §98); the banner adds up the cards shown. New art `newbie/first_trade_demo.webp`,
+  `newbie/first_trade_real.webp`.
 - Files: `pages/newbie.*` (new), `pages/dashboard.{js,css}`, `pages/trading-task.js`, `pages/reward.js`,
   `shared/{components,nav,app,data-source,api-adapter,tracking}.js`, `shared/components.css`, copy, mocks, tokens,
   assets (`earn/trade-kv*`, `newbie/*`), `TRACKING.md`, `tools/check-tracking.mjs`, `spec.md`.

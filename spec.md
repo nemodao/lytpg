@@ -1228,5 +1228,5 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
   sign-up excepted, as before.
 - The banner adds up the cards drawn: "Unlock up to" the sum of their coins, "You unlocked" the sum of the done ones.
   totalPoint and earnedPoint are not read: they count tasks this version does not know too.
-- Art: one 3D picture per event as for the others (asked of the Animation session); until it comes, both show the
-  trading terminal.
+- Art: one 3D picture per event as for the others (Animation session, 14 Dec 2026): the demo trade a trading screen on
+  a stand with a graduation cap, the real trade a coin with $ and candles.
