@@ -1,4 +1,5 @@
-// Newbie tasks (Newbie spec, Story 9): the campaign and up to three tasks (sign up, KYC, first deposit). The page reads
+// Newbie tasks (Newbie spec, Story 9; Change 1, spec §98): the campaign and up to five tasks (sign up, first demo trade,
+// KYC, first deposit, first real trade). The page reads
 // what newbieTask/get (signed in) or guest/newbieTask/get (signed out) sends, through shared/data-source.js; it never
 // works out a status itself. Opened from Home's Missions shortcut or from Earn's Missions tab (27 Nov).
 import { load } from '../shared/app.js';
@@ -63,7 +64,15 @@ function hero() {
 
 // One task, in its own card: its picture, its name (and a line or two), and the reward box on the right. Not eligible and
 // expired tasks are dimmed.
-const ACTION = { kyc: ['kyc', 'nb.cta.kyc'], ftd: ['deposit', 'nb.cta.ftd'] };
+// The first real trade needs a funded live account: until then its button is the step still missing, as on Earn's "How to
+// start" (`program.joinRequirement`), then Trade (spec §98). Both trades use the `trade` intent (Market screen, current
+// account), which does not pick the demo or the live account: the user decided that is enough (14 Dec 2026).
+const ACTION = {
+  first_trade_demo: () => ['trade', 'nb.cta.trade'],
+  kyc: () => ['kyc', 'nb.cta.kyc'],
+  ftd: () => ['deposit', 'nb.cta.ftd'],
+  first_trade_real: () => ({ kyc: ['kyc', 'nb.cta.kyc'], deposit: ['deposit', 'nb.cta.ftd'] })[common.program.joinRequirement] || ['trade', 'nb.cta.trade'],
+};
 function action(task) {
   if (task.status !== 'todo' || page.program.ended) return '';
   // Signed out: sign up on the sign-up task, log in on the others (the guest API sends every task as todo).
@@ -73,7 +82,7 @@ function action(task) {
   }
   // Signed in, sign-up is never todo (the account exists): no button for it.
   if (!ACTION[task.event]) return '';
-  const [intent, key] = ACTION[task.event];
+  const [intent, key] = ACTION[task.event]();
   return `<button class="btn btn--primary btn--sm" type="button" data-intent="${intent}" data-track="loyalty_${intent}_click" data-track-source="missions">${ui.t(key)}</button>`;
 }
 // Coin amounts show the coin, never the word.
@@ -119,7 +128,9 @@ function lines(task) {
   return [];
 }
 // The task's picture on the left: 3D art, one per event (assets/images/newbie/<event>.webp).
-const art = (task) => `<img class="nb-task__art" src="../assets/images/newbie/${task.event}.webp" alt="">`;
+// TEMPORARY: the trade events show the trading terminal until their own art arrives (asked of Animation, 14 Dec).
+const ART = { first_trade_demo: 'earn/trade-kv-icon.webp', first_trade_real: 'earn/trade-kv-icon.webp' };
+const art = (task) => `<img class="nb-task__art" src="../assets/images/${ART[task.event] || `newbie/${task.event}.webp`}" alt="">`;
 const taskRow = (task) => {
   const dim = task.status === 'not_eligible' || task.status === 'expired';
   const next = task === nextTask();

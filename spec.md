@@ -1211,3 +1211,22 @@ Brief from the Home Catalog session (API owner; doc-site nemodao.github.io/lytpg
   activity feed then keeps a section's gap from the island.
 - Preview: `?state=missions` turns the switch on (Home, Earn); the Missions page always previews with it on; links keep
   it on.
+
+## 98. Missions: first demo trade and first real trade (Newbie Change 1; the user, 14 Dec 2026)
+
+- Newbie's Change 1 (backend passed UAT 11 Dec 2026, not yet on in production) adds two events: `first_trade_demo`
+  (the first position opened on a demo account) and `first_trade_real` (on a live account). No lot or holding-time
+  condition. The cards always come in the order sign-up, first demo trade, KYC, first deposit, first real trade; the
+  page draws them as sent. An event the admin turned off is not sent (also for the three events of before: not
+  "not eligible" any more). The response shape is unchanged; coins still come with the source `newbie`.
+- Names: "Make your first demo trade" / "Lakukan trading demo pertama" / "完成首笔模拟交易" and "Make your first real
+  trade" / "Lakukan trading riil pertama" / "完成首笔真实交易"; button "Trade" / "Trading" / "交易".
+- Buttons while to do, signed in: the first demo trade shows `Trade` (intent `trade`: the Market screen on the current
+  account; it does not pick the demo or the live account, which the user accepted). The first real trade shows the
+  step still missing, as Earn's "How to start" reads it (`program.joinRequirement`): `Verify` (kyc), `Deposit`
+  (deposit), else `Trade`. Signed out: `Log in`, as on every card but sign-up. The finger goes on the first task to do,
+  sign-up excepted, as before.
+- The banner adds up the cards drawn: "Unlock up to" the sum of their coins, "You unlocked" the sum of the done ones.
+  totalPoint and earnedPoint are not read: they count tasks this version does not know too.
+- Art: one 3D picture per event as for the others (asked of the Animation session); until it comes, both show the
+  trading terminal.

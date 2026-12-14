@@ -159,6 +159,10 @@ await run('missions: page, deposit, terms, Trade to Earn tab', 'newbie.html', ['
   ['loyalty_terms_open', { page: 'missions' }],
   ['loyalty_tab_click', { tab: 'trade', page: 'missions' }],
 ]);
+await run('missions: trade tasks (spec §98)', 'newbie.html?state=just-signed-up', ['stay', '[data-event="first_trade_demo"] [data-intent="trade"]', '[data-event="first_trade_real"] [data-intent="kyc"]'], [
+  ['loyalty_trade_click', { source: 'missions', page: 'missions' }],
+  ['loyalty_kyc_click', { source: 'missions', page: 'missions' }],
+]);
 await run('missions: guest', 'newbie.html?state=guest', ['stay', '[data-intent="signup"]', '[data-intent="login"]'], [
   ['loyalty_signup_click', { source: 'missions' }],
   ['loyalty_login_click', { source: 'missions' }],

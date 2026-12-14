@@ -1,7 +1,7 @@
 # Handoff 19 — Missions (Newbie tasks), behind a switch that is off
 
 **Who this is for:** developers (and their AI assistants) who have applied handoff 18. Everything not named here is
-unchanged. Spec §95, §96, §97.
+unchanged. Spec §95, §96, §97, §98.
 
 Exact line changes are in `CHANGES-since-handoff-18.diff` in the package.
 
@@ -63,6 +63,24 @@ Missions too. `TRACKING.md`; `tools/check-tracking.mjs` has scenarios for each.
   `clawed-back`).
 - Copy: `earn.tab.*`, `nb.*` (en, id, zh).
 - Tokens: `size-banner-art`, `size-banner-min`, `size-banner-text-inset`.
+
+## 6. Two trade tasks (Newbie Change 1, spec §98, added 14 Dec 2026)
+
+- `tasks[].event` gains `first_trade_demo` and `first_trade_real`. The API sends the cards in the order signup,
+  first_trade_demo, kyc, ftd, first_trade_real; draw them as sent. An event the admin turned off is not sent.
+  `NEWBIE_EVENTS` in `shared/api-adapter.js` lists the five.
+- `totalPoints` and `earnedPoints` are now added up by `toNewbie` from the tasks it keeps (all, and the done ones),
+  not read from `totalPoint` / `earnedPoint`: those also count an event this version does not know, which the page
+  leaves out.
+- Buttons (`ACTION` in `pages/newbie.js`, now one function per event): the first demo trade shows `Trade`
+  (`data-intent="trade"`); the first real trade shows the step still missing by `common.program.joinRequirement`:
+  `Verify` (`kyc`), `Deposit` (`deposit`), else `Trade`. Signed out: `Log in`, as on the other cards.
+- Art: `ART` in `pages/newbie.js` shows `earn/trade-kv-icon.webp` for both trade events **for now**; their own
+  `newbie/first_trade_demo.webp` and `newbie/first_trade_real.webp` come in a later drop, which removes `ART`.
+- Copy: `nb.task.first_trade_demo`, `nb.task.first_trade_real`, `nb.cta.trade` (en, id, zh).
+- Tracking: `loyalty_trade_click` `source=missions` (`TRACKING.md`, new scenario in `tools/check-tracking.mjs`).
+- Mocks: five tasks in the default and most states; new states `just-signed-up` and `no-trade-tasks`;
+  `mock/api/newbieTask-get.json` and `guest-newbieTask-get.json` with the five events.
 
 ## In your build
 

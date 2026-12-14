@@ -286,11 +286,23 @@ export const toActivity = (answer) =>
 // Envelope and datetimes as tradingTask/get: every datetime ISO 8601 UTC with "Z", shown in the task's own time zone
 // (`program.tzMinutes`). The page never works out a status: it shows `tasks[].status` as sent. An event missing from
 // `tasks` is not drawn. `newbieTask` false comes alone: the page is not drawn.
-export const NEWBIE_EVENTS = ['signup', 'kyc', 'ftd'];
+// Change 1 (11 Dec 2026, spec §98): two trade events, always in the order signup, first_trade_demo, kyc, ftd,
+// first_trade_real. An event the admin turned off is not sent.
+export const NEWBIE_EVENTS = ['signup', 'first_trade_demo', 'kyc', 'ftd', 'first_trade_real'];
 export const NEWBIE_STATUSES = ['todo', 'processing', 'done', 'not_eligible', 'expired'];
 export function toNewbie(result) {
   if (result?.newbieTask !== true) return { newbieTask: false };
   const program = result.program ?? {};
+  // Closed lists (spec): an event or a status this version does not know is left out rather than drawn wrong.
+  const tasks = (result.tasks ?? [])
+    .filter((task) => NEWBIE_EVENTS.includes(task.eventType) && NEWBIE_STATUSES.includes(task.status))
+    .map((task) => ({
+      event: task.eventType,
+      status: task.status,
+      points: task.point ?? 0,
+      issuedAt: task.issueTime ?? null, // done only
+      expiresAt: task.pointExpirationTime ?? null, // done only
+    }));
   return {
     newbieTask: true,
     now: result.serverTime, // the time the statuses were worked out at (UAT may simulate it): "days left" counts from it
@@ -303,17 +315,10 @@ export function toNewbie(result) {
       ended: program.ended === true,
       termsUrl: program.termsUrl ?? null,
     },
-    totalPoints: result.totalPoint ?? 0,
-    earnedPoints: result.earnedPoint ?? 0,
-    // Closed lists (spec): an event or a status this version does not know is left out rather than drawn wrong.
-    tasks: (result.tasks ?? [])
-      .filter((task) => NEWBIE_EVENTS.includes(task.eventType) && NEWBIE_STATUSES.includes(task.status))
-      .map((task) => ({
-        event: task.eventType,
-        status: task.status,
-        points: task.point ?? 0,
-        issuedAt: task.issueTime ?? null, // done only
-        expiresAt: task.pointExpirationTime ?? null, // done only
-      })),
+    // The banner's figures add up the cards drawn, not totalPoint / earnedPoint: those also count a task this version
+    // does not know (left out above), so they could promise coins no card shows (spec §98).
+    totalPoints: tasks.reduce((sum, task) => sum + task.points, 0),
+    earnedPoints: tasks.filter((task) => task.status === 'done').reduce((sum, task) => sum + task.points, 0),
+    tasks,
   };
 }
