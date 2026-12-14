@@ -28,9 +28,9 @@ Opened on Home, nothing changes. No new parameter from the app: Loyalty remember
 
 ## In your build
 
-Applied in your code on branch `handoff-20` from handoff 19, package `hsb-loyalty-handoff-20`: `app/webview-bridge.tsx`
-and three new cases in `app/webview-bridge.test.tsx` (opened on Missions, back leaves; moved on, back goes to Home;
-a sheet still closes first). The two existing cases for Earn and Redemption history now start from another page, as a
+Applied in your code on branch `handoff-20` from handoff 19, package `hsb-loyalty-handoff-20`: `10e84b6` (handoff
+sync), `7ae384e` (`app/webview-bridge.tsx` and three new cases in `app/webview-bridge.test.tsx` (opened on Missions, back leaves; moved on, back goes to Home;
+a sheet still closes first)). The two existing cases for Earn and Redemption history now start from another page, as a
 user does. Checked: typecheck, eslint clean, 1367 unit tests. Checked in a browser against the UAT API: opened on
 `/missions`, back sends `ON_BACK`; after Trade to Earn → Missions, back goes to `/home`.
 
