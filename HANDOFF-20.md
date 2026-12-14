@@ -43,10 +43,17 @@ Found in the UAT test of Missions (14 Dec 2026): when `tradingTask/get` answers 
 
 ## In your build
 
-Applied in your code on branch `handoff-20` from handoff 19, package `hsb-loyalty-handoff-20`: `10e84b6` (handoff
-sync), `7ae384e` (`app/webview-bridge.tsx` and three new cases in `app/webview-bridge.test.tsx` (opened on Missions, back leaves; moved on, back goes to Home;
-a sheet still closes first)). The two existing cases for Earn and Redemption history now start from another page, as a
-user does. Checked: typecheck, eslint clean, 1367 unit tests. Checked in a browser against the UAT API: opened on
+Applied in your code on branch `handoff-20` from handoff 19, package `hsb-loyalty-handoff-20`:
+
+- §1: `10e84b6` (handoff sync), `7ae384e` (`app/webview-bridge.tsx`; three new cases in `app/webview-bridge.test.tsx`:
+  opened on Missions, back leaves; moved on, back goes to Home; a sheet still closes first. The Earn and Redemption
+  history cases now start from another page, as a user does).
+- §2: `6929576` (handoff sync: mocks, states), `db936eb` (`TCommon.accountStep` in `core/types/common.ts`;
+  `apiCommon` sets it from `/app/user/info`, `apiGuestCommon` null; Missions reads it; tests in `api.test.ts` and
+  `MissionsContainer.test.tsx`; the `common.json` shape snapshot).
+
+Checked: typecheck, eslint clean; 1369 unit tests; e2e mobile 114/114; parity 332/332 against the handoff pages and
+332/332 in the app (the new state `no-trading-deposit` included). In a browser against the UAT API: opened on
 `/missions`, back sends `ON_BACK`; after Trade to Earn → Missions, back goes to `/home`.
 
 ## Checks
