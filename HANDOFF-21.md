@@ -119,8 +119,8 @@ completed, retry only with the button, ALREADY_CHECKIN silent; the API calls; th
 mobile 123/123 (new `e2e/checkin.spec.ts`: switch off, press → moment → Skip → tick and count, the moment played
 through, ck-fail then retry, ck-off, reduced motion; three tracking scenarios); parity 377/377 against the handoff
 pages and 377/377 in the app, every `ck-…` state, History, id, zh, light and dark, plus Earn with the tab.
-One difference left on purpose: in `ck-loading` the handoff page shows no bottom bar (`mountNav` waits behind the
-never-ending getList), the app shows it.
+Found on the way: in `ck-loading` the design page showed no bottom bar (`mountNav` waited behind getList); fixed in
+`pages/checkin.js` (the bar is mounted first). Your app already showed it, so nothing to change on your side.
 
 ## Checks
 
