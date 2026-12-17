@@ -112,8 +112,10 @@ Applied in your code on branch `handoff-21` from `uat` (`70c3871`), package `hsb
 - §3–§4 the page and the moment: `02ddfae` (`app/(loyalty)/checkin`, `features/CheckIn`: `StreakSection`, `InfoSection`,
   `Celebration`, `CheckIn.module.css`).
 - §5 tests: `c80887a` (e2e, parity, tracking scenarios); docs `ab26968`.
+- Balance after a check-in: `64b3040` (`useCheckIn().send` asks for `common` again whatever the answer, so Home shows
+  the new balance at once when the user goes back; reviewed with the Check-in Task session).
 
-Checked: typecheck, eslint and stylelint clean; 1456 unit tests (new: `checkInView` cases N 5/10, match by
+Checked: typecheck, eslint and stylelint clean; 1457 unit tests (new: `checkInView` cases N 5/10, match by
 `dayInCycle`, current cycle only, tomorrow incl. the wrap to Day 1, history newest first 10 rows, display 0, not_allow,
 completed, retry only with the button, ALREADY_CHECKIN silent; the API calls; the switch and the mock; the page); e2e
 mobile 123/123 (new `e2e/checkin.spec.ts`: switch off, press → moment → Skip → tick and count, the moment played
