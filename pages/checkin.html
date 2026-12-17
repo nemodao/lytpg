@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+  Loyalty · Daily check-in (check-in brief, 16 Dec 2026). Earn's third tab, after Missions; also opened from Home's check-in card.
+  States (combine with commas; the check-in states turn the switch on in this preview):
+    Streak: ck-checked (M2), ck-last (M3), ck-reset (M4), ck-new (M5), ck-not-allow (M7), ck-completed, ck-n5, ck-n10 (M8)
+    No programme: ck-off (M6: no tab, a direct link goes to Earn)
+    Pressing Check in: ck-fail (M9, the check-in fails once)
+    Page: ck-loading, ck-error (M9, getList fails)
+    Signed out: guest (M10)
+  Default (no state): M1, Day 4 of 7 to check in.
+  Theme: ?theme=dark|light (default follows the device). Language: ?lang=en|id|zh
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Loyalty · Daily check-in</title>
+  <script src="../shared/theme.js"></script>
+  <link rel="stylesheet" href="../tokens/hsb-tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="../shared/checkin.css">
+  <link rel="stylesheet" href="checkin.css">
+</head>
+<body data-page="checkin">
+  <main class="app" id="app"></main>
+  <script type="module" src="checkin.js"></script>
+  <!-- DEMO ONLY: start. Review aids, not part of the product. Strip this block (and the demo/ folder) before handoff:
+       the state switcher, the "Internal Explanation" messages on buttons and the analytics event list. -->
+  <script type="module" src="../demo/preview.js"></script>
+  <script type="module" src="../demo/intents.js"></script>
+  <script type="module" src="../demo/tracking-log.js"></script>
+  <!-- DEMO ONLY: end -->
+</body>
+</html>

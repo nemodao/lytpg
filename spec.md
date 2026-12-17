@@ -1263,3 +1263,41 @@ before KYC.
 - Missions reads it for the first real trade's button: Verify, Deposit, else Trade.
 - Nothing else changes: Home's catalog, "go to Earn" and Earn keep reading `program.joinRequirement` (the user chose to
   fix Missions only).
+
+## 101. Daily check-in, Earn's third tab, behind a switch that is off (the owner, 17 Dec 2026, new package)
+
+Brief: the check-in brief of 16 Dec 2026 (fields D1–D11, states M1–M10), reviewed by the Check-in Task session. HSB has
+one kind: check in N days in a row; miss a day and the streak starts again from Day 1; after Day N the next day is Day 1.
+The coins arrive as soon as the user checks in.
+
+- **Switch `CHECKIN`** in `shared/data-source.js`, off: nothing changes (no tab, no getList call). HSB turns it on while
+  its check-in campaign runs. On: Earn's tabs read Trade to Earn · Missions · Daily check-in (Missions only while the
+  user has missions); signed in, the tab shows only while getList does not answer `display` 0. Guests do not call the
+  API: their tab follows the switch.
+- **No card on Home** (the owner, 17 Dec): check-in lives in the tab only. The old Home check-in card (a preview-only
+  state since spec §20) is removed, with its mock fields.
+- **The tab:** one dark card in both themes: the flame with the days in a row, the chain of N days (each with its
+  coins; today marked; the last day a gift, the big reward), one line saying what to do and what comes next, the Check
+  in button. Under it How it works / History in one tabbed card, as on Trade to Earn. History: newest first, 10 rows,
+  then "All coin history" (Coins). N is not fixed (5, 7, 10; longer chains wrap).
+- **States of the button:** can check in → "Check in +X" (today's coins; the tour's finger keeps tapping it);
+  sending → "Checking in…"; checked in → switched off, and the line above says "Come back tomorrow for +Y" (Y = the
+  next day's coins, Day 1 after the last); `completed` → one line, "You've completed the check-in program";
+  `not_allow` → the button off, no reason shown.
+- **After pressing:** getList is read again whatever the answer. A failure shows "Couldn't check in. Please try again."
+  only when the button is still there; ALREADY_CHECKIN redraws silently. getList failing after the press: the tab's
+  error view.
+- **Success, full screen:** the screen fades to dark; the closed gift lands at once with a soft glow, fireworks burst
+  round it at the same moment; "Check-in successful!" (one small line), then "You earned X coins" (X = the coins of the
+  new history row); then the gift shakes, its lid flies off, coins big and small jump out and wide shafts of light rise
+  straight out of the box. The dark fades and the coins fly into today's day on the chain: only then does the day get
+  its tick and the flame its new count, and one last burst of coins round it ends the moment. Once the coins are out, a
+  tap anywhere sends them on early; **Skip** (or Escape) ends it at once, with the tick and the last burst still shown. On the last day
+  the coins fly into the gift. Reduced motion: no fireworks; the gift, words, light and coins appear at once
+  instead of one after another.
+- **Light mode:** under the top bar, a band the page's own background colour runs from the bar's middle up to the top
+  edge (no blur, no fade: Android). Dark mode as on the other pages.
+- **Tracking:** `loyalty_checkin_click`, `loyalty_checkin_anim_skip`, `loyalty_checkin_history_all`; the tab and the
+  rules' tabs send `loyalty_tab_click`; T&C and Log in as on Earn (`TRACKING.md` §I).
+- **Open:** the coins' expiry days and the T&C address are fixed text of the campaign, values to come from HSB (mock:
+  180 days, a sample PDF). "Up to {total} coins" for the whole streak (D3) is not shown until the owner decides.

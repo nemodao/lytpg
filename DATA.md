@@ -87,10 +87,6 @@ Example file: `mock/dashboard.json` (`default`)
 | `catalog[].discountPct` | number | null | `15` | P1 only: the % off shown on the picture (whole number, 10–20). Null elsewhere. |
 | `catalog[].originalPoints` | number | null | `1059` | P1 only: the struck price, above `points`. Null elsewhere, and on a P1 item whose originalPoints is not above points (then no % off either). |
 | `catalog[].discountExpiration` | string | null | `"2026-10-18T16:59:59Z"` | P1 only: when the deals end, UTC ISO (e.g. "2027-01-08T16:59:59Z"), the same on every P1 item: one countdown in the deals' head. At zero the deals turn into plain cards and the page asks catalog_strategic again once; the backend answers with new deals. |
-| `checkIn.enabled` | boolean | `false` | Shows the daily check-in card (future feature, off by default). |
-| `checkIn.rewards[]` | number | `[10, 10, 20, 20, 30, 50, 100]` | Coins for each of the seven check-in days, in order. |
-| `checkIn.checkedDays` | number | `3` | How many days in a row the user has checked in. |
-| `checkIn.checkedToday` | boolean | `false` | Whether today is already checked in (button disabled). |
 
 ## Earn — `fetchPage('trading-task')`
 
@@ -211,3 +207,27 @@ Example file: `mock/newbie.json` (`default`)
 | `tasks[].points` | number | `3000` | point: coins earned (done) or to earn (the others). |
 | `tasks[].issuedAt` | ISO 8601 UTC or null | `"2027-01-05T03:31:00Z"` | issueTime: when the coins arrived; done only, else null. |
 | `tasks[].expiresAt` | ISO 8601 UTC or null | `"2027-07-04T16:59:59Z"` | pointExpirationTime: last moment the coins can be used; done only, else null. |
+
+## Daily check-in — `fetchCheckIn()` (checkinTask/getList) and `fetchPage('checkin')` (the fixed rules), spec §101
+
+Example file: `mock/checkin.json` (`default`)
+
+| Field | Type | Example | Meaning |
+|---|---|---|---|
+| `checkIn` | object |  | The `result` of POST /pointSys/app/point/checkinTask/getList { clientId, timestamp }, as it is (`fetchCheckIn()`; the page works nothing out beyond what is said below). `display` 0 (or no display): no Daily check-in tab (state ck-off). Guests do not call it: their tab follows the CHECKIN switch only. |
+| `checkIn.display.taskId` | number | `3101` | The check-in task id; sent back by checkinTask/checkin { clientId, taskId, timestamp }. Never shown. |
+| `checkIn.display.today.cycle` | number | `12` | The streak the user is in. Never shown (D4: only check-ins of this cycle fill the chain). |
+| `checkIn.display.today.dayInCycle` | number | `4` | Today's day in the streak (D6): the link drawn as today. Also the flame's count once checked in (D5 counts the rows of this cycle). |
+| `checkIn.display.today.todayDate` | YYYY-MM-DD | `"2026-10-14"` | Today by the server (GMT+7). Only the mock uses it (the row a mock check-in adds); the page never works out "today" itself. |
+| `checkIn.display.today.checkInState` | "can_checkin" | "checked_in_today" | "completed" | `"can_checkin"` | can_checkin: the Check in button (with participateStatus allow, D7); checked_in_today: no button, "come back tomorrow for +Y" (D9: the coins of the next dayInCycle, Day 1 after the last); completed: the user has used up every streak of the campaign, one line only (D8). |
+| `checkIn.display.participateStatus` | "allow" | "not_allow" | `"allow"` | not_allow: the button is off and no reason is shown (D11). |
+| `checkIn.display.participateNotAllowReason` | string | `""` | For logs only, never shown. |
+| `checkIn.config.cycles[].cycle` | number | `1` | Only cycles[0] is read. |
+| `checkIn.config.cycles[].days[].dayInCycle` | number | `1` | Day of the streak. N = days.length is not fixed (5, 7, 10, more wraps to a second row); the last day is the gift. Days are matched by dayInCycle, never by position. |
+| `checkIn.config.cycles[].days[].pointValue` | number | `5` | Coins for that day, shown under its link (may be 5.0: formatted as everywhere). |
+| `checkIn.status.checkins[].cycle` | number | `10` | Rows of today.cycle fill the chain (D4); every row is history. |
+| `checkIn.status.checkins[].dayInCycle` | number | `1` | Which link the row fills; "Day {n}" in History. |
+| `checkIn.status.checkins[].checkinDate` | YYYY-MM-DD | `"2026-09-30"` | History, newest first (the API sends oldest first, unbounded): the page sorts and shows 10, then "All coin history" (Coins). |
+| `checkIn.status.checkins[].pointEarned` | number | `5` | "+N" in History; after a check-in, the coins of the new row are the ones the celebration shows. |
+| `rules.expiryDays` | number or null | `180` | Fixed text of the campaign, not from getList (value to come from HSB): "Coins can be used for N days". null hides the rule. |
+| `rules.termsUrl` | URL or null | `"../assets/docs/terms-sample.pdf"` | Terms & Conditions (a PDF) opened in the app's webview (intent `terms`, as on Earn); null hides the button. Fixed for the campaign, value to come. |

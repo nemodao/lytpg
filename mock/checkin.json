@@ -1,0 +1,1043 @@
+{
+  "stateGroups": [
+    {
+      "title": "Streak",
+      "states": [
+        "ck-checked",
+        "ck-last-can",
+        "ck-last",
+        "ck-reset",
+        "ck-new",
+        "ck-not-allow",
+        "ck-completed",
+        "ck-n5",
+        "ck-n10"
+      ],
+      "descriptions": {
+        "ck-checked": "M2. Checked in today (Day 4 done): the button is off, the tab says tomorrow's coins.",
+        "ck-last-can": "M3. Today is the last day (Day 7/7), Days 1–6 done, not checked in yet: pressing Check in gives the big reward and the coins fly into the gift on the chain.",
+        "ck-last": "M3. Today was the last day and is done (7/7): tomorrow is Day 1's coins.",
+        "ck-reset": "M4. A day was missed: back to Day 1, nothing done in this streak; history keeps the old streak.",
+        "ck-new": "M5. First time: Day 1, nothing done, empty history.",
+        "ck-not-allow": "M7. participateStatus not_allow: the button is off, no reason shown.",
+        "ck-completed": "The programme is used up (completed): one line, no tomorrow coins.",
+        "ck-n5": "M8. A 5-day streak.",
+        "ck-n10": "M8. A 10-day streak (two rows on Home)."
+      }
+    },
+    {
+      "title": "No programme",
+      "states": [
+        "ck-off"
+      ],
+      "descriptions": {
+        "ck-off": "M6. getList display 0: no Home card, no tab (a direct link goes to Earn)."
+      }
+    },
+    {
+      "title": "Pressing Check in",
+      "states": [
+        "ck-fail"
+      ],
+      "descriptions": {
+        "ck-fail": "M9. The check-in answers CHECKIN_FAIL once: the screen is drawn again with “Please try again”."
+      }
+    },
+    {
+      "title": "Page",
+      "states": [
+        "ck-loading",
+        "ck-error"
+      ],
+      "descriptions": {
+        "ck-loading": "Waiting for getList: grey placeholders (no Home card yet).",
+        "ck-error": "M9. getList fails: the tab shows the shared error view; Home shows no card."
+      }
+    },
+    {
+      "title": "Signed out",
+      "states": [
+        "guest"
+      ],
+      "descriptions": {
+        "guest": "M10. Signed out: no Home card; the tab shows a short intro and Log in, no strip."
+      }
+    }
+  ],
+  "default": {
+    "checkIn": {
+      "display": {
+        "taskId": 3101,
+        "today": {
+          "cycle": 12,
+          "dayInCycle": 4,
+          "todayDate": "2026-10-14",
+          "checkInState": "can_checkin"
+        },
+        "participateStatus": "allow",
+        "participateNotAllowReason": ""
+      },
+      "config": {
+        "cycles": [
+          {
+            "cycle": 1,
+            "days": [
+              {
+                "dayInCycle": 1,
+                "pointValue": 5
+              },
+              {
+                "dayInCycle": 2,
+                "pointValue": 8
+              },
+              {
+                "dayInCycle": 3,
+                "pointValue": 10
+              },
+              {
+                "dayInCycle": 4,
+                "pointValue": 12
+              },
+              {
+                "dayInCycle": 5,
+                "pointValue": 14
+              },
+              {
+                "dayInCycle": 6,
+                "pointValue": 17
+              },
+              {
+                "dayInCycle": 7,
+                "pointValue": 34
+              }
+            ]
+          }
+        ]
+      },
+      "status": {
+        "checkins": [
+          {
+            "cycle": 10,
+            "dayInCycle": 1,
+            "checkinDate": "2026-09-30",
+            "pointEarned": 5
+          },
+          {
+            "cycle": 10,
+            "dayInCycle": 2,
+            "checkinDate": "2026-10-01",
+            "pointEarned": 8
+          },
+          {
+            "cycle": 10,
+            "dayInCycle": 3,
+            "checkinDate": "2026-10-02",
+            "pointEarned": 10
+          },
+          {
+            "cycle": 10,
+            "dayInCycle": 4,
+            "checkinDate": "2026-10-03",
+            "pointEarned": 12
+          },
+          {
+            "cycle": 10,
+            "dayInCycle": 5,
+            "checkinDate": "2026-10-04",
+            "pointEarned": 14
+          },
+          {
+            "cycle": 10,
+            "dayInCycle": 6,
+            "checkinDate": "2026-10-05",
+            "pointEarned": 17
+          },
+          {
+            "cycle": 10,
+            "dayInCycle": 7,
+            "checkinDate": "2026-10-06",
+            "pointEarned": 34
+          },
+          {
+            "cycle": 11,
+            "dayInCycle": 1,
+            "checkinDate": "2026-10-08",
+            "pointEarned": 5
+          },
+          {
+            "cycle": 11,
+            "dayInCycle": 2,
+            "checkinDate": "2026-10-09",
+            "pointEarned": 8
+          },
+          {
+            "cycle": 12,
+            "dayInCycle": 1,
+            "checkinDate": "2026-10-11",
+            "pointEarned": 5
+          },
+          {
+            "cycle": 12,
+            "dayInCycle": 2,
+            "checkinDate": "2026-10-12",
+            "pointEarned": 8
+          },
+          {
+            "cycle": 12,
+            "dayInCycle": 3,
+            "checkinDate": "2026-10-13",
+            "pointEarned": 10
+          }
+        ]
+      }
+    },
+    "rules": {
+      "expiryDays": 180,
+      "termsUrl": "../assets/docs/terms-sample.pdf"
+    }
+  },
+  "states": {
+    "ck-checked": {
+      "checkIn": {
+        "display": {
+          "taskId": 3101,
+          "today": {
+            "cycle": 12,
+            "dayInCycle": 4,
+            "todayDate": "2026-10-14",
+            "checkInState": "checked_in_today"
+          },
+          "participateStatus": "allow",
+          "participateNotAllowReason": ""
+        },
+        "config": {
+          "cycles": [
+            {
+              "cycle": 1,
+              "days": [
+                {
+                  "dayInCycle": 1,
+                  "pointValue": 5
+                },
+                {
+                  "dayInCycle": 2,
+                  "pointValue": 8
+                },
+                {
+                  "dayInCycle": 3,
+                  "pointValue": 10
+                },
+                {
+                  "dayInCycle": 4,
+                  "pointValue": 12
+                },
+                {
+                  "dayInCycle": 5,
+                  "pointValue": 14
+                },
+                {
+                  "dayInCycle": 6,
+                  "pointValue": 17
+                },
+                {
+                  "dayInCycle": 7,
+                  "pointValue": 34
+                }
+              ]
+            }
+          ]
+        },
+        "status": {
+          "checkins": [
+            {
+              "cycle": 10,
+              "dayInCycle": 1,
+              "checkinDate": "2026-09-30",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 2,
+              "checkinDate": "2026-10-01",
+              "pointEarned": 8
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 3,
+              "checkinDate": "2026-10-02",
+              "pointEarned": 10
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 4,
+              "checkinDate": "2026-10-03",
+              "pointEarned": 12
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 5,
+              "checkinDate": "2026-10-04",
+              "pointEarned": 14
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 6,
+              "checkinDate": "2026-10-05",
+              "pointEarned": 17
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 7,
+              "checkinDate": "2026-10-06",
+              "pointEarned": 34
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 1,
+              "checkinDate": "2026-10-08",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 2,
+              "checkinDate": "2026-10-09",
+              "pointEarned": 8
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 1,
+              "checkinDate": "2026-10-11",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 2,
+              "checkinDate": "2026-10-12",
+              "pointEarned": 8
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 3,
+              "checkinDate": "2026-10-13",
+              "pointEarned": 10
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 4,
+              "checkinDate": "2026-10-14",
+              "pointEarned": 12
+            }
+          ]
+        }
+      }
+    },
+    "ck-last-can": {
+      "checkIn": {
+        "display": {
+          "today": {
+            "cycle": 12,
+            "dayInCycle": 7,
+            "todayDate": "2026-10-14",
+            "checkInState": "can_checkin"
+          }
+        },
+        "status": {
+          "checkins": [
+            {
+              "cycle": 10,
+              "dayInCycle": 1,
+              "checkinDate": "2026-09-29",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 2,
+              "checkinDate": "2026-09-30",
+              "pointEarned": 8
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 3,
+              "checkinDate": "2026-10-01",
+              "pointEarned": 10
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 4,
+              "checkinDate": "2026-10-02",
+              "pointEarned": 12
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 5,
+              "checkinDate": "2026-10-03",
+              "pointEarned": 14
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 6,
+              "checkinDate": "2026-10-04",
+              "pointEarned": 17
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 7,
+              "checkinDate": "2026-10-05",
+              "pointEarned": 34
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 1,
+              "checkinDate": "2026-10-06",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 1,
+              "checkinDate": "2026-10-08",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 2,
+              "checkinDate": "2026-10-09",
+              "pointEarned": 8
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 3,
+              "checkinDate": "2026-10-10",
+              "pointEarned": 10
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 4,
+              "checkinDate": "2026-10-11",
+              "pointEarned": 12
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 5,
+              "checkinDate": "2026-10-12",
+              "pointEarned": 14
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 6,
+              "checkinDate": "2026-10-13",
+              "pointEarned": 17
+            }
+          ]
+        }
+      }
+    },
+    "ck-last": {
+      "checkIn": {
+        "display": {
+          "taskId": 3101,
+          "today": {
+            "cycle": 12,
+            "dayInCycle": 7,
+            "todayDate": "2026-10-14",
+            "checkInState": "checked_in_today"
+          },
+          "participateStatus": "allow",
+          "participateNotAllowReason": ""
+        },
+        "config": {
+          "cycles": [
+            {
+              "cycle": 1,
+              "days": [
+                {
+                  "dayInCycle": 1,
+                  "pointValue": 5
+                },
+                {
+                  "dayInCycle": 2,
+                  "pointValue": 8
+                },
+                {
+                  "dayInCycle": 3,
+                  "pointValue": 10
+                },
+                {
+                  "dayInCycle": 4,
+                  "pointValue": 12
+                },
+                {
+                  "dayInCycle": 5,
+                  "pointValue": 14
+                },
+                {
+                  "dayInCycle": 6,
+                  "pointValue": 17
+                },
+                {
+                  "dayInCycle": 7,
+                  "pointValue": 34
+                }
+              ]
+            }
+          ]
+        },
+        "status": {
+          "checkins": [
+            {
+              "cycle": 10,
+              "dayInCycle": 1,
+              "checkinDate": "2026-09-29",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 2,
+              "checkinDate": "2026-09-30",
+              "pointEarned": 8
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 3,
+              "checkinDate": "2026-10-01",
+              "pointEarned": 10
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 4,
+              "checkinDate": "2026-10-02",
+              "pointEarned": 12
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 5,
+              "checkinDate": "2026-10-03",
+              "pointEarned": 14
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 6,
+              "checkinDate": "2026-10-04",
+              "pointEarned": 17
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 7,
+              "checkinDate": "2026-10-05",
+              "pointEarned": 34
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 1,
+              "checkinDate": "2026-10-06",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 1,
+              "checkinDate": "2026-10-08",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 2,
+              "checkinDate": "2026-10-09",
+              "pointEarned": 8
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 3,
+              "checkinDate": "2026-10-10",
+              "pointEarned": 10
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 4,
+              "checkinDate": "2026-10-11",
+              "pointEarned": 12
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 5,
+              "checkinDate": "2026-10-12",
+              "pointEarned": 14
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 6,
+              "checkinDate": "2026-10-13",
+              "pointEarned": 17
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 7,
+              "checkinDate": "2026-10-14",
+              "pointEarned": 34
+            }
+          ]
+        }
+      }
+    },
+    "ck-reset": {
+      "checkIn": {
+        "display": {
+          "taskId": 3101,
+          "today": {
+            "cycle": 13,
+            "dayInCycle": 1,
+            "todayDate": "2026-10-14",
+            "checkInState": "can_checkin"
+          },
+          "participateStatus": "allow",
+          "participateNotAllowReason": ""
+        },
+        "config": {
+          "cycles": [
+            {
+              "cycle": 1,
+              "days": [
+                {
+                  "dayInCycle": 1,
+                  "pointValue": 5
+                },
+                {
+                  "dayInCycle": 2,
+                  "pointValue": 8
+                },
+                {
+                  "dayInCycle": 3,
+                  "pointValue": 10
+                },
+                {
+                  "dayInCycle": 4,
+                  "pointValue": 12
+                },
+                {
+                  "dayInCycle": 5,
+                  "pointValue": 14
+                },
+                {
+                  "dayInCycle": 6,
+                  "pointValue": 17
+                },
+                {
+                  "dayInCycle": 7,
+                  "pointValue": 34
+                }
+              ]
+            }
+          ]
+        },
+        "status": {
+          "checkins": [
+            {
+              "cycle": 10,
+              "dayInCycle": 1,
+              "checkinDate": "2026-09-30",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 2,
+              "checkinDate": "2026-10-01",
+              "pointEarned": 8
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 3,
+              "checkinDate": "2026-10-02",
+              "pointEarned": 10
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 4,
+              "checkinDate": "2026-10-03",
+              "pointEarned": 12
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 5,
+              "checkinDate": "2026-10-04",
+              "pointEarned": 14
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 6,
+              "checkinDate": "2026-10-05",
+              "pointEarned": 17
+            },
+            {
+              "cycle": 10,
+              "dayInCycle": 7,
+              "checkinDate": "2026-10-06",
+              "pointEarned": 34
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 1,
+              "checkinDate": "2026-10-08",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 2,
+              "checkinDate": "2026-10-09",
+              "pointEarned": 8
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 1,
+              "checkinDate": "2026-10-10",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 2,
+              "checkinDate": "2026-10-11",
+              "pointEarned": 8
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 3,
+              "checkinDate": "2026-10-12",
+              "pointEarned": 10
+            }
+          ]
+        }
+      }
+    },
+    "ck-new": {
+      "checkIn": {
+        "display": {
+          "taskId": 3101,
+          "today": {
+            "cycle": 1,
+            "dayInCycle": 1,
+            "todayDate": "2026-10-14",
+            "checkInState": "can_checkin"
+          },
+          "participateStatus": "allow",
+          "participateNotAllowReason": ""
+        },
+        "config": {
+          "cycles": [
+            {
+              "cycle": 1,
+              "days": [
+                {
+                  "dayInCycle": 1,
+                  "pointValue": 5
+                },
+                {
+                  "dayInCycle": 2,
+                  "pointValue": 8
+                },
+                {
+                  "dayInCycle": 3,
+                  "pointValue": 10
+                },
+                {
+                  "dayInCycle": 4,
+                  "pointValue": 12
+                },
+                {
+                  "dayInCycle": 5,
+                  "pointValue": 14
+                },
+                {
+                  "dayInCycle": 6,
+                  "pointValue": 17
+                },
+                {
+                  "dayInCycle": 7,
+                  "pointValue": 34
+                }
+              ]
+            }
+          ]
+        },
+        "status": {
+          "checkins": []
+        }
+      }
+    },
+    "ck-not-allow": {
+      "checkIn": {
+        "display": {
+          "participateStatus": "not_allow",
+          "participateNotAllowReason": "MUST_KYC"
+        }
+      }
+    },
+    "ck-completed": {
+      "checkIn": {
+        "display": {
+          "today": {
+            "checkInState": "completed"
+          }
+        }
+      }
+    },
+    "ck-n5": {
+      "checkIn": {
+        "display": {
+          "taskId": 3101,
+          "today": {
+            "cycle": 12,
+            "dayInCycle": 4,
+            "todayDate": "2026-10-14",
+            "checkInState": "can_checkin"
+          },
+          "participateStatus": "allow",
+          "participateNotAllowReason": ""
+        },
+        "config": {
+          "cycles": [
+            {
+              "cycle": 1,
+              "days": [
+                {
+                  "dayInCycle": 1,
+                  "pointValue": 10
+                },
+                {
+                  "dayInCycle": 2,
+                  "pointValue": 15
+                },
+                {
+                  "dayInCycle": 3,
+                  "pointValue": 20
+                },
+                {
+                  "dayInCycle": 4,
+                  "pointValue": 25
+                },
+                {
+                  "dayInCycle": 5,
+                  "pointValue": 50
+                }
+              ]
+            }
+          ]
+        },
+        "status": {
+          "checkins": [
+            {
+              "cycle": 11,
+              "dayInCycle": 1,
+              "checkinDate": "2026-10-04",
+              "pointEarned": 10
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 2,
+              "checkinDate": "2026-10-05",
+              "pointEarned": 15
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 3,
+              "checkinDate": "2026-10-06",
+              "pointEarned": 20
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 4,
+              "checkinDate": "2026-10-07",
+              "pointEarned": 25
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 5,
+              "checkinDate": "2026-10-08",
+              "pointEarned": 50
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 1,
+              "checkinDate": "2026-10-11",
+              "pointEarned": 10
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 2,
+              "checkinDate": "2026-10-12",
+              "pointEarned": 15
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 3,
+              "checkinDate": "2026-10-13",
+              "pointEarned": 20
+            }
+          ]
+        }
+      }
+    },
+    "ck-n10": {
+      "checkIn": {
+        "display": {
+          "taskId": 3101,
+          "today": {
+            "cycle": 12,
+            "dayInCycle": 4,
+            "todayDate": "2026-10-14",
+            "checkInState": "can_checkin"
+          },
+          "participateStatus": "allow",
+          "participateNotAllowReason": ""
+        },
+        "config": {
+          "cycles": [
+            {
+              "cycle": 1,
+              "days": [
+                {
+                  "dayInCycle": 1,
+                  "pointValue": 5
+                },
+                {
+                  "dayInCycle": 2,
+                  "pointValue": 5
+                },
+                {
+                  "dayInCycle": 3,
+                  "pointValue": 8
+                },
+                {
+                  "dayInCycle": 4,
+                  "pointValue": 8
+                },
+                {
+                  "dayInCycle": 5,
+                  "pointValue": 10
+                },
+                {
+                  "dayInCycle": 6,
+                  "pointValue": 10
+                },
+                {
+                  "dayInCycle": 7,
+                  "pointValue": 12
+                },
+                {
+                  "dayInCycle": 8,
+                  "pointValue": 12
+                },
+                {
+                  "dayInCycle": 9,
+                  "pointValue": 15
+                },
+                {
+                  "dayInCycle": 10,
+                  "pointValue": 40
+                }
+              ]
+            }
+          ]
+        },
+        "status": {
+          "checkins": [
+            {
+              "cycle": 11,
+              "dayInCycle": 1,
+              "checkinDate": "2026-09-28",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 2,
+              "checkinDate": "2026-09-29",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 3,
+              "checkinDate": "2026-09-30",
+              "pointEarned": 8
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 4,
+              "checkinDate": "2026-10-01",
+              "pointEarned": 8
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 5,
+              "checkinDate": "2026-10-02",
+              "pointEarned": 10
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 6,
+              "checkinDate": "2026-10-03",
+              "pointEarned": 10
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 7,
+              "checkinDate": "2026-10-04",
+              "pointEarned": 12
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 8,
+              "checkinDate": "2026-10-05",
+              "pointEarned": 12
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 9,
+              "checkinDate": "2026-10-06",
+              "pointEarned": 15
+            },
+            {
+              "cycle": 11,
+              "dayInCycle": 10,
+              "checkinDate": "2026-10-07",
+              "pointEarned": 40
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 1,
+              "checkinDate": "2026-10-11",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 2,
+              "checkinDate": "2026-10-12",
+              "pointEarned": 5
+            },
+            {
+              "cycle": 12,
+              "dayInCycle": 3,
+              "checkinDate": "2026-10-13",
+              "pointEarned": 8
+            }
+          ]
+        }
+      }
+    },
+    "ck-off": {
+      "checkIn": {
+        "display": 0,
+        "reason": "CONFIG_REASON_01"
+      }
+    },
+    "ck-fail": {
+      "failNext": "CHECKIN_FAIL"
+    },
+    "ck-error": {
+      "error": true
+    },
+    "ck-loading": {
+      "loading": true
+    },
+    "guest": {
+      "common": {
+        "guest": true
+      }
+    }
+  }
+}

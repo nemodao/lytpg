@@ -3,6 +3,22 @@
 One entry per handoff to developers, newest first. Each entry says what changed for the user, which files changed,
 and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
 
+## Handoff 21 — Daily check-in, Earn's third tab, behind a switch that is off (17 Dec 2026)
+
+**Full description for developers: `HANDOFF-21.md`.** Spec §101.
+
+- With the switch `CHECKIN` on: Earn gets a Daily check-in tab (the streak: flame, chain of N days with the gift on the
+  last, Check in, How it works / History) and a full-screen success moment (gift, fireworks, coins flying into today's
+  day). Off (default): nothing changes for the user.
+- Home's preview-only check-in card is removed: check-in lives in the tab only.
+- Tracking: `loyalty_checkin_click`, `loyalty_checkin_anim_skip`, `loyalty_checkin_history_all`; page `checkin`.
+- Files: `pages/checkin.*`, `shared/checkin.{js,css}` (new), `assets/images/checkin/*` (new), `mock/checkin.json`
+  (new), `shared/{data-source,app,components,tracking}.js`, `shared/components.css`, `pages/dashboard.{js,css}`,
+  `pages/trading-task.js`, `mock/dashboard.json`, copy, `TRACKING.md`, `tools/check-tracking.mjs`,
+  `tools/build-{states,data-contract,offline}.py`, `spec.md`.
+- `DATA.md` changed (new page "Daily check-in"; Home's `checkIn.*` removed); `STATES.md` changed (Daily check-in
+  states, `check-in` now shared).
+
 ## Handoff 20 — Back on the page the app opened leaves Loyalty; first real trade without a programme (14 Dec 2026)
 
 **Full description for developers: `HANDOFF-20.md`.** Spec §100.

@@ -18,6 +18,7 @@ PAGES = [
     ('redemptions', 'Redemption history (from Coins)'),
     ('store', 'Reward Store and its reward page (from Redeem)'),
     ('newbie', 'Missions (Newbie tasks; behind the MISSIONS switch, spec §97)'),
+    ('checkin', 'Daily check-in (Earn\'s third tab; behind the CHECKIN switch, spec §101)'),
 ]
 
 

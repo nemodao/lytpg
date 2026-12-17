@@ -1,0 +1,329 @@
+/* Daily check-in: Earn's Daily check-in tab (shared/checkin.js). */
+
+/* ---- The streak (owner, 17 Dec): the app's flame with the days in a row. Flame colours: the app's flame tokens (trade
+   guide). Out (streak 0): the flame in the disabled ink, still. Lit: it flickers like the app's, the guide's loop. ---- */
+.ck-streak { display: flex; flex-direction: column; align-items: center; padding-top: var(--spacing-8); }
+/* The flame's colours as roles: grey while the streak is out; the HOT and flame tokens once it burns. */
+.ck-streak {
+  --f1: var(--ui-text-tertiary); --f2: var(--ui-text-tertiary); --f3: var(--ui-text-disabled); --f4: var(--ui-text-disabled);
+  --f-depth: var(--ui-text-secondary); --f-shade: var(--ui-text-secondary); --f-gloss: var(--card-surface);
+  --c1: var(--ui-text-secondary); --c2: var(--ui-text-tertiary); --c3: var(--ui-text-disabled); --f-glow: transparent;
+  --f-count-rim: var(--sunk-inset);
+}
+.ck-streak--lit {
+  --f1: var(--ui-hot-orange); --f2: var(--hsb-named-guide-flame-top); --f3: var(--hsb-named-guide-flame-mid); --f4: var(--hsb-named-guide-flame-foot);
+  --f-depth: var(--ui-hot-deep); --f-shade: var(--ui-hot-deep); --f-gloss: var(--ui-hot-gloss);
+  --c1: var(--hsb-named-guide-flame-core); --c2: var(--ui-hot-glow); --c3: var(--ui-hot-amber); --f-glow: var(--ui-hot-orange);
+  --f-count-rim: var(--ui-hot-deep);
+}
+.ck-flame-box { position: relative; display: block; width: var(--size-guest-art); height: var(--size-guest-art); }
+/* The glow behind: a soft disc of the flame's colour, blurred as Earn's hero glow. */
+.ck-flame__glow {
+  position: absolute; inset: var(--spacing-20) var(--spacing-16) var(--spacing-4); border-radius: var(--radius-pill);
+  background: var(--f-glow); opacity: .45; filter: blur(var(--hsb-loyalty-earn-hero-cup-pop-glow-blur));
+}
+.ck-flame { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+.ck-f1 { stop-color: var(--f1); } .ck-f2 { stop-color: var(--f2); } .ck-f3 { stop-color: var(--f3); } .ck-f4 { stop-color: var(--f4); }
+.ck-fs0 { stop-color: var(--f-shade); stop-opacity: 0; } .ck-fs1 { stop-color: var(--f-shade); stop-opacity: .45; }
+.ck-c1 { stop-color: var(--c1); } .ck-c2 { stop-color: var(--c2); } .ck-c3 { stop-color: var(--c3); }
+.ck-flame__depth { fill: var(--f-depth); }
+.ck-flame__gloss { fill: var(--f-gloss); opacity: .75; }
+.ck-flame__body, .ck-flame__inner { transform-box: view-box; }
+.ck-flame__body { transform-origin: 50% 94%; }
+.ck-flame__inner { transform-origin: 51% 58%; }
+.ck-streak--lit .ck-flame__body { animation: ck-flame-body var(--hsb-named-guide-flame-loop-ms) var(--hsb-motion-live-pulse-ease) infinite; }
+.ck-streak--lit .ck-flame__inner { animation: ck-flame-core var(--hsb-named-guide-flame-loop-ms) var(--hsb-motion-live-pulse-ease) infinite; }
+/* The app's keyframes (fbab, fbah). */
+@keyframes ck-flame-body { 0%, 50%, 100% { transform: scale(.94, .94); } 10% { transform: scale(1, .85); } 24% { transform: scale(.9, 1.05); } 36% { transform: scale(.98, .91); } }
+@keyframes ck-flame-core { 0%, 100% { transform: scale(.9); } 10% { transform: scale(.78); } 24% { transform: scale(1.2); } 40% { transform: scale(.94); } }
+/* The count sits inside the flame, centred on its round foot (the body's bulb, 71% down the art) on even colour (the
+   core is drawn small above it), white, medium weight, with a thick rim of the flame's deep red (the page's dark while out). Three digits and more: the smaller figure. */
+.ck-streak__art { position: relative; display: block; }
+.ck-streak__count {
+  position: absolute; left: 50%; top: 71%; translate: -50% -50%; font: var(--hsb-type-home-hero); font-weight: var(--hsb-type-h-sec-weight);
+  color: var(--color-neutral-0); -webkit-text-stroke: var(--spacing-6) var(--f-count-rim); paint-order: stroke fill; white-space: nowrap;
+  text-shadow: var(--hsb-shadow-hot-pill-drop);
+}
+.ck-streak__count--long { font: var(--font-title-m); }
+.ck-streak__label { position: relative; margin-top: var(--spacing-4); font: var(--font-title-m); color: var(--ui-text-disabled); }
+.ck-streak--lit .ck-streak__label { color: var(--hsb-named-guide-flame-mid); }
+[data-theme="dark"] .ck-streak--lit .ck-streak__label { color: var(--ui-hot-amber); }
+/* Pressing worked: the count pops. */
+.ck-streak--grew .ck-streak__count { animation: ck-count-pop var(--hsb-loyalty-earn-hero-lift-tap-bounce-ms) var(--hsb-loyalty-earn-hero-cup-pop-curve); }
+@keyframes ck-count-pop { 0% { scale: .4; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .ck-flame__body, .ck-flame__inner, .ck-streak__count { animation: none !important; } }
+
+/* ---- The chain, in its box (rows, then a hairline, then the line that says what to do). ---- */
+/* The chain and its line sit on an island rising from the card (owner, 17 Dec): a sheen on its upper half, a lit top
+   edge, a hairline round it, its side wall (the page's dark, a few points under it) and its shadow on the card. */
+.ck-chain-tray {
+  border-radius: var(--radius-box);
+  background: linear-gradient(var(--card-stroke), transparent), var(--card-surface);
+  box-shadow:
+    inset 0 var(--size-stroke) 0 var(--glass-border),
+    inset 0 0 0 var(--size-stroke) var(--card-stroke),
+    0 var(--spacing-4) 0 var(--sunk-inset),
+    0 var(--spacing-12) var(--spacing-20) var(--ui-overlay-scrim);
+}
+.ck-chain-box { display: flex; flex-direction: column; gap: var(--spacing-12); padding: var(--spacing-16) var(--spacing-12) var(--spacing-12); }
+.ck-chain { display: flex; flex-direction: column; gap: var(--spacing-12); }
+.ck-chain__row { display: grid; grid-template-columns: repeat(var(--ck-cols), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.ck-link { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-4); min-width: 0; }
+.ck-link__day { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--font-role-meta); color: var(--ui-text-tertiary); }
+.ck-link__coins { font: var(--font-role-small-em); color: var(--ui-text-secondary); }
+/* The bar joining a link to the one before it, through the dots' middle (the dot is the link's top); it burns once the link is done. */
+.ck-link + .ck-link::before {
+  content: ""; position: absolute; z-index: 0; right: 50%; width: 100%; height: var(--spacing-4);
+  top: calc(var(--size-icon-lg) / 2 - var(--spacing-2));
+  background: var(--sunk-inset); /* sunk into the island */
+}
+.ck-link--done + .ck-link--done::before, .ck-link--done + .ck-link--today::before { background: linear-gradient(to right, var(--hsb-named-guide-flame-mid), var(--hsb-named-guide-flame-top)); }
+.ck-link__dot {
+  position: relative; z-index: 1; display: grid; place-items: center; width: var(--size-icon-lg); height: var(--size-icon-lg);
+  border-radius: var(--radius-pill); background: var(--sunk-inset); color: var(--ui-text-disabled);
+}
+.ck-link__dot .icon { width: var(--size-tick); height: var(--size-tick); stroke-width: 2.6; }
+/* Done: the flame disc with a tick. */
+.ck-link--done .ck-link__dot { background: linear-gradient(var(--hsb-named-guide-flame-top), var(--hsb-named-guide-flame-foot)); color: var(--color-neutral-0); }
+.ck-link--done .ck-link__coins { color: var(--ui-text-primary); }
+/* Today: the brand ring; while it can be checked in, it pulses. */
+.ck-link--today .ck-link__dot { background: var(--hsb-tag-brand-fill); box-shadow: inset 0 0 0 var(--size-rim-selected) var(--ui-stroke-brand); }
+.ck-link--today .ck-link__day { font: var(--font-role-meta-em); color: var(--ui-text-brand); }
+.ck-link--today .ck-link__coins { color: var(--ui-text-brand); }
+.ck-chain--can .ck-link--today .ck-link__dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 var(--size-rim-selected) var(--ui-stroke-brand);
+  animation: ck-ring var(--hsb-motion-live-pulse-dur) var(--hsb-motion-live-pulse-ease) infinite;
+}
+@keyframes ck-ring { from { transform: scale(1); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ck-link__dot::after { animation: none !important; opacity: 0; } }
+/* The last day, the big reward: the gift over the dot, its coins in the hot amber. */
+/* While the checked-in moment plays, today's day still looks as before; the first coin in gives it its tick, with a pop
+   and a ring of light (shared/checkin.js celebrate). */
+.ck-chain .ck-link--stamp .ck-link__dot { background: var(--hsb-tag-brand-fill); box-shadow: inset 0 0 0 var(--size-rim-selected) var(--ui-stroke-brand); }
+.ck-chain .ck-link--stamp .ck-link__dot .icon { opacity: 0; }
+.ck-chain .ck-link--stamp::before { background: var(--sunk-inset); }
+.ck-link--stamped .ck-link__dot { animation: ck-stamp var(--hsb-loyalty-earn-hero-lift-tap-bounce-ms) var(--hsb-loyalty-earn-hero-cup-pop-curve); }
+.ck-link--stamped .ck-link__dot .icon { animation: ck-stamp-tick var(--hsb-loyalty-earn-hero-lift-tap-bounce-ms) var(--hsb-loyalty-earn-hero-cup-pop-curve); }
+.ck-link--stamped .ck-link__dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 var(--size-rim-selected) var(--ui-hot-amber); opacity: 0;
+  animation: ck-ring var(--hsb-motion-live-pulse-dur) var(--hsb-loyalty-earn-hero-pop-flash-curve);
+}
+@keyframes ck-stamp { from { scale: var(--hsb-loyalty-earn-hero-pop-flash-end-scale); } }
+@keyframes ck-stamp-tick { from { scale: 0; } }
+.ck-link__gift { position: absolute; width: var(--size-control-sm); height: var(--size-control-sm); max-width: none; object-fit: contain; }
+.ck-link--last:not(.ck-link--done) .ck-link__dot { background: none; box-shadow: none; }
+.ck-link--last.ck-link--done .ck-link__gift { display: none; }
+/* The last day while the checked-in moment plays: still its gift, until the coins land and it turns into the tick. */
+.ck-chain .ck-link--last.ck-link--stamp .ck-link__dot { background: none; box-shadow: none; }
+.ck-chain .ck-link--last.ck-link--stamp .ck-link__gift { display: block; }
+.ck-link--last .ck-link__coins { color: var(--hsb-named-guide-flame-mid); }
+[data-theme="dark"] .ck-link--last .ck-link__coins { color: var(--ui-hot-amber); }
+
+/* What to do and what it brings: under a hairline, the icon then the words. */
+.ck-motive {
+  display: flex; align-items: flex-start; gap: var(--spacing-8); margin: 0; padding: var(--spacing-12) var(--spacing-4) 0;
+  box-shadow: inset 0 var(--size-stroke) 0 var(--card-stroke); font: var(--font-small-regular); color: var(--ui-text-secondary); text-wrap: pretty;
+}
+.ck-motive .icon { flex: none; margin-top: var(--spacing-2); color: var(--hsb-named-guide-flame-mid); }
+.ck-chain--checked ~ .ck-motive .icon { color: var(--accent-success); }
+
+/* Join's finger (components.css) at the button's middle, its tip only resting on the bottom padding so "Check in" stays
+   readable (owner, 17 Dec); the card keeps room for the hand under the button. */
+.ck-cta .join__finger { top: calc(100% - var(--spacing-4)); }
+.ck-cta { position: relative; margin-bottom: var(--size-control-lg); }
+
+/* ---- The button: "Check in" and today's coins; waiting: a spinner and "Checking in…". ---- */
+.ck-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-6); }
+.ck-btn__coins { display: inline-flex; align-items: center; gap: var(--spacing-2); padding: var(--spacing-2) var(--spacing-8) var(--spacing-2) var(--spacing-10); border-radius: var(--radius-pill); background: var(--on-brand); color: var(--accent-surface-brand); }
+.ck-btn.is-busy { opacity: 1; }
+.ck-btn .spinner { flex: none; }
+/* Done for today, finished or not allowed: the button stays, switched off. */
+.ck-btn:disabled .icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.ck-inline { display: inline-flex; align-items: center; gap: var(--spacing-2); vertical-align: middle; font: var(--font-role-meta-em); color: var(--ui-text-primary); }
+/* Completed: one line in place of the button. */
+.ck-finished { display: flex; align-items: center; justify-content: center; gap: var(--spacing-6); margin: 0; padding: var(--spacing-8) 0; font: var(--font-role-label-em); color: var(--ui-text-primary); text-align: center; }
+.ck-finished .icon { flex: none; color: var(--ui-text-brand); }
+/* Pressing failed and the button is still there: one line under it. */
+.ck-retry { display: flex; align-items: center; justify-content: center; gap: var(--spacing-4); margin: 0; color: var(--ui-text-red); }
+.ck-retry .icon { flex: none; }
+
+/* ---- Checked in: the full-screen moment (shared/checkin.js celebrate). The timeline, from Earn's hero tokens:
+   the screen fades to dark (lift in) and the closed gift lands at once, sharply (lift in), on top; as it pops in the
+   fireworks burst round it, one movement (owner, 17 Dec); under it the title and the
+   coins earned; only then (owner, 17 Dec: the words first) the gift shakes, the lid flies, light pours up and the
+   coins jump out one after another (burst stagger). Then (script) the dark fades and the coins fly into today's day.
+   ---- */
+.ck-cel {
+  --t-fill: var(--hsb-loyalty-earn-hero-cup-pop-dur-ms);
+  --t-gift: var(--hsb-loyalty-earn-hero-burst-rays-delay-ms); /* as the dark comes in */
+  --t-fw: calc(var(--t-gift) + var(--hsb-loyalty-earn-hero-burst-rays-delay-ms)); /* as the gift pops in, one movement with it */
+  --t-earned: calc(var(--t-fill) + var(--hsb-loyalty-earn-hero-hot-land-ms));
+  --t-open: calc(var(--t-earned) + var(--hsb-loyalty-earn-hero-hot-land-ms) + var(--hsb-loyalty-earn-hero-lift-tap-ms));
+  position: fixed; inset: 0; z-index: 70; color: var(--color-neutral-0);
+}
+.ck-cel.is-done { cursor: pointer; }
+/* A plain dark ground (owner, 17 Dec: fully dark, no glow smeared over it), fading in almost at once as the fireworks
+   burst (owner, 17 Dec: a plain fade, not spreading). */
+.ck-cel__fill {
+  position: absolute; inset: 0; background: var(--sunk-inset); opacity: 0;
+  animation: ck-cel-show var(--hsb-loyalty-earn-hero-lift-in-ms) var(--hsb-loyalty-earn-hero-pop-flash-curve) forwards;
+}
+/* The fireworks (owner, 17 Dec): needle fireworks, thin, sharp and tight, orange only, no round sparks: bursts of
+   needles from where the gift shows (a big one, a smaller one inside it, two small ones up on either side), each a
+   thin line sharpening to a bright tip, shooting out fast, slowing, drooping a little and dying out. Added light
+   (plus-lighter), no blur. Places in gift sizes (--ox, --oy), waits in Earn's burst steps (--wait). */
+.ck-cel__fireworks { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; pointer-events: none; }
+.ck-cel__burst {
+  --delay: calc(var(--t-fw) + var(--wait) * var(--hsb-loyalty-earn-hero-burst-stagger-base-ms));
+  position: absolute; left: calc(var(--size-guest-art) * var(--ox)); top: calc(var(--size-guest-art) * var(--oy));
+}
+.ck-cel__streak {
+  position: absolute; left: 0; top: 0; width: calc(var(--size-control-lg) * var(--l)); height: var(--size-stroke); margin-top: calc(var(--size-stroke) / -2);
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--c) 55%, transparent) 55%, var(--c) 92%, var(--ui-hot-amber));
+  transform-origin: 0 50%; rotate: var(--a); opacity: 0;
+  mix-blend-mode: plus-lighter;
+  animation: ck-cel-shoot var(--hsb-loyalty-earn-hero-cup-pop-dur-ms) var(--hsb-loyalty-earn-hero-pop-flash-curve) var(--delay) forwards;
+}
+@keyframes ck-cel-shoot {
+  0% { opacity: 1; transform: translateX(calc(var(--size-guest-art) * var(--from))) scaleX(.1); translate: 0 0; }
+  25% { opacity: 1; transform: translateX(calc(var(--size-guest-art) * (var(--from) + var(--d) * .65))) scaleX(1); }
+  100% { opacity: 0; transform: translateX(calc(var(--size-guest-art) * (var(--from) + var(--d)))) scaleX(.15); translate: 0 var(--spacing-8); }
+}
+.ck-cel__stage {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-16);
+  padding: calc(env(safe-area-inset-top, 0px) + var(--spacing-section)) var(--spacing-gutter) calc(env(safe-area-inset-bottom, 0px) + var(--spacing-section));
+  text-align: center;
+}
+.ck-cel__title, .ck-cel__gift, .ck-cel__earned { opacity: 0; animation: ck-cel-pop var(--hsb-loyalty-earn-hero-hot-land-ms) var(--hsb-loyalty-earn-hero-cup-pop-curve) forwards; }
+@keyframes ck-cel-pop { from { opacity: 0; scale: var(--hsb-loyalty-earn-hero-cup-pop-from-scale); } to { opacity: 1; scale: 1; } }
+/* One small line (owner, 17 Dec). */
+.ck-cel__title { margin: 0; font: var(--font-title-m); font-weight: var(--hsb-type-h-sec-weight); white-space: nowrap; animation-delay: var(--t-fill); }
+.ck-cel__earned { margin: 0; font: var(--font-title-m); animation-delay: var(--t-earned); }
+.ck-cel__earned b {
+  font: var(--hsb-type-home-hero); font-weight: var(--hsb-type-h-sec-weight);
+  background: linear-gradient(var(--ui-hot-glow), var(--ui-hot-amber)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* The gift (a little smaller, owner 17 Dec): lands, shakes, its lid pops up and flies away out of sight; light shoots
+   straight up out of it, coins jump out. */
+.ck-cel__gift { position: relative; width: calc(var(--size-guest-art) * 1.5); height: calc(var(--size-guest-art) * 1.5); margin-block: var(--spacing-40) var(--spacing-8); animation-delay: var(--t-gift); animation-duration: var(--hsb-loyalty-earn-hero-lift-in-ms); }
+.ck-gift { position: relative; z-index: 1; display: block; height: 100%; aspect-ratio: 937 / 932; margin-inline: auto; animation: ck-gift-shake var(--hsb-loyalty-earn-hero-lift-tap-ms) var(--hsb-loyalty-earn-hero-hot-float-curve) calc(var(--t-open) - var(--hsb-loyalty-earn-hero-lift-tap-ms)); }
+@keyframes ck-gift-shake { 20% { rotate: -6deg; } 40% { rotate: 5deg; } 60% { rotate: -4deg; } 80% { rotate: 3deg; } }
+/* The two layers in the closed box's frame (937 x 932 px of the original picture): the lid sits on top, the body
+   below it; the numbers place the picture's own parts and are not design values. */
+.ck-gift__body, .ck-gift__lid { position: absolute; display: block; height: auto; max-width: none; pointer-events: none; user-select: none; }
+.ck-gift__body { left: 3.74%; top: 30.58%; width: 91.36%; }
+.ck-gift__lid { left: 0; top: 0; width: 100%; transform-origin: 0% 100%; will-change: transform, opacity; animation: ck-gift-lid var(--hsb-loyalty-earn-hero-cup-pop-dur-ms) var(--hsb-loyalty-earn-hero-lift-cup-curve) var(--t-open) forwards; }
+@keyframes ck-gift-lid { 45% { translate: -10% -70%; rotate: -18deg; opacity: 1; } to { translate: -40% -190%; rotate: -48deg; opacity: 0; } }
+@keyframes ck-cel-show { to { opacity: 1; } }
+/* The light (owner, 17 Dec: "giống ánh sáng thật"; a soft glow round the closed box; once it opens, light going
+   straight up out of it in broad shafts, no round glow in the box). Everything is added light (plus-lighter): where
+   layers cross they burn brighter, as light does. Round the box a faint breathing glow; a soft column and broad
+   shafts up from the mouth, fading with height; specks of light rising. No blur filter (Android). */
+.ck-cel__halo {
+  position: absolute; left: 50%; top: 55%; width: 170%; aspect-ratio: 1; translate: -50% -50%; border-radius: var(--radius-pill); opacity: 0;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--ui-hot-orange) 38%, transparent),
+    color-mix(in srgb, var(--hsb-named-guide-flame-mid) 16%, transparent) 45%,
+    transparent);
+  mix-blend-mode: plus-lighter;
+  animation: ck-cel-show var(--hsb-loyalty-earn-hero-hot-land-ms) var(--hsb-loyalty-earn-hero-pop-flash-curve) var(--t-gift) forwards, ck-cel-breathe var(--hsb-loyalty-earn-hero-hot-float-ms) var(--hsb-loyalty-earn-hero-hot-float-curve) var(--t-gift) infinite alternate;
+}
+@keyframes ck-cel-breathe { to { scale: var(--hsb-loyalty-earn-hero-lift-tap-bounce-scale); } }
+/* The source sits at the box's mouth. */
+.ck-cel__light { position: absolute; left: 50%; top: 40%; width: 0; height: 0; mix-blend-mode: plus-lighter; }
+.ck-cel__light > * { position: absolute; left: 0; top: 0; translate: -50% -50%; mix-blend-mode: plus-lighter; }
+/* A tall soft column of light straight up from the box, brightest at the mouth, soft at its sides, growing out of it. */
+.ck-cel__beam {
+  width: calc(var(--size-guest-art) * 1.3); height: calc(var(--size-guest-art) * 4); translate: -50% -100%; opacity: 0; transform-origin: 50% 100%;
+  background: linear-gradient(to top, color-mix(in srgb, var(--ui-hot-glow) 30%, transparent), color-mix(in srgb, var(--ui-hot-amber) 14%, transparent) 40%, color-mix(in srgb, var(--ui-hot-orange) 5%, transparent) 70%, transparent);
+  mask: linear-gradient(to right, transparent, var(--color-neutral-0) 30% 70%, transparent);
+  animation: ck-cel-pour var(--hsb-loyalty-earn-hero-pop-flash-dur-ms) var(--hsb-loyalty-earn-hero-pop-flash-curve) var(--t-open) forwards;
+}
+@keyframes ck-cel-pour { from { opacity: 0; scale: 1 var(--hsb-loyalty-earn-hero-pop-flash-from-scale); } to { opacity: 1; scale: 1; } }
+/* The shafts (owner, 17 Dec: broad, straight up out of the box, not thin rays; light, well blended; rising from the
+   whole mouth, not from one point): each a soft wedge of light (a conic gradient with soft sides) whose point lies
+   deep below the mouth (--deep), so at the mouth the shafts already spread across its width; below the mouth it is
+   faded out, above it fades with height. All shoot straight up together as the lid flies and then stay put (owner,
+   17 Dec: no swaying). */
+.ck-cel__shaft {
+  --deep: calc(var(--size-guest-art) * .9);
+  width: calc(var(--size-guest-art) * 6); height: calc(var(--size-guest-art) * 3.6 + var(--deep));
+  translate: -50% calc(-100% + var(--deep)); transform-origin: 50% 100%; opacity: 0;
+  background: conic-gradient(from calc(var(--a) - var(--w) / 2) at 50% 100%,
+    transparent,
+    color-mix(in srgb, var(--ui-hot-orange) 18%, transparent) calc(var(--w) * .2),
+    color-mix(in srgb, var(--ui-hot-glow) 34%, transparent) calc(var(--w) * .45),
+    color-mix(in srgb, var(--ui-hot-amber) 28%, transparent) calc(var(--w) * .6),
+    color-mix(in srgb, var(--ui-hot-orange) 14%, transparent) calc(var(--w) * .82),
+    transparent var(--w), transparent);
+  mask: linear-gradient(to top,
+    transparent, transparent calc(var(--deep) * .8), var(--color-neutral-0) calc(var(--deep) * 1.15),
+    color-mix(in srgb, var(--color-neutral-0) 45%, transparent) 45%, transparent 92%);
+  mix-blend-mode: plus-lighter;
+  animation: ck-cel-shaft var(--hsb-loyalty-earn-hero-lift-out-ms) var(--hsb-loyalty-earn-hero-pop-flash-curve) var(--t-open) forwards;
+}
+@keyframes ck-cel-shaft { from { opacity: 0; scale: 1 0; } to { opacity: var(--o); scale: 1 1; } }
+/* Specks rising from the mouth, drifting and fading. */
+.ck-cel__ember {
+  position: absolute; left: calc(50% + var(--x) * var(--size-control-lg)); top: 42%;
+  width: calc(var(--spacing-2) * var(--s) + var(--spacing-2)); aspect-ratio: 1; border-radius: var(--radius-pill); opacity: 0;
+  background: radial-gradient(closest-side, var(--color-neutral-0), var(--ui-hot-glow) 35%, color-mix(in srgb, var(--ui-hot-amber) 40%, transparent) 60%, transparent);
+  mix-blend-mode: plus-lighter; pointer-events: none;
+  animation: ck-cel-ember calc(var(--hsb-loyalty-earn-hero-hot-float-ms) * var(--speed)) var(--hsb-loyalty-earn-hero-pop-flash-curve) calc(var(--t-open) + var(--hsb-loyalty-earn-hero-hot-float-ms) * var(--wait) / 2) infinite;
+}
+@keyframes ck-cel-ember {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+  12% { opacity: 1; }
+  70% { opacity: .7; }
+  100% { opacity: 0; transform: translate(calc(var(--drift) * var(--size-control-lg)), calc(var(--size-guest-art) * -2.2)) scale(.3); }
+}
+/* The coins: their own layer over the stage (they stay when the dark fades and fly on), from the box's mouth
+   (--mx, --my, set by the script); big and small (--k). */
+.ck-cel__coins { position: absolute; inset: 0; pointer-events: none; }
+.ck-cel__coin {
+  position: absolute; left: var(--mx); top: var(--my); translate: -50% -50%; opacity: 0;
+  animation: ck-cel-coin var(--hsb-loyalty-earn-hero-cup-pop-dur-ms) var(--hsb-loyalty-earn-hero-cup-pop-curve) calc(var(--t-open) + var(--i) * var(--hsb-loyalty-earn-hero-burst-stagger-base-ms)) forwards;
+}
+@keyframes ck-cel-coin {
+  from { opacity: 0; transform: translate(0, 0) scale(var(--hsb-loyalty-earn-hero-burst-from-scale)); }
+  30% { opacity: 1; }
+  to { opacity: 1; transform: translate(calc(var(--dx) * var(--size-control-lg)), calc(var(--dy) * var(--size-control-lg))) scale(var(--k)); }
+}
+/* Then: the dark and everything on it fade away (the page shows again), the coins fly on (script). */
+.ck-cel.is-flying { pointer-events: none; }
+/* Skipped: everything but the last burst goes at once. */
+.ck-cel.is-skipped { pointer-events: none; }
+.ck-cel.is-skipped :is(.ck-cel__fill, .ck-cel__fireworks, .ck-cel__stage, .ck-cel__coins, .ck-cel__skip) { display: none; }
+.ck-cel.is-flying :is(.ck-cel__stage, .ck-cel__skip) { opacity: 0; transition: opacity var(--hsb-loyalty-earn-hero-lift-out-ms) var(--hsb-loyalty-earn-hero-pop-flash-curve); }
+.ck-cel.is-flying .ck-cel__fill { animation: ck-cel-hide var(--hsb-loyalty-earn-hero-lift-out-ms) var(--hsb-loyalty-earn-hero-pop-flash-curve) forwards; }
+@keyframes ck-cel-hide { from { opacity: 1; } to { opacity: 0; } }
+/* The last burst round today's day: a ring of light and coins thrown out all round, fading. */
+.ck-cel__ring, .ck-cel__spark { position: absolute; translate: -50% -50%; pointer-events: none; }
+.ck-cel__ring {
+  width: var(--size-control-lg); aspect-ratio: 1; border-radius: var(--radius-pill);
+  background: radial-gradient(closest-side, transparent 55%, var(--ui-hot-glow) 70%, color-mix(in srgb, var(--ui-hot-amber) 50%, transparent) 82%, transparent);
+  mix-blend-mode: plus-lighter;
+  animation: ck-cel-ring var(--hsb-loyalty-earn-hero-cup-pop-dur-ms) var(--hsb-loyalty-earn-hero-pop-flash-curve) forwards;
+}
+@keyframes ck-cel-ring { from { opacity: 1; scale: var(--hsb-loyalty-earn-hero-pop-flash-from-scale); } to { opacity: 0; scale: var(--hsb-loyalty-earn-hero-pop-flash-end-scale); } }
+.ck-cel__spark { animation: ck-cel-spark var(--hsb-loyalty-earn-hero-cup-pop-dur-ms) var(--hsb-loyalty-earn-hero-pop-flash-curve) forwards; }
+@keyframes ck-cel-spark {
+  from { opacity: 1; transform: translate(0, 0) scale(var(--hsb-loyalty-earn-hero-burst-from-scale)); }
+  50% { opacity: 1; }
+  to { opacity: 0; transform: translate(calc(var(--sx) * var(--size-control-lg)), calc(var(--sy) * var(--size-control-lg))) scale(var(--k)); }
+}
+
+/* Skip: small, in the bottom corner, over everything. */
+.ck-cel__skip {
+  position: absolute; z-index: 2; right: var(--spacing-gutter); bottom: calc(env(safe-area-inset-bottom, 0px) + var(--spacing-16));
+  display: inline-flex; align-items: center; gap: var(--spacing-2); min-height: var(--size-control-sm); padding: 0 var(--spacing-8) 0 var(--spacing-12);
+  border: 0; border-radius: var(--radius-pill); background: var(--ui-overlay-scrim); color: var(--color-neutral-0); font: var(--font-role-label);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-cel__fill { animation: none; opacity: 1; }
+  .ck-cel__fireworks { display: none; }
+  .ck-cel *, .ck-cel *::before { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+  .ck-cel__shaft { animation: ck-cel-shaft 1ms forwards; }
+  .ck-cel__ember { display: none; }
+}

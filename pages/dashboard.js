@@ -14,33 +14,12 @@ const { common, page, ui } = await load('dashboard');
 // `no-task-trading` state: the programme runs no trading task, so the "earn coins" card (and the Earn tab) are hidden.
 const hasTask = common.program.tradingTask !== false;
 initTracking('home', common);
-const { rewards, checkIn } = page;
+const { rewards } = page;
 const feed = createActivityFeed(ui, common, common.activity);
 
 const balanceHref = ui.href('point-balance.html');
 
-// Daily check-in (future feature, spec §20): hidden unless the `check-in` state is on. Style follows the review
-// mockup's "Keep it up" streak card. Days already checked are filled, today is outlined, later days are plain.
-function checkInCard() {
-  if (!checkIn.enabled) return '';
-  const today = checkIn.checkedToday ? -1 : checkIn.checkedDays; // index of the day to claim now
-  const day = (points, index) => {
-    const state = index < checkIn.checkedDays ? 'done' : index === today ? 'today' : 'later';
-    return `<li class="checkin__day checkin__day--${state} num"><b>${coin('coin--tiny')}${ui.num(points)}</b><span>${ui.t('checkin.day', { day: index + 1 })}</span></li>`;
-  };
-  const days = `<b class="checkin__count">${checkIn.checkedDays}</b>`;
-  return `
-    <section class="card checkin">
-      <div class="stack stack--tight">
-        <h2 class="t-card num">${ui.tHtml('checkin.title', { days })}</h2>
-        <p class="t-note c-2 num">${ui.tHtml('checkin.subtitle', { points: `<span class="checkin__pts">${coin('coin--tiny')}${ui.num(Math.max(...checkIn.rewards))}</span>` })}</p>
-      </div>
-      <ol class="checkin__days">${checkIn.rewards.map(day).join('')}</ol>
-      ${checkIn.checkedToday
-        ? `<button class="btn btn--lg btn--block" type="button" disabled>${ui.t('checkin.done')}</button>`
-        : `<button class="btn btn--primary btn--lg btn--block" type="button" data-intent="checkin">${ui.t('checkin.button')}</button>`}
-    </section>`;
-}
+// Daily check-in has no card on Home (owner, 17 Dec 2026): it lives in Earn's Daily check-in tab only.
 
 // Rewards grid (spec §49): up to GRID_CELLS cards, two per row. The whole card is one button; its Redeem is a label
 // inside it. Users who still need KYC or a first deposit get the "How to start" sheet instead of Tada (redeemAttrs).
@@ -496,7 +475,6 @@ if (showStatus(ui, common, app, header, 'page', homeSkeleton)) {
     ${balanceBlock(ui, common, { href: balanceHref })}
     ${tierCard(ui, common)}
     ${earnLinks()}
-    ${checkInCard()}
     ${feed.html()}
     ${STRATEGIC_HOME ? `<div class="home-catalog">${catalogHtml()}</div>` : rewards.length ? `
     <div class="rewards-head">

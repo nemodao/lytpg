@@ -229,6 +229,9 @@ html[data-large-text] .badge { height: auto; min-height: var(--size-tag); white-
    floating gently as on the bottom bar. */
 .app-header--tabs > .earn-tabs { grid-column: 1 / -1; }
 .earn-tabs .tab { display: flex; align-items: center; justify-content: center; gap: var(--spacing-4); text-decoration: none; }
+/* Three tabs (Daily check-in on): each as wide as its words, so every label keeps one line at 360; narrower screens
+   wrap the longest to two lines. */
+.earn-tabs .tabs--three .tab { flex: 1 1 auto; min-width: 0; padding: 0 var(--spacing-6); }
 .earn-tabs__hot { flex: none; width: auto; height: var(--size-icon-sm); max-width: none; pointer-events: none; animation: nav-hot-float var(--nav-hot-float) ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .earn-tabs__hot { animation: none; } }
 .tabs .nav__sel { background: var(--capsule-pill); box-shadow: var(--capsule-pill-shadow); transition: transform var(--hsb-motion-switch-move-dur) var(--hsb-motion-switch-move-ease), width var(--hsb-motion-switch-move-dur) var(--hsb-motion-switch-move-ease); }

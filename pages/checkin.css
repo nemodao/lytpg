@@ -1,0 +1,38 @@
+/* Daily check-in, Earn's third tab (check-in brief). The strip, button and burst are in shared/checkin.css. */
+
+/* The slots the streak card and the How it works / History card are drawn into stay out of the page's spacing. */
+.ck-slot, .ck-info { display: contents; }
+
+/* Light mode (owner, 17 Dec): under the top bar, one even band of frosted glass, no fade: from the screen's top edge
+   down to the middle of the bar, so the bar sits half on it. A look of glass only, no blur (the owner's rule of
+   19 Nov: no blur over scrolling content, Android). It comes in with the first scroll, like the fade. */
+[data-mode="light"] .app-header::before {
+  height: calc(env(safe-area-inset-top, 0px) + var(--spacing-6) + var(--size-header-button) / 2);
+  background: color-mix(in srgb, var(--surface-page) 86%, transparent); /* the page's own background (owner, 17 Dec) */
+}
+
+/* The main card: title, strip, button. */
+.ck-card { gap: var(--spacing-16); }
+/* The streak card stands out (owner, 17 Dec): first on the page, Earn's charcoal in both themes with the flame's warm
+   light behind the flame. Its tokens are the dark ones (data-mode="dark" on the card). */
+.ck-card {
+  margin-top: var(--spacing-24);
+  background: radial-gradient(circle at 50% calc(var(--spacing-24) + var(--size-guest-art) / 2), color-mix(in srgb, var(--ui-hot-orange) 28%, transparent), transparent var(--size-guest-art)), var(--earn-card);
+  box-shadow: var(--hsb-shadow-hot-pill-drop), var(--hsb-shadow-hot-pill-inner);
+  color: var(--earn-card-text);
+}
+.ck-card-skeleton { margin-top: var(--spacing-24); }
+.ck-card__strip { padding-top: var(--spacing-4); }
+
+/* Recent check-ins: "Day 3" over its date, the coins on the right. */
+.ck-hist__label { display: flex; flex-direction: column; gap: var(--spacing-2); }
+.ck-hist__coins { display: inline-flex; align-items: center; gap: var(--spacing-4); color: var(--ui-text-green); }
+
+/* Signed out: the cup, the words and the way in. */
+.ck-guest { align-items: center; gap: var(--spacing-16); margin-top: var(--spacing-24); text-align: center; }
+.ck-guest__art { width: var(--size-guest-art); height: auto; }
+.ck-guest .stack { align-items: center; }
+.ck-guest h2 { text-wrap: balance; }
+
+.ck-skeleton-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-8); }
+.ck-skeleton-grid .skeleton__bar { height: var(--size-control-lg); border-radius: var(--radius-box); }

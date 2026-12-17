@@ -24,7 +24,7 @@ sent, and with which parameters.
 
 | Parameter | Values | Meaning |
 |---|---|---|
-| `page` | `home` \| `earn` \| `missions` \| `coins` \| `orders` \| `store` \| `reward` | Page the event happened on (`missions`: the Missions page, Earn's second tab; `orders`: Redemption history; `store`: the Reward Store, both tabs; `reward`: one reward's page) |
+| `page` | `home` \| `earn` \| `missions` \| `checkin` \| `coins` \| `orders` \| `store` \| `reward` | Page the event happened on (`missions`: the Missions page, Earn's second tab; `checkin`: the Daily check-in page, Earn's tab, spec §101; `orders`: Redemption history; `store`: the Reward Store, both tabs; `reward`: one reward's page) |
 | `client_id` | the user's client id | Signed-in users only, read from the app's token when the webview opens; not sent for guests. Joins the events to the backend's trades and coins. Not sent by the reference demo (no token) |
 | `theme` | `light` \| `dark` | Colour mode on screen |
 | `has_task` | `true` \| `false` | Whether the user has a trading task |
@@ -67,7 +67,7 @@ Never sent: trading account numbers, exact balances, names, any personal data.
 | `loyalty_page_view` | A page opens (every load: the store's page view is sent again when the user comes back from a reward page; read visits with `entry`) | Reward page: its reward's parameters (as on `loyalty_checkout_click`) | `initTracking` |
 | `loyalty_nav_click` | A tab of the bottom bar, or its exit button, is tapped. Store: a tab of its own bar when it changes the tab (the open tab sends nothing), its Back, or the reward page's Back. Back counts in-page Back only: the app's own back button is not tracked | `target`: `home` \| `earn` \| `coins` \| `exit` (Loyalty); `store_home` \| `categories` \| `back` (store, reward page) | `shared/nav.js`; `pages/store.js`, `storeHead` in `shared/store.js` |
 | `loyalty_card_click` | On Home, the balance (goes to Coins; for guests it opens the sign-up sheet), the "earn coins" card of the rewards grid (goes to Earn) or `Explore all rewards` under the grid (goes to Tada, or opens the "How to start" sheet; with Plan B, `common.rewardStore`, it opens the Reward Store) is tapped; or the tier card under the balance (goes to Earn on the account field); or a shortcut in the Missions island (Trade to Earn goes to Earn, Missions to the Missions page; only with the Missions switch on, spec §96) | `target`: `coins` \| `earn` \| `rewards` \| `trade` \| `missions` (the island) \| `tier` (with `tier`: the account's tier, and `next_tier`: the tier the card shows as next, or `none` on Platinum; a tap on its tier bar sends `loyalty_tier_bar_click` instead) \| `discount_item` (a discount item's button on Home's sale card, spec §89, §93; was `deal` until handoff 16: `Trade N lots more` goes to Earn on the eligible account of the highest tier, `Start earning` to Earn as it opens. With `tap`: `trade` \| `start`, the button; `tier`: that account's tier, only with `trade`; the item's `position`, `reward_id`, `reward_name`, `discount_pct`, `short_range` as on `loyalty_reward_click`) | `balanceBlock`, `pages/dashboard.js` |
-| `loyalty_tab_click` | A tab inside a page is tapped | `tab`: `rules` \| `history` (Earn); `available` \| `expired` \| `history` (Coins); `trade` \| `missions` (Earn's tabs at the top of Earn and Missions; each opens its page) | `pages/trading-task.js`, `pages/point-balance.js`, `earnTabs` |
+| `loyalty_tab_click` | A tab inside a page is tapped | `tab`: `rules` \| `history` (Earn, and Daily check-in's How it works / History card); `available` \| `expired` \| `history` (Coins); `trade` \| `missions` \| `checkin` (Earn's tabs at the top of Earn, Missions and Daily check-in; each opens its page) | `pages/trading-task.js`, `pages/point-balance.js`, `pages/checkin.js`, `earnTabs` |
 | `loyalty_date_filter_apply` | A date range is chosen (a preset chip, or `Apply` in the calendar) | `tab`: `history` \| `expired`; `range`: `7` \| `30` \| `custom` | `shared/date-filter.js` |
 | `loyalty_account_select` | A trading account is chosen in the account sheet | `eligible`: `true` \| `false` | `pages/trading-task.js` |
 | `loyalty_tier_badge_click` | The tier label on the balance card is tapped (Coins: on the card's top edge; Home has no label since 27 Nov, its tier card sends `loyalty_card_click` `target=tier`) (goes to Earn, scrolled to the account field) | `tier`: `micro` \| `standard` \| `vip` \| `platinum` (the tier shown: the account chosen for the session, spec §55) | `balanceBlock` in `shared/components.js` |
@@ -75,7 +75,7 @@ Never sent: trading account numbers, exact balances, names, any personal data.
 | `loyalty_tier_bar_click` | The tier bar (the four tiers) on Home's tier card is tapped; it opens Earn on the account field like the rest of the card (spec §93). A tap on the card outside the bar sends `loyalty_card_click` `target=tier`; all taps on the card = both events | `tier`, `next_tier`: as on `loyalty_card_click` `target=tier` | `tierCard` in `shared/components.js` |
 | `loyalty_upgrade_row_view` | The upgrade row under the account field on Earn is shown, once per page load for each tier (it changes with the selected account) | `tier`, `next_tier`: as below | `pages/trading-task.js` |
 | `loyalty_upgrade_open` | The upgrade row under the account field on Earn is tapped (opens the tier sheet) | `tier`: `micro` \| `standard` \| `vip` \| `platinum` (the selected account's); `next_tier`: the next one, or `none` on Platinum | `pages/trading-task.js` |
-| `loyalty_terms_open` | `Terms & Conditions` is tapped (Earn, Missions; the app opens the document in its own webview) | | `pages/trading-task.js`, `pages/newbie.js` |
+| `loyalty_terms_open` | `Terms & Conditions` is tapped (Earn, Missions, Daily check-in; the app opens the document in its own webview) | | `pages/trading-task.js`, `pages/newbie.js`, `pages/checkin.js` |
 | `loyalty_daily_cap_view` | The "reached today's maximum" message is shown | | `pages/trading-task.js` |
 
 ### D. Guided tour
@@ -97,7 +97,7 @@ without a trading task (no step 2); `3` when both.
 |---|---|---|---|
 | `loyalty_login_prompt_view` | A guest gets the sign-up sheet (on every opening), or taps `Checkout` on a reward's page | `from`: `redeem` \| `balance` \| `reward` \| `explore` \| `history` (the button tapped) \| `checkout` (Reward Store) | `mountJoinSheet` in `shared/components.js` |
 | `loyalty_signup_click` | `Sign up` is tapped | `source`: `card` (Earn's "How to start", the Coins card) \| `redeem` (the sheet, with `from`) \| `checkout` (the reward page's sheet, with `from` = `checkout` and the reward's parameters) \| `missions` (the Missions sign-up task, signed out; with `task`, spec §99) | `joinPanel`, `pages/point-balance.js`, `pages/newbie.js` |
-| `loyalty_login_click` | `Log in` is tapped | `source` and `from`: as above (including `checkout`, and `missions` on the Missions tasks, signed out, with `task`, spec §99) | `joinPanel`, `pages/point-balance.js`, `pages/newbie.js` |
+| `loyalty_login_click` | `Log in` is tapped | `source` and `from`: as above (including `checkout`, `missions` on the Missions tasks, signed out, with `task`, spec §99, and `checkin` on the Daily check-in tab, signed out, spec §101) | `joinPanel`, `pages/point-balance.js`, `pages/newbie.js`, `pages/checkin.js` |
 
 The guest sheet sends both `loyalty_login_prompt_view` and `loyalty_join_card_view` (`source` = `redeem`) on each
 opening: count one or the other, never both added together. Guests' events carry `join_step` = `signup`.
@@ -168,6 +168,20 @@ Funnels: Home reward card → reward page directly (`loyalty_reward_click` `page
 `loyalty_page_view` `page=earn` → `loyalty_trade_click`. A guest's Checkout also sends `loyalty_login_prompt_view`
 (`from=checkout`): count it or `outcome=guest`, never both added together. The store pages have no events for closing a
 sheet, the banner, the balance pill, or scrolling a row.
+
+### I. Daily check-in (spec §101)
+
+Only while the check-in switch is on and getList shows the programme (`page` = `checkin`). Its page view, tabs, Terms
+and the signed-out `Log in` use the events above.
+
+| Event | Sent when | Extra parameters | Where |
+|---|---|---|---|
+| `loyalty_checkin_click` | `Check in` is tapped (only while it can be pressed) | `source`: `earn` (Earn's Daily check-in tab) | `checkInAction` in `shared/checkin.js` |
+| `loyalty_checkin_anim_skip` | `Skip` is tapped on the full-screen "Check-in successful" moment (today's tick and the coin burst still play) | | `celebrate` in `shared/checkin.js` |
+| `loyalty_checkin_history_all` | `All coin history` under the check-in history is tapped (opens Coins on its History tab) | | `pages/checkin.js` |
+
+A check-in that worked is not sent from the page: the backend has it (checkinTask/checkin). Count presses with
+`loyalty_checkin_click`, successes on the backend.
 
 ## Questions these events answer
 

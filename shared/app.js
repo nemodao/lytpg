@@ -1,7 +1,7 @@
 // Shared runtime: loads mock data and copy, applies ?state=, and formats values.
 // Pages never hold numbers or text themselves; they render what this module returns.
 
-import { PREVIEW_MISSIONS, fetchCommon, fetchCopy, fetchPage, fetchPreview } from './data-source.js';
+import { PREVIEW_CHECKIN, PREVIEW_MISSIONS, checkInTabShown, fetchCommon, fetchCopy, fetchPage, fetchPreview } from './data-source.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -23,7 +23,8 @@ document.addEventListener('contextmenu', (event) => event.preventDefault());
 
 // States that mean the same on several pages. Links between pages carry them along, so a Point Balance state
 // set on the Dashboard is still on when you open Point Balance (and back).
-const SHARED_STATES = ['guest', 'empty', 'needs-kyc', 'needs-deposit', 'expiring', 'activity-empty', 'plan-b', 'big-balance', 'missions', 'no-missions'];
+const SHARED_STATES = ['guest', 'empty', 'needs-kyc', 'needs-deposit', 'expiring', 'activity-empty', 'plan-b', 'big-balance', 'missions', 'no-missions',
+  'check-in', 'ck-checked', 'ck-last-can', 'ck-last', 'ck-reset', 'ck-new', 'ck-not-allow', 'ck-completed', 'ck-n5', 'ck-n10', 'ck-off', 'ck-fail', 'ck-error', 'ck-loading'];
 
 export const activeStates = (params.get('state') || '')
   .split(',')
@@ -103,6 +104,8 @@ function makeUi(copy, common) {
       const carried = [...new Set([...states, ...activeStates.filter((name) => SHARED_STATES.includes(name))])];
       // PREVIEW ONLY: the Missions switch, on here by a state or by the Missions page itself, stays on across pages.
       if (PREVIEW_MISSIONS && !carried.some((name) => /(^|-)missions$/.test(name))) carried.push('missions');
+      // PREVIEW ONLY: the same for the check-in switch.
+      if (PREVIEW_CHECKIN && !carried.some((name) => /^(check-in|ck-)/.test(name))) carried.push('check-in');
       if (carried.length) query.set('state', carried.join(','));
       if (params.get('theme')) query.set('theme', params.get('theme'));
       if (params.get('lang')) query.set('lang', params.get('lang'));
@@ -122,5 +125,7 @@ export async function load(page) {
   for (const name of Object.keys(states)) {
     if (activeStates.includes(name)) merge(data, structuredClone(states[name]));
   }
+  // Daily check-in: whether Earn's tabs include it (shared/components.js earnTabs).
+  data.common.checkInTab = await checkInTabShown(data.common.guest);
   return { ...data, has: (name) => activeStates.includes(name), ui: makeUi(copy, data.common) };
 }

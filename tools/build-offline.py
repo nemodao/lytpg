@@ -16,10 +16,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'dist' / 'hsb-loyalty-review'
-PAGES = ['dashboard', 'trading-task', 'point-balance', 'redemptions', 'store', 'reward']
+PAGES = ['dashboard', 'trading-task', 'checkin', 'point-balance', 'redemptions', 'store', 'reward']
 # A page that uses another page's data and stylesheet too (the reward page reads the store's catalog, spec §59).
 MOCK_OF = {'reward': 'store'}
-EXTRA_CSS = {'reward': ['pages/store.css']}
+EXTRA_CSS = {'reward': ['pages/store.css'], 'checkin': ['shared/checkin.css']}
 # Shared modules in dependency order, with the variable each one is bound to in the bundle.
 MODULES = {
     '../shared/tokens.js': '__tokens',
@@ -33,6 +33,7 @@ MODULES = {
     '../shared/data-source.js': '__dataSource',
     '../shared/app.js': '__app',
     '../shared/components.js': '__components',
+    '../shared/checkin.js': '__checkin',
     '../shared/store.js': '__store',
     '../shared/date-filter.js': '__dateFilter',
     '../shared/pull-loader.js': '__pullLoader',
@@ -101,7 +102,8 @@ def data_bundle(page):
     files = ['mock/common.json', f'mock/{MOCK_OF.get(page, page)}.json', 'copy/en.json', 'copy/id.json', 'copy/zh.json', 'demo/intents.en.json']
     # ?source=api also works offline: the sample API answers and the UI-only parts it reads are inlined too.
     files += sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'mock' / 'api').glob('*.json'))
-    files += [f for f in ('mock/dashboard.json',) if f not in files]
+    # Earn's tabs ask the check-in mock whether to show the Daily check-in tab, on every page.
+    files += [f for f in ('mock/dashboard.json', 'mock/checkin.json') if f not in files]
     data = {f: json.loads(assets_to_local(read(f))) for f in files}
     return (
         'window.__DATA = ' + json.dumps(data, ensure_ascii=False) + ';\n'

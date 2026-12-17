@@ -83,10 +83,6 @@ FIELDS = {
         'catalog[].discountPct': ('P1 only: the % off shown on the picture (whole number, 10–20). Null elsewhere.', 'number | null'),
         'catalog[].originalPoints': ('P1 only: the struck price, above `points`. Null elsewhere, and on a P1 item whose originalPoints is not above points (then no % off either).', 'number | null'),
         'catalog[].discountExpiration': ('P1 only: when the deals end, UTC ISO (e.g. "2027-01-08T16:59:59Z"), the same on every P1 item: one countdown in the deals\' head. At zero the deals turn into plain cards and the page asks catalog_strategic again once; the backend answers with new deals.', 'string | null'),
-        'checkIn.enabled': ('Shows the daily check-in card (future feature, off by default).', ''),
-        'checkIn.rewards[]': ('Coins for each of the seven check-in days, in order.', ''),
-        'checkIn.checkedDays': ('How many days in a row the user has checked in.', ''),
-        'checkIn.checkedToday': ('Whether today is already checked in (button disabled).', ''),
     },
     'trading-task': {
         'today.lots': ('Lots traded today: every valid position closed today (the API\'s today.lots), whether its coins have arrived or not; it keeps rising after the daily maximum. Up to 2 decimals (spec §79).', ''),
@@ -183,6 +179,25 @@ FIELDS = {
         'tasks[].issuedAt': ('issueTime: when the coins arrived; done only, else null.', 'ISO 8601 UTC or null'),
         'tasks[].expiresAt': ('pointExpirationTime: last moment the coins can be used; done only, else null.', 'ISO 8601 UTC or null'),
     },
+    'checkin': {
+        'checkIn': ('The `result` of POST /pointSys/app/point/checkinTask/getList { clientId, timestamp }, as it is (`fetchCheckIn()`; the page works nothing out beyond what is said below). `display` 0 (or no display): no Daily check-in tab (state ck-off). Guests do not call it: their tab follows the CHECKIN switch only.', 'object'),
+        'checkIn.display.taskId': ('The check-in task id; sent back by checkinTask/checkin { clientId, taskId, timestamp }. Never shown.', ''),
+        'checkIn.display.today.cycle': ('The streak the user is in. Never shown (D4: only check-ins of this cycle fill the chain).', ''),
+        'checkIn.display.today.dayInCycle': ('Today\'s day in the streak (D6): the link drawn as today. Also the flame\'s count once checked in (D5 counts the rows of this cycle).', ''),
+        'checkIn.display.today.todayDate': ('Today by the server (GMT+7). Only the mock uses it (the row a mock check-in adds); the page never works out "today" itself.', 'YYYY-MM-DD'),
+        'checkIn.display.today.checkInState': ('can_checkin: the Check in button (with participateStatus allow, D7); checked_in_today: no button, "come back tomorrow for +Y" (D9: the coins of the next dayInCycle, Day 1 after the last); completed: the user has used up every streak of the campaign, one line only (D8).', '"can_checkin" | "checked_in_today" | "completed"'),
+        'checkIn.display.participateStatus': ('not_allow: the button is off and no reason is shown (D11).', '"allow" | "not_allow"'),
+        'checkIn.display.participateNotAllowReason': ('For logs only, never shown.', ''),
+        'checkIn.config.cycles[].cycle': ('Only cycles[0] is read.', ''),
+        'checkIn.config.cycles[].days[].dayInCycle': ('Day of the streak. N = days.length is not fixed (5, 7, 10, more wraps to a second row); the last day is the gift. Days are matched by dayInCycle, never by position.', ''),
+        'checkIn.config.cycles[].days[].pointValue': ('Coins for that day, shown under its link (may be 5.0: formatted as everywhere).', ''),
+        'checkIn.status.checkins[].cycle': ('Rows of today.cycle fill the chain (D4); every row is history.', ''),
+        'checkIn.status.checkins[].dayInCycle': ('Which link the row fills; "Day {n}" in History.', ''),
+        'checkIn.status.checkins[].checkinDate': ('History, newest first (the API sends oldest first, unbounded): the page sorts and shows 10, then "All coin history" (Coins).', 'YYYY-MM-DD'),
+        'checkIn.status.checkins[].pointEarned': ('"+N" in History; after a check-in, the coins of the new row are the ones the celebration shows.', ''),
+        'rules.expiryDays': ('Fixed text of the campaign, not from getList (value to come from HSB): "Coins can be used for N days". null hides the rule.', 'number or null'),
+        'rules.termsUrl': ('Terms & Conditions (a PDF) opened in the app\'s webview (intent `terms`, as on Earn); null hides the button. Fixed for the campaign, value to come.', 'URL or null'),
+    },
 }
 SOURCES = [
     ('common', 'mock/common.json', None, 'Shared by all pages — `fetchCommon()`'),
@@ -192,6 +207,7 @@ SOURCES = [
     ('redemptions', 'mock/redemptions.json', 'default', 'Redemption history — `fetchPage(\'redemptions\')` (list) and `fetchOrder(ref)` (one order, shape of `details[]`)'),
     ('store', 'mock/store.json', 'default', 'Reward Store and its reward page — `fetchPage(\'store\')`: the whole catalog (spec §59)'),
     ('newbie', 'mock/newbie.json', 'default', 'Newbie tasks — `fetchPage(\'newbie\')`: newbieTask/get or guest/newbieTask/get read by `toNewbie` (Newbie spec, Story 9)'),
+    ('checkin', 'mock/checkin.json', 'default', 'Daily check-in — `fetchCheckIn()` (checkinTask/getList) and `fetchPage(\'checkin\')` (the fixed rules), spec §101'),
 ]
 TYPES = {'str': 'string', 'int': 'number', 'float': 'number', 'bool': 'boolean', 'NoneType': 'null', 'list': 'array', 'dict': 'object'}
 

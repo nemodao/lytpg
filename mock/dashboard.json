@@ -85,12 +85,12 @@
       }
     },
     {
-      "title": "Daily check-in (future)",
+      "title": "Daily check-in",
       "states": [
         "check-in"
       ],
       "descriptions": {
-        "check-in": "Shows the daily check-in card (future feature, not launched)."
+        "check-in": "Turns the daily check-in switch on: Earn shows the Daily check-in tab. Home has no check-in card (owner, 17 Dec)."
       }
     },
     {
@@ -273,20 +273,6 @@
         "showOnHome": true
       }
     ],
-    "checkIn": {
-      "enabled": false,
-      "rewards": [
-        10,
-        10,
-        20,
-        20,
-        30,
-        50,
-        100
-      ],
-      "checkedDays": 3,
-      "checkedToday": false
-    },
     "catalog": [
       {
         "id": "101",
@@ -504,13 +490,7 @@
         }
       }
     },
-    "check-in": {
-      "page": {
-        "checkIn": {
-          "enabled": true
-        }
-      }
-    },
+    "check-in": {},
     "loading": {
       "common": {
         "view": "loading"

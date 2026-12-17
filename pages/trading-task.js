@@ -20,7 +20,8 @@ const app = document.getElementById('app');
 
 // Decorative sky behind the top of the page: a halo and rays of light spreading out from the cup (CSS only).
 // With missions, the header is Earn's tabs (Trade to Earn, Missions; 27 Nov); without, the page's title.
-const header = () => appHeader(ui, common.missions ? { tabs: earnTabs(ui, common, 'trade') } : { title: ui.t('task.title') });
+// With Daily check-in on (check-in brief), Earn has tabs even without Missions.
+const header = () => appHeader(ui, common.missions || common.checkInTab ? { tabs: earnTabs(ui, common, 'trade') } : { title: ui.t('task.title') });
 // The hero's art: with the Missions switch on, the trading terminal (spec §96, no HOT badge); off, the cup and its HOT
 // badge as before.
 const HERO_ART = MISSIONS_ON ? '../assets/images/earn/trade-kv.webp' : '../assets/images/cups/lime.webp';

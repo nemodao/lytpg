@@ -74,6 +74,7 @@ async function run(name, path, steps = [], expect = [], { tour = false } = {}) {
     else if (step === 'scroll-slowly') { // screen by screen, so views of sections in the middle are seen
       for (let y = 0; y <= await page.evaluate(() => document.body.scrollHeight); y += 300) { await page.evaluate((top) => window.scrollTo(0, top), y); await page.waitForTimeout(150); }
     }
+    else if (step === 'wait') await page.waitForTimeout(1500); // a request of the mock (check-in) and the moment after it
     else if (step === 'close') await page.evaluate(() => document.querySelector('[data-action^="close"]')?.click());
     else if (step === 'stay') await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault(), true)); // links do not navigate away
     else await page.evaluate((selector) => { const element = document.querySelector(selector); if (!element) throw new Error(`no ${selector}`); element.click(); }, step)
@@ -167,6 +168,12 @@ await run('missions: guest', 'newbie.html?state=guest', ['stay', '[data-intent="
   ['loyalty_signup_click', { source: 'missions', task: 'signup' }],
   ['loyalty_login_click', { source: 'missions', task: 'first_trade_demo' }],
 ]);
+await run('check-in: press, skip, tabs, history, Trade to Earn (spec §101)', 'checkin.html', ['stay', '[data-intent="terms"]', '[data-action="checkin"]', 'wait', '.ck-cel__skip', 'wait', '[data-action="tab"][data-tab="history"]', '[data-track="loyalty_checkin_history_all"]', '.earn-tabs [data-track-tab="trade"]'], [
+  ['loyalty_page_view', { page: 'checkin' }], ['loyalty_terms_open', { page: 'checkin' }], ['loyalty_checkin_click', { source: 'earn', page: 'checkin' }],
+  ['loyalty_checkin_anim_skip', { page: 'checkin' }], ['loyalty_tab_click', { tab: 'history', page: 'checkin' }], ['loyalty_checkin_history_all', { page: 'checkin' }],
+  ['loyalty_tab_click', { tab: 'trade', page: 'checkin' }],
+]);
+await run('check-in: guest', 'checkin.html?state=guest', ['stay', '[data-intent="login"]'], [['loyalty_login_click', { source: 'checkin', page: 'checkin' }]]);
 await run('home: page error', 'dashboard.html?state=error', [], [['loyalty_error_view', { error_scope: 'page' }]]);
 await run('home: tour', 'dashboard.html', [], [
   ['loyalty_tour_start', { trigger: 'auto', step_count: '5' }],

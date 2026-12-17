@@ -39,6 +39,15 @@ const previewMissions = (new URLSearchParams(location.search).get('state') || ''
   || /\/newbie\.html$/.test(location.pathname);
 export const MISSIONS_ON = MISSIONS || previewMissions;
 export const PREVIEW_MISSIONS = !MISSIONS && previewMissions; // PREVIEW ONLY: links keep it on (shared/app.js)
+// API: Daily check-in (check-in brief, 16 Dec): true = Earn's Daily check-in tab (no card on Home, owner 17 Dec), when
+// checkinTask/getList shows it (display is not 0); false = no tab, the app as before (no getList call). HSB turns it
+// on while its check-in campaign runs. PREVIEW ONLY: the `check-in` state or any `ck-…` state, or the check-in page
+// itself, turns it on here.
+const CHECKIN = false;
+const previewCheckIn = (new URLSearchParams(location.search).get('state') || '').split(',').some((s) => /^(check-in|ck-)/.test(s.trim()))
+  || /\/checkin\.html$/.test(location.pathname);
+export const CHECKIN_ON = CHECKIN || previewCheckIn;
+export const PREVIEW_CHECKIN = !CHECKIN && previewCheckIn; // PREVIEW ONLY: links keep it on (shared/app.js)
 
 const getJSON = (path) =>
   fetch(path).then((res) => {
@@ -67,10 +76,9 @@ const result = (endpoint, body) => request(endpoint, body).then((answer) => answ
 // API: the app already holds the sign-in answer (/app/signin); only kycApproveTime and firstDepositTime are read.
 const signin = () => getJSON('../mock/api/signin.json').then((answer) => answer.result);
 
-// Not sent by the loyalty API: the tour's simulated balance (a UI constant) and the check-in card (its own API, off for
-// now). The rewards come from rewardsList() below.
+// Not sent by the loyalty API: the tour's simulated balance (a UI constant). The rewards come from rewardsList() below.
 const uiOnly = () => Promise.all([getJSON('../mock/common.json'), getJSON('../mock/dashboard.json')])
-  .then(([common, dashboard]) => ({ tour: common.tour, rewards: dashboard.default.rewards, checkIn: dashboard.default.checkIn }));
+  .then(([common, dashboard]) => ({ tour: common.tour, rewards: dashboard.default.rewards }));
 
 // A list asked for once per session and kept in sessionStorage for the rest of it (spec §50: the recent activity on
 // Home). Without storage (private mode), it is simply asked for again.
@@ -283,6 +291,72 @@ export const fetchOrder = async (ref) => {
 
 // One file per language, the same keys (tools/check-copy.py checks them). `lang` comes from shared/app.js.
 export const fetchCopy = (lang) => getJSON(`../copy/${lang}.json`);
+
+// Daily check-in (check-in brief, 16 Dec; MiTrade check-in API guide §3–6). Both pages read the getList answer as it is
+// (`result`: display, config, status) and draw it with shared/checkin.js; nothing is worked out on the device.
+// API: POST /pointSys/app/point/checkinTask/getList { clientId, timestamp } and
+//      POST /pointSys/app/point/checkinTask/checkin { clientId, taskId, timestamp }: `result` of getList, or throws.
+//      checkin answers { ok: true } on CHECKIN_SUCCESS, else { ok: false, message }: the page then calls getList again.
+// Mock: mock/checkin.json, its `default` and the ck-… states (PREVIEW ONLY). A check-in in the mock adds today's row,
+// as the server would, and keeps it for this tab's session so Home and Earn agree.
+const CK_KEY = 'hsb-loyalty-checkin-v1';
+const ckStates = () => (new URLSearchParams(location.search).get('state') || '').split(',').map((s) => s.trim()).filter(Boolean);
+async function checkInMock() {
+  const file = await getJSON('../mock/checkin.json');
+  const preview = { failNext: null, error: false, loading: false }; // PREVIEW ONLY
+  let data = structuredClone(file.default.checkIn);
+  for (const name of Object.keys(file.states)) {
+    if (!ckStates().includes(name)) continue;
+    const patch = file.states[name];
+    if (patch.checkIn) data = mergeCk(data, structuredClone(patch.checkIn));
+    Object.assign(preview, { failNext: patch.failNext ?? preview.failNext, error: patch.error ?? preview.error, loading: patch.loading ?? preview.loading });
+  }
+  return { data, preview };
+}
+function mergeCk(target, patch) {
+  if (!patch || typeof patch !== 'object' || Array.isArray(patch) || !target || typeof target !== 'object') return patch;
+  for (const [key, value] of Object.entries(patch)) target[key] = mergeCk(target[key], value);
+  return target;
+}
+const ckSession = () => { try { return JSON.parse(sessionStorage.getItem(CK_KEY) || 'null'); } catch { return null; } };
+const ckKeyFor = () => `${ckStates().filter((s) => s.startsWith('ck-')).sort().join(',')}`;
+export async function fetchCheckIn() {
+  if (USE_API) throw new Error('checkinTask/getList: not wired in this demo');
+  const { data, preview } = await checkInMock();
+  if (preview.loading) await new Promise(() => {}); // PREVIEW ONLY: stays loading
+  if (preview.error) throw new Error('getList failed'); // PREVIEW ONLY
+  const kept = ckSession();
+  return kept && kept.key === ckKeyFor() ? kept.data : data;
+}
+export async function sendCheckIn() {
+  const { data, preview } = await checkInMock();
+  await new Promise((done) => setTimeout(done, 900)); // PREVIEW ONLY: the request takes a moment
+  // PREVIEW ONLY: ck-fail fails the first press of the session only, so the retry can be shown to succeed.
+  if (preview.failNext && sessionStorage.getItem(`${CK_KEY}-failed`) !== ckKeyFor()) {
+    try { sessionStorage.setItem(`${CK_KEY}-failed`, ckKeyFor()); } catch { /* not kept */ }
+    return { ok: false, message: preview.failNext };
+  }
+  const current = (ckSession()?.key === ckKeyFor() ? ckSession().data : data);
+  const today = current.display?.today;
+  if (!today || today.checkInState !== 'can_checkin' || current.display.participateStatus !== 'allow') return { ok: false, message: 'ALREADY_CHECKIN' };
+  const day = current.config.cycles[0].days.find((d) => d.dayInCycle === today.dayInCycle);
+  current.status.checkins.push({ cycle: today.cycle, dayInCycle: today.dayInCycle, checkinDate: today.todayDate, pointEarned: day ? day.pointValue : 0 });
+  today.checkInState = 'checked_in_today';
+  try { sessionStorage.setItem(CK_KEY, JSON.stringify({ key: ckKeyFor(), data: current })); } catch { /* not kept */ }
+  return { ok: true };
+}
+// Whether Earn shows the Daily check-in tab: the switch, and getList not answering display 0 (M6). Guests: the switch
+// only (they call no API). A failed getList keeps the tab: the tab shows its error state.
+// API: the same getList answer the tab will draw (call it once and keep it for the page).
+export async function checkInTabShown(guest) {
+  if (!CHECKIN_ON) return false;
+  if (guest) return true;
+  if (USE_API) return fetchCheckIn().then((answer) => answer.display !== 0, () => true);
+  const { data } = await checkInMock(); // PREVIEW ONLY: the loading and error states still show the tab
+  return data.display !== 0;
+}
+// PREVIEW ONLY: forget mock check-ins (the review page's reset).
+export const resetCheckInPreview = () => { try { sessionStorage.removeItem(CK_KEY); sessionStorage.removeItem(`${CK_KEY}-failed`); } catch { /* nothing kept */ } };
 
 // PREVIEW ONLY: state overrides for the ?state= switcher. With a real API this returns {} (no states).
 export const fetchPreview = (page) => getJSON(`../mock/${page}.json`).then((file) => file.states);
