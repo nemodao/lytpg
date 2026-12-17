@@ -98,6 +98,30 @@ Earn hero motion token (`--hsb-loyalty-earn-hero-*`); about 0 ms → 4 s:
   `rules` / `history` on page `checkin`; `loyalty_terms_open` and `loyalty_login_click` (source `checkin`) as on Earn.
   `tools/check-tracking.mjs` has two new scenarios.
 
+## In your build
+
+Applied in your code on branch `handoff-21` from `uat` (`70c3871`), package `hsb-loyalty-handoff-21`. The switch
+`NEXT_PUBLIC_CHECKIN` is off unless `true` and is not set in any environment file (`.env.example` only):
+
+- Sync: `f71f3f7` (package into `handoff/`, copy, mocks, `generated/checkin.*`, `public/images/checkin/`).
+- §1 Home: `67b5e83` (Home's preview check-in card, `TDashboardPage.checkIn` and Coin's `tiny` size removed).
+- §1–§2 switch and API: `c1fadce` (`config/env.ts#checkin`; `core/data-source/checkin.ts`, `checkin-mock.ts`
+  (PREVIEW ONLY), `api.ts#apiCheckIn`, `#apiSendCheckIn`, `useCheckIn`; `common.checkInTab` worked out in
+  `useLoyaltyData`; `core/checkin#checkInView`).
+- §2 Earn's tabs: `fcd2084` (`EarnTabs` third tab, `tabs--three`).
+- §3–§4 the page and the moment: `02ddfae` (`app/(loyalty)/checkin`, `features/CheckIn`: `StreakSection`, `InfoSection`,
+  `Celebration`, `CheckIn.module.css`).
+- §5 tests: `c80887a` (e2e, parity, tracking scenarios); docs `ab26968`.
+
+Checked: typecheck, eslint and stylelint clean; 1456 unit tests (new: `checkInView` cases N 5/10, match by
+`dayInCycle`, current cycle only, tomorrow incl. the wrap to Day 1, history newest first 10 rows, display 0, not_allow,
+completed, retry only with the button, ALREADY_CHECKIN silent; the API calls; the switch and the mock; the page); e2e
+mobile 123/123 (new `e2e/checkin.spec.ts`: switch off, press → moment → Skip → tick and count, the moment played
+through, ck-fail then retry, ck-off, reduced motion; three tracking scenarios); parity 377/377 against the handoff
+pages and 377/377 in the app, every `ck-…` state, History, id, zh, light and dark, plus Earn with the tab.
+One difference left on purpose: in `ck-loading` the handoff page shows no bottom bar (`mountNav` waits behind the
+never-ending getList), the app shows it.
+
 ## Checks
 
 - Switch off: Earn as in handoff 20 (two tabs with missions, the title without); `/checkin` goes to Earn.
