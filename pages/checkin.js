@@ -104,6 +104,9 @@ const skeleton = () => {
 
 const done = () => { mountTabs(app.querySelector('.earn-tabs')); };
 
+// The bottom bar first: it must not wait for getList (the loading state still has it).
+mountNav(ui, common, 'earn');
+
 if (common.guest) {
   app.innerHTML = `${header}${guestIntro()}`;
   done();
@@ -156,4 +159,3 @@ if (common.guest) {
     });
   }
 }
-mountNav(ui, common, 'earn');
