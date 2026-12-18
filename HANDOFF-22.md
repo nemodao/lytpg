@@ -38,6 +38,14 @@ The old note "a check-in that worked is not sent from the page" is replaced: the
 Checks: `node tools/check-tracking.mjs` gains five check-in scenarios (the view and result after a press, a failed
 press on the last day, opening after checking in, `checkin_tab` true and false on Earn, Missions with the tab).
 
+## In your build
+
+Applied in your code on branch `handoff-22` from `uat` (`5a6a951`, handoff 21 as deployed), package
+`hsb-loyalty-handoff-22`: `f7d9add` (sync) and `54aaf73` (`core/tracking` PARAMS and `checkin_tab`;
+`checkInParams` / `checkInResultParams` in `core/checkin`; the view and result in `CheckInContainer`; the button's
+attributes in `StreakSection`). Checked: typecheck and eslint clean; 1465 unit tests; e2e mobile 128 (five new
+tracking scenarios, the event count now 46); parity 381/381 against the handoff pages and 381/381 in the app.
+
 ## Checks
 
 - `node tools/check-tracking.mjs`: passes (46 events).
