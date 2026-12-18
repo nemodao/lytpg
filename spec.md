@@ -1305,3 +1305,13 @@ The coins arrive as soon as the user checks in.
   opened as on Earn. Missing, null or "" hides the line or the button. `claimExpirationTime` is the claim deadline,
   never shown.
 - **Open:** "Up to {total} coins" for the whole streak (D3) is not shown until the owner decides.
+
+## 102. Daily check-in tracking (the owner, 18 Dec 2026, handoff 22)
+
+- `checkin_tab` (`true` | `false`) on every event of Earn and Missions: whether the Daily check-in tab is there.
+- `loyalty_checkin_view` when the check-in card is first drawn: `checkin_state`, `checkin_day`, `checkin_days`,
+  `checkin_done`, `last_day`.
+- `loyalty_checkin_click` gains `checkin_day`, `checkin_days`, `checkin_done`, `last_day`.
+- `loyalty_checkin_result` after each press: `result` (`success` | `already` | `fail`) and `error_code`, with the
+  streak as it was pressed. This replaces §101's "successes are read on the backend only".
+- The UAT build turns `NEXT_PUBLIC_CHECKIN` on (it was missing in the first UAT build of handoff 21).

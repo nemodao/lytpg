@@ -20,7 +20,8 @@ import { highestTier } from './tiers.js';
 const PARAMS = ['source', 'from', 'target', 'tab', 'range', 'trigger', 'capped', 'eligible', 'tier', 'next_tier', 'position',
   'reward_id', 'reward_name', 'affordable', 'reward_count', 'has_earn_card', 'status', 'kind', 'item_type', 'error_scope',
   'tour_step', 'step_count', 'section', 'filter', 'category', 'badge', 'outcome', 'price_range', 'short_range', 'part',
-  'tap', 'discount_pct', 'affordable_count', 'time_left', 'task'];
+  'tap', 'discount_pct', 'affordable_count', 'time_left', 'task', 'checkin_tab', 'checkin_state', 'checkin_day',
+  'checkin_days', 'checkin_done', 'last_day', 'result', 'error_code'];
 const CLEARED = Object.fromEntries(PARAMS.map((name) => [name, undefined]));
 const MAX_VALUE = 100; // GA4: longer values are cut
 
@@ -71,6 +72,8 @@ export function initTracking(page, common, extra = {}) {
     balance_range: balanceRange(balance.available),
     loyalty_tier: common.guest ? undefined : highestTier(common.accounts),
     redeem_mode: common.rewardStore ? 'store' : 'tada',
+    // Earn and Missions: whether Earn's tabs include Daily check-in (spec §101), for every event of the page.
+    checkin_tab: page === 'earn' || page === 'missions' ? Boolean(common.checkInTab) : undefined,
     ...extra,
   });
   // Capture phase: a click is tracked with the page as it was when tapped, before the page's own handlers change it

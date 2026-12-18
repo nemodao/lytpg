@@ -4,9 +4,9 @@
 import { load } from '../shared/app.js';
 import { CHECKIN_ON } from '../shared/data-source.js';
 import { appHeader, coin, earnTabs, mountTabs, showStatus } from '../shared/components.js';
-import { celebrate, checkInAction, loadCheckIn, mountCheckIn, retryLine, streakChain, streakHead, streakMotive } from '../shared/checkin.js';
+import { celebrate, checkInAction, checkInParams, loadCheckIn, mountCheckIn, retryLine, streakChain, streakHead, streakMotive } from '../shared/checkin.js';
 import { mountNav } from '../shared/nav.js';
-import { initTracking } from '../shared/tracking.js';
+import { initTracking, trackView } from '../shared/tracking.js';
 
 // API: with the check-in switch off there is no tab: a direct link goes to Earn, with the same address parameters.
 if (!CHECKIN_ON) {
@@ -137,6 +137,8 @@ if (common.guest) {
       drawInfo();
     };
     draw(view);
+    // What the user found on opening the tab (TRACKING.md §I), once per page load.
+    trackView('loyalty_checkin_view', checkInParams(view));
     info.addEventListener('click', (event) => {
       const button = event.target.closest('[data-action="tab"]');
       if (!button || button.dataset.tab === tab) return;

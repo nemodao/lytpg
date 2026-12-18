@@ -34,6 +34,7 @@ sent, and with which parameters.
 | `loyalty_tier` | `micro` \| `standard` \| `vip` \| `platinum` \| `none` | The user's tier: the highest tier among their eligible trading accounts (`none`: no eligible account on one of the four tiers). Not sent for guests. **Set it in GTM as the GA4 user property `loyalty_tier`.** |
 | `view` | Redemption history: `list` \| `empty` \| `detail`. Store: `home` \| `categories` \| `empty`. Reward page: `detail` \| `missing` | The view of the page on screen when the event happened. Redemption history: the order list, the empty list, or one order. Store: the Home Store tab, the Categories tab, or no rewards at all (catalog empty or failed). Reward page: the reward, or "This reward is no longer available". On the store it follows the tab; a click carries the view at the moment of the tap (so `loyalty_nav_click` carries the tab being left) |
 | `redeem_mode` | `tada` \| `store` | Every page. `store` while the Reward Store stands in for Tada (Plan B, `common.rewardStore` on), else `tada`. The switch is the same for everyone: comparing the two is comparing periods, not an A/B test |
+| `checkin_tab` | `true` \| `false` | Earn and Missions only: whether Earn's tabs include Daily check-in (the check-in switch is on and getList shows the programme for this user, spec §101). Reads how many users see the tab, also while the campaign is turned on group by group |
 | `entry` | `home_redeem` \| `home_explore` \| `home_reward` \| `coins_redeem` \| `orders_redeem` \| `store` \| `return` \| `direct` | Store and reward page only: how the page was reached. `home_redeem`: Redeem on Home; `home_explore`: `Explore all rewards` on Home; `home_reward`: a reward card on Home (reward page); `coins_redeem`: Redeem on Coins; `orders_redeem`: `Explore rewards` on the empty Redemption history; `store`: a reward in the store (reward page); `return`: the same page again (Back from a reward page, the device's back, a reload); `direct`: a link from outside. Count store visits as page views with `entry` ≠ `return` |
 
 Never sent: trading account numbers, exact balances, names, any personal data.
@@ -174,14 +175,28 @@ sheet, the banner, the balance pill, or scrolling a row.
 Only while the check-in switch is on and getList shows the programme (`page` = `checkin`). Its page view, tabs, Terms
 and the signed-out `Log in` use the events above.
 
+Where the user is in the streak, sent with the events below as text (all from getList, `checkInView`):
+
+| Parameter | Values | Meaning |
+|---|---|---|
+| `checkin_state` | `can` \| `checked` \| `completed` \| `not_allow` | `loyalty_checkin_view` only. `can`: Check in can be pressed; `checked`: already checked in today; `completed`: the programme is used up; `not_allow`: the user may not take part (button off) |
+| `checkin_day` | `1`…N | Today's day in the streak (`today.dayInCycle`) |
+| `checkin_days` | N | Days in the streak (`config.cycles[0].days.length`) |
+| `checkin_done` | `0`…N | Days done in this streak so far (before the press, on the click and its result) |
+| `last_day` | `true` \| `false` | Today is the last day of the streak (the big reward) |
+| `result` | `success` \| `already` \| `fail` | `loyalty_checkin_result` only: checkinTask/checkin answered `CHECKIN_SUCCESS`; `ALREADY_CHECKIN`; anything else (or no answer) |
+| `error_code` | the API's code | `loyalty_checkin_result` with `already` or `fail`: `ALREADY_CHECKIN`, `CHECKIN_FAIL`, `ERROR_SYSTEM_BUSY`, …; `ERROR_SYSTEM` when no answer came |
+
 | Event | Sent when | Extra parameters | Where |
 |---|---|---|---|
-| `loyalty_checkin_click` | `Check in` is tapped (only while it can be pressed) | `source`: `earn` (Earn's Daily check-in tab) | `checkInAction` in `shared/checkin.js` |
+| `loyalty_checkin_view` | The check-in card is first drawn from getList, once per page load (not for guests, not on a getList error) | `checkin_state`, `checkin_day`, `checkin_days`, `checkin_done`, `last_day` | `pages/checkin.js` |
+| `loyalty_checkin_click` | `Check in` is tapped (only while it can be pressed) | `source`: `earn` (Earn's Daily check-in tab); `checkin_day`, `checkin_days`, `checkin_done`, `last_day` | `checkInAction` in `shared/checkin.js` |
+| `loyalty_checkin_result` | checkinTask/checkin has answered after a press (before getList is read again) | `result`, `error_code`; `checkin_day`, `checkin_days`, `checkin_done`, `last_day` as on the click | `mountCheckIn` in `shared/checkin.js` |
 | `loyalty_checkin_anim_skip` | `Skip` is tapped on the full-screen "Check-in successful" moment (today's tick and the coin burst still play) | | `celebrate` in `shared/checkin.js` |
 | `loyalty_checkin_history_all` | `All coin history` under the check-in history is tapped (opens Coins on its History tab) | | `pages/checkin.js` |
 
-A check-in that worked is not sent from the page: the backend has it (checkinTask/checkin). Count presses with
-`loyalty_checkin_click`, successes on the backend.
+The backend still has every check-in (checkinTask/checkin); `loyalty_checkin_result` puts the outcome next to the
+other events in GA4 (owner, 18 Dec 2026). Coins earned per day are the campaign's config, so they are not sent.
 
 ## Questions these events answer
 
@@ -208,6 +223,9 @@ A check-in that worked is not sent from the page: the backend has it (checkinTas
 | Do guests who browse the store sign up, and for which rewards? | `loyalty_login_prompt_view` `from=checkout` → `loyalty_signup_click` / `loyalty_login_click` `from=checkout` (by `reward_id`, `category`) |
 | Does Plan B cost KYC and deposits? (its Redeem no longer opens "How to start") | Users with `join_step` = `kyc` / `deposit`: `loyalty_kyc_click`, `loyalty_deposit_click`, split by `redeem_mode` (periods); the store's route: `loyalty_checkout_click` → `loyalty_earn_more_click` → `loyalty_join_card_view` `source=card` → `loyalty_kyc_click` / `loyalty_deposit_click` |
 | How does Plan B change the use of the Loyalty pages? | Any event split by `redeem_mode` (before / after the switch, not an A/B test) |
+| How many users see Daily check-in, and how many check in when they can? | `loyalty_page_view` `page=earn` by `checkin_tab` → `loyalty_tab_click` `tab=checkin` → `loyalty_checkin_view` (by `checkin_state`) → `loyalty_checkin_click` → `loyalty_checkin_result` `result=success` |
+| On which day of the streak do users stop, and do they come back for the big reward? | `loyalty_checkin_result` `result=success` by `checkin_day` and `last_day`; users who stop: the last `checkin_day` per user (a missed day starts the streak again from Day 1) |
+| Does checking in fail? | `loyalty_checkin_result` `result=fail` by `error_code`, against `loyalty_checkin_click` |
 | How often do pages fail to load? | `loyalty_error_view` (by `error_scope`; `reward` with `reward_count=0`: the store's catalog empty or failed) against `loyalty_page_view` |
 
 ## Setting up GTM and GA4
@@ -224,7 +242,8 @@ A check-in that worked is not sent from the page: the backend has it (checkinTas
    turned on, or its first days are lost) `redeem_mode`, `entry`, `section`, `filter`, `category`, `badge`, `outcome`,
    `price_range`, `short_range`, `part` (Home catalog in three parts, spec §89), `tap`, `discount_pct`,
    `affordable_count`, `time_left` (discount items and tier card on Home, spec §93), `task` (the Missions card a button
-   belongs to, spec §99); user-scoped `loyalty_tier`.
+   belongs to, spec §99); for Daily check-in (spec §101) `checkin_tab`, `checkin_state`, `checkin_day`,
+   `checkin_days`, `checkin_done`, `last_day`, `result`, `error_code`; user-scoped `loyalty_tier`.
 5. In GA4: set data retention to 14 months; turn off "Page changes based on browser history events" in the web
    stream's enhanced measurement (the tour changes the address without a new page); mark `loyalty_kyc_click`,
    `loyalty_deposit_click`, `loyalty_signup_click`, `loyalty_trade_click`, `loyalty_redeem_click`,

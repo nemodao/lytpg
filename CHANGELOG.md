@@ -3,6 +3,16 @@
 One entry per handoff to developers, newest first. Each entry says what changed for the user, which files changed,
 and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
 
+## Handoff 22 — Daily check-in tracking; the check-in switch on in the UAT build (18 Dec 2026)
+
+**Full description for developers: `HANDOFF-22.md`.** Spec §102.
+
+- Tracking: new `loyalty_checkin_view` and `loyalty_checkin_result`; `loyalty_checkin_click` gains where the user is in
+  the streak; `checkin_tab` on Earn and Missions. Nothing the user sees changes.
+- The UAT build must set `NEXT_PUBLIC_CHECKIN=true` at build time (missing in the first UAT build of handoff 21).
+- Files: `shared/{tracking,checkin}.js`, `pages/checkin.js`, `TRACKING.md`, `tools/check-tracking.mjs`, `spec.md`.
+  `DATA.md` and `STATES.md` unchanged.
+
 ## Handoff 21 — Daily check-in, Earn's third tab, behind a switch that is off (17 Dec 2026)
 
 **Full description for developers: `HANDOFF-21.md`.** Spec §101.

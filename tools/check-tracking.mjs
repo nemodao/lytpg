@@ -169,10 +169,25 @@ await run('missions: guest', 'newbie.html?state=guest', ['stay', '[data-intent="
   ['loyalty_login_click', { source: 'missions', task: 'first_trade_demo' }],
 ]);
 await run('check-in: press, skip, tabs, history, Trade to Earn (spec §101)', 'checkin.html', ['stay', '[data-intent="terms"]', '[data-action="checkin"]', 'wait', '.ck-cel__skip', 'wait', '[data-action="tab"][data-tab="history"]', '[data-track="loyalty_checkin_history_all"]', '.earn-tabs [data-track-tab="trade"]'], [
-  ['loyalty_page_view', { page: 'checkin' }], ['loyalty_terms_open', { page: 'checkin' }], ['loyalty_checkin_click', { source: 'earn', page: 'checkin' }],
-  ['loyalty_checkin_anim_skip', { page: 'checkin' }], ['loyalty_tab_click', { tab: 'history', page: 'checkin' }], ['loyalty_checkin_history_all', { page: 'checkin' }],
+  ['loyalty_page_view', { page: 'checkin', checkin_tab: undefined }],
+  ['loyalty_checkin_view', { checkin_state: 'can', checkin_day: '4', checkin_days: '7', checkin_done: '3', last_day: 'false' }],
+  ['loyalty_terms_open', { page: 'checkin', checkin_day: undefined }],
+  ['loyalty_checkin_click', { source: 'earn', page: 'checkin', checkin_day: '4', checkin_days: '7', checkin_done: '3', last_day: 'false', checkin_state: undefined }],
+  ['loyalty_checkin_result', { result: 'success', error_code: undefined, checkin_day: '4', checkin_days: '7', checkin_done: '3', last_day: 'false', checkin_state: undefined, source: undefined }],
+  ['loyalty_checkin_anim_skip', { page: 'checkin', result: undefined }], ['loyalty_tab_click', { tab: 'history', page: 'checkin' }], ['loyalty_checkin_history_all', { page: 'checkin' }],
   ['loyalty_tab_click', { tab: 'trade', page: 'checkin' }],
 ]);
+await run('check-in: the last day, a failed press', 'checkin.html?state=ck-last-can,ck-fail', ['[data-action="checkin"]', 'wait'], [
+  ['loyalty_checkin_view', { checkin_state: 'can', checkin_day: '7', checkin_days: '7', checkin_done: '6', last_day: 'true' }],
+  ['loyalty_checkin_click', { checkin_day: '7', last_day: 'true' }],
+  ['loyalty_checkin_result', { result: 'fail', error_code: 'CHECKIN_FAIL', checkin_day: '7', last_day: 'true' }],
+]);
+await run('check-in: opened after checking in today', 'checkin.html?state=ck-checked', [], [
+  ['loyalty_checkin_view', { checkin_state: 'checked', checkin_day: '4', checkin_done: '4', last_day: 'false' }],
+]);
+await run('check-in: Earn and Missions say whether the tab is there', 'trading-task.html?state=check-in', [], [['loyalty_page_view', { page: 'earn', checkin_tab: 'true' }]]);
+await run('check-in: no tab on Earn without the switch', 'trading-task.html', [], [['loyalty_page_view', { page: 'earn', checkin_tab: 'false' }]]);
+await run('check-in: Missions with the tab', 'newbie.html?state=check-in', [], [['loyalty_page_view', { page: 'missions', checkin_tab: 'true' }]]);
 await run('check-in: guest', 'checkin.html?state=guest', ['stay', '[data-intent="login"]'], [['loyalty_login_click', { source: 'checkin', page: 'checkin' }]]);
 await run('home: page error', 'dashboard.html?state=error', [], [['loyalty_error_view', { error_scope: 'page' }]]);
 await run('home: tour', 'dashboard.html', [], [

@@ -4,6 +4,7 @@
 import { coin } from './components.js';
 import { tok, tokMs } from './tokens.js';
 import { fetchCheckIn, sendCheckIn } from './data-source.js';
+import { track } from './tracking.js';
 
 // What the two screens draw, from getList's `result`. null when the card and tab must not show (display 0, M6).
 export function checkInView(raw) {
@@ -47,6 +48,21 @@ export function checkInView(raw) {
 }
 
 export const loadCheckIn = () => fetchCheckIn().then(checkInView);
+
+// Tracking (TRACKING.md §I): where the user is in the streak, as text. `checkin_done`: days done in this streak so
+// far; `last_day`: today is the last day (the big reward).
+const STATE_PARAM = { can: 'can', checked: 'checked', completed: 'completed', 'not-allow': 'not_allow' };
+export const checkInParams = (view) => ({
+  checkin_state: STATE_PARAM[view.state],
+  checkin_day: view.todayDay,
+  checkin_days: view.n,
+  checkin_done: view.doneCount,
+  last_day: view.todayDay === view.n,
+});
+// The answer of checkinTask/checkin: success, already (ALREADY_CHECKIN), or fail with the API's code.
+const resultParams = (answer) => (answer.ok ? { result: 'success' }
+  : answer.message === 'ALREADY_CHECKIN' ? { result: 'already', error_code: answer.message }
+    : { result: 'fail', error_code: answer.message || 'ERROR_SYSTEM' });
 
 // The streak (owner, 17 Dec 2026: "một chuỗi, rõ ràng về động lực"): the app's flame (trade guide's _FlamePainter, same
 // paths) with the days done in this streak (D5) under it. The flame is out while the streak is at 0
@@ -127,7 +143,7 @@ export function streakMotive(ui, view) {
 const CHECKIN_NUDGE_AFTER = 1; // seconds after the button shows
 export function checkInAction(ui, view, busy = false, nudged = false) {
   if (view.state === 'can') {
-    const button = `<button class="btn btn--primary btn--lg btn--block ck-btn${busy ? ' is-busy' : ''}" type="button" data-action="checkin" data-track="loyalty_checkin_click" data-track-source="earn"${busy ? ' aria-busy="true" disabled' : ''}>
+    const button = `<button class="btn btn--primary btn--lg btn--block ck-btn${busy ? ' is-busy' : ''}" type="button" data-action="checkin" data-track="loyalty_checkin_click" data-track-source="earn" data-track-checkin_day="${view.todayDay}" data-track-checkin_days="${view.n}" data-track-checkin_done="${view.doneCount}" data-track-last_day="${view.todayDay === view.n}"${busy ? ' aria-busy="true" disabled' : ''}>
       ${busy ? `<span class="spinner" aria-hidden="true"></span>${ui.t('checkin.sending')}` : `${ui.t('checkin.button')}<span class="ck-btn__coins num">+${ui.num(view.todayCoins)}${coin('coin--xs')}</span>`}
     </button>`;
     // While it can be pressed, the finger of Join's nudge (the tour's hand) comes in under it and keeps tapping it
@@ -156,6 +172,8 @@ export function mountCheckIn(root, { draw, onEarned, onError }) {
     draw(before, { busy: true });
     let answer;
     try { answer = await sendCheckIn(before.taskId); } catch { answer = { ok: false, message: 'ERROR_SYSTEM' }; }
+    // Sent as soon as the answer is in, before getList is read again (which may fail). The streak as it was pressed.
+    track('loyalty_checkin_result', { ...resultParams(answer), ...checkInParams(before), checkin_state: undefined });
     let after;
     // getList failed after pressing: no fresh answer, so no coins and no burst; the screen shows its getList error
     // (Home: the card goes; the tab: the error view).
