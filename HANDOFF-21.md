@@ -120,13 +120,16 @@ Applied in your code on branch `handoff-21` from `uat` (`70c3871`), package `hsb
 - §5 tests: `c80887a` (e2e, parity, tracking scenarios); docs `ab26968`.
 - Balance after a check-in: `64b3040` (`useCheckIn().send` asks for `common` again whatever the answer, so Home shows
   the new balance at once when the user goes back; reviewed with the Check-in Task session).
+- Rules from getList: `d1f1a0f` (sync) and `3e9b823`: `checkInView` gains `expiryDays`, `noExpiry` and `termsUrl`
+  from `display`; `InfoSection` reads them; `CHECKIN_RULES` and `TCheckInRules` are gone and the page data `checkin`
+  is empty (`{}`).
 
-Checked: typecheck, eslint and stylelint clean; 1457 unit tests (new: `checkInView` cases N 5/10, match by
+Checked: typecheck, eslint and stylelint clean; 1462 unit tests (new: `checkInView` cases N 5/10, match by
 `dayInCycle`, current cycle only, tomorrow incl. the wrap to Day 1, history newest first 10 rows, display 0, not_allow,
-completed, retry only with the button, ALREADY_CHECKIN silent; the API calls; the switch and the mock; the page); e2e
+completed, retry only with the button, ALREADY_CHECKIN silent; expiry and T&C from `display`, "" as null; the API calls; the switch and the mock; the page); e2e
 mobile 123/123 (new `e2e/checkin.spec.ts`: switch off, press → moment → Skip → tick and count, the moment played
-through, ck-fail then retry, ck-off, reduced motion; three tracking scenarios); parity 377/377 against the handoff
-pages and 377/377 in the app, every `ck-…` state, History, id, zh, light and dark, plus Earn with the tab.
+through, ck-fail then retry, ck-off, reduced motion; three tracking scenarios); parity 381/381 against the handoff
+pages and 381/381 in the app, every `ck-…` state, History, id, zh, light and dark, plus Earn with the tab.
 Found on the way: in `ck-loading` the design page showed no bottom bar (`mountNav` waited behind getList); fixed in
 `pages/checkin.js` (the bar is mounted first). Your app already showed it, so nothing to change on your side.
 
