@@ -37,6 +37,12 @@ export function checkInView(raw) {
     // D10: every streak, newest first (the API sends oldest first), 10 rows; the Coins page has the rest.
     history: [...all].sort((a, b) => (a.checkinDate < b.checkinDate ? 1 : a.checkinDate > b.checkinDate ? -1 : b.cycle - a.cycle))
       .slice(0, 10).map((row) => ({ date: row.checkinDate, day: row.dayInCycle, coins: Number(row.pointEarned) })),
+    // The rules from the task's config in CRM (Nemo, 18 Dec 2026): the coins' expiry and the T&C document. Missing or
+    // null hides each line; "" counts as null.
+    expiryDays: raw.display.pointExpirationType === 'days_after_claim' && Number(raw.display.pointExpirationWindow) > 0
+      ? Number(raw.display.pointExpirationWindow) : null,
+    noExpiry: raw.display.pointExpirationType === 'no_limit',
+    termsUrl: (typeof raw.display.termsUrl === 'string' && raw.display.termsUrl.trim()) || null,
   };
 }
 

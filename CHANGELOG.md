@@ -11,6 +11,8 @@ and whether the data contract (`DATA.md`) or the states (`STATES.md`) changed.
   last, Check in, How it works / History) and a full-screen success moment (gift, fireworks, coins flying into today's
   day). Off (default): nothing changes for the user.
 - Home's preview-only check-in card is removed: check-in lives in the tab only.
+- How it works: the coins' expiry and Terms & Conditions come from getList (the task's config in CRM): "N days", "do
+  not expire", or hidden. New copy key `checkin.rule.noExpiry`; states `ck-no-expiry`, `ck-no-terms`.
 - Tracking: `loyalty_checkin_click`, `loyalty_checkin_anim_skip`, `loyalty_checkin_history_all`; page `checkin`.
 - Files: `pages/checkin.*`, `shared/checkin.{js,css}` (new), `assets/images/checkin/*` (new), `mock/checkin.json`
   (new), `shared/{data-source,app,components,tracking}.js`, `shared/components.css`, `pages/dashboard.{js,css}`,

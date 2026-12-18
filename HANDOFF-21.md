@@ -34,14 +34,20 @@ Not wired in the design code (`fetchCheckIn()` throws with `?source=api`); wire 
 - Same prefix and authentication as the other point calls. Anything other than `success === true` is a failure.
 - After pressing, getList is always called again and the card redrawn from it (`mountCheckIn` in
   `shared/checkin.js`). The coins of the celebration come from the new history row (checkin does not say how many).
-- `rules.expiryDays` and `rules.termsUrl` (`mock/checkin.json`) are fixed text of the campaign, not from getList.
-  Values to come from HSB; until then keep them in config, null hides each line.
+- The coins' expiry and the T&C document come from getList too, from the task's config in CRM (Nemo, 18 Dec 2026;
+  the backend is adding them): `display.pointExpirationType` (`days_after_claim` | `no_limit`),
+  `display.pointExpirationWindow` (days, null with no_limit) and `display.termsUrl` (one PDF for all languages, null
+  when none). How it works shows "Coins can be used for **N days** from the day you receive them" (key `nb.rule.expiry`)
+  or "Coins from check-in do not expire" (`checkin.rule.noExpiry`, new); missing or null hides the line; no termsUrl
+  (or "") hides Terms & Conditions. States `ck-no-expiry`, `ck-no-terms`.
+- Do not read `status.checkins[].claimExpirationTime` as the coins' expiry: it is the claim deadline (a 2046 date when
+  the claim period has no limit).
 
 What is read (all in `checkInView`, `shared/checkin.js`): N = `config.cycles[0].days.length` (not fixed; 5, 7, 10;
 longer chains wrap); each day's coins by `dayInCycle`, never by position; done days = `status.checkins` rows of
 `today.cycle`; today = `today.dayInCycle`; the button only with `participateStatus` allow and `checkInState`
 can_checkin; tomorrow's coins = the day after today's `dayInCycle`, Day 1 after the last; History = every row,
-newest first by `checkinDate`, 10 rows.
+newest first by `checkinDate`, 10 rows; the expiry line and T&C from the three `display` fields above.
 
 ## 3. What the tab shows
 

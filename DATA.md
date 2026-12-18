@@ -208,7 +208,7 @@ Example file: `mock/newbie.json` (`default`)
 | `tasks[].issuedAt` | ISO 8601 UTC or null | `"2027-01-05T03:31:00Z"` | issueTime: when the coins arrived; done only, else null. |
 | `tasks[].expiresAt` | ISO 8601 UTC or null | `"2027-07-04T16:59:59Z"` | pointExpirationTime: last moment the coins can be used; done only, else null. |
 
-## Daily check-in — `fetchCheckIn()` (checkinTask/getList) and `fetchPage('checkin')` (the fixed rules), spec §101
+## Daily check-in — `fetchCheckIn()` (checkinTask/getList), spec §101
 
 Example file: `mock/checkin.json` (`default`)
 
@@ -229,5 +229,6 @@ Example file: `mock/checkin.json` (`default`)
 | `checkIn.status.checkins[].dayInCycle` | number | `1` | Which link the row fills; "Day {n}" in History. |
 | `checkIn.status.checkins[].checkinDate` | YYYY-MM-DD | `"2026-09-30"` | History, newest first (the API sends oldest first, unbounded): the page sorts and shows 10, then "All coin history" (Coins). |
 | `checkIn.status.checkins[].pointEarned` | number | `5` | "+N" in History; after a check-in, the coins of the new row are the ones the celebration shows. |
-| `rules.expiryDays` | number or null | `180` | Fixed text of the campaign, not from getList (value to come from HSB): "Coins can be used for N days". null hides the rule. |
-| `rules.termsUrl` | URL or null | `"../assets/docs/terms-sample.pdf"` | Terms & Conditions (a PDF) opened in the app's webview (intent `terms`, as on Earn); null hides the button. Fixed for the campaign, value to come. |
+| `checkIn.display.termsUrl` | URL or null | `"../assets/docs/terms-sample.pdf"` | The Terms & Conditions PDF uploaded for this task in CRM (one file for all languages, Nemo 18 Dec 2026), opened in the app's webview (intent `terms`, as on Earn). null (or "") hides the button (state ck-no-terms). The mock points at a sample PDF. |
+| `checkIn.display.pointExpirationType` | "days_after_claim" | "no_limit" | `"days_after_claim"` | The coins' expiry, from the task's config in CRM: days_after_claim = the rule "Coins can be used for N days from the day you receive them" (N = pointExpirationWindow); no_limit = "Coins from check-in do not expire" (state ck-no-expiry). Missing hides the rule. Not status.checkins[].claimExpirationTime: that is the claim deadline, not the coins' expiry. |
+| `checkIn.display.pointExpirationWindow` | number or null | `180` | Days, with days_after_claim; null with no_limit. Missing, null or 0 with days_after_claim hides the rule. |

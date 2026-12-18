@@ -378,6 +378,7 @@
   "checkin.rule.miss": "Miss a day and your streak starts again from Day 1.",
   "checkin.rule.after": "After Day {n}, the next day starts again from Day 1.",
   "checkin.rule.credit": "Coins go to your balance as soon as you check in.",
+  "checkin.rule.noExpiry": "Coins from check-in do not expire.",
   "checkin.history.empty": "No check-ins yet. They will show here.",
   "checkin.history.all": "All coin history",
   "checkin.guest.title": "Check in every day, collect coins",

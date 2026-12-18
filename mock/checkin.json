@@ -26,6 +26,17 @@
       }
     },
     {
+      "title": "Rules",
+      "states": [
+        "ck-no-expiry",
+        "ck-no-terms"
+      ],
+      "descriptions": {
+        "ck-no-expiry": "pointExpirationType no_limit: the rules say coins from check-in do not expire.",
+        "ck-no-terms": "termsUrl null (no T&C uploaded in CRM): no Terms & Conditions button."
+      }
+    },
+    {
       "title": "No programme",
       "states": [
         "ck-off"
@@ -75,7 +86,10 @@
           "checkInState": "can_checkin"
         },
         "participateStatus": "allow",
-        "participateNotAllowReason": ""
+        "participateNotAllowReason": "",
+        "termsUrl": "../assets/docs/terms-sample.pdf",
+        "pointExpirationType": "days_after_claim",
+        "pointExpirationWindow": 180
       },
       "config": {
         "cycles": [
@@ -190,10 +204,6 @@
           }
         ]
       }
-    },
-    "rules": {
-      "expiryDays": 180,
-      "termsUrl": "../assets/docs/terms-sample.pdf"
     }
   },
   "states": {
@@ -1016,6 +1026,21 @@
               "pointEarned": 8
             }
           ]
+        }
+      }
+    },
+    "ck-no-expiry": {
+      "checkIn": {
+        "display": {
+          "pointExpirationType": "no_limit",
+          "pointExpirationWindow": null
+        }
+      }
+    },
+    "ck-no-terms": {
+      "checkIn": {
+        "display": {
+          "termsUrl": null
         }
       }
     },

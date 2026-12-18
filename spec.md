@@ -1299,5 +1299,9 @@ The coins arrive as soon as the user checks in.
   edge (no blur, no fade: Android). Dark mode as on the other pages.
 - **Tracking:** `loyalty_checkin_click`, `loyalty_checkin_anim_skip`, `loyalty_checkin_history_all`; the tab and the
   rules' tabs send `loyalty_tab_click`; T&C and Log in as on Earn (`TRACKING.md` §I).
-- **Open:** the coins' expiry days and the T&C address are fixed text of the campaign, values to come from HSB (mock:
-  180 days, a sample PDF). "Up to {total} coins" for the whole streak (D3) is not shown until the owner decides.
+- **Rules from CRM (Nemo, 18 Dec 2026):** the coins' expiry and the T&C come from getList `display`, set per task in
+  CRM: `pointExpirationType` days_after_claim + `pointExpirationWindow` N → "Coins can be used for N days from the
+  day you receive them"; no_limit → "Coins from check-in do not expire"; `termsUrl` = one PDF for all languages,
+  opened as on Earn. Missing, null or "" hides the line or the button. `claimExpirationTime` is the claim deadline,
+  never shown.
+- **Open:** "Up to {total} coins" for the whole streak (D3) is not shown until the owner decides.

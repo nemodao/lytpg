@@ -378,6 +378,7 @@
   "checkin.rule.miss": "漏签一天，连续签到将从第 1 天重新开始。",
   "checkin.rule.after": "完成第 {n} 天后，次日从第 1 天重新开始。",
   "checkin.rule.credit": "签到后金币立即到账。",
+  "checkin.rule.noExpiry": "签到获得的金币永不过期。",
   "checkin.history.empty": "还没有签到记录，签到后会显示在这里。",
   "checkin.history.all": "全部金币记录",
   "checkin.guest.title": "每天签到，领取金币",

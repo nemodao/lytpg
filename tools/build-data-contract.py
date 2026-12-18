@@ -195,8 +195,9 @@ FIELDS = {
         'checkIn.status.checkins[].dayInCycle': ('Which link the row fills; "Day {n}" in History.', ''),
         'checkIn.status.checkins[].checkinDate': ('History, newest first (the API sends oldest first, unbounded): the page sorts and shows 10, then "All coin history" (Coins).', 'YYYY-MM-DD'),
         'checkIn.status.checkins[].pointEarned': ('"+N" in History; after a check-in, the coins of the new row are the ones the celebration shows.', ''),
-        'rules.expiryDays': ('Fixed text of the campaign, not from getList (value to come from HSB): "Coins can be used for N days". null hides the rule.', 'number or null'),
-        'rules.termsUrl': ('Terms & Conditions (a PDF) opened in the app\'s webview (intent `terms`, as on Earn); null hides the button. Fixed for the campaign, value to come.', 'URL or null'),
+        'checkIn.display.termsUrl': ('The Terms & Conditions PDF uploaded for this task in CRM (one file for all languages, Nemo 18 Dec 2026), opened in the app\'s webview (intent `terms`, as on Earn). null (or "") hides the button (state ck-no-terms). The mock points at a sample PDF.', 'URL or null'),
+        'checkIn.display.pointExpirationType': ('The coins\' expiry, from the task\'s config in CRM: days_after_claim = the rule "Coins can be used for N days from the day you receive them" (N = pointExpirationWindow); no_limit = "Coins from check-in do not expire" (state ck-no-expiry). Missing hides the rule. Not status.checkins[].claimExpirationTime: that is the claim deadline, not the coins\' expiry.', '"days_after_claim" | "no_limit"'),
+        'checkIn.display.pointExpirationWindow': ('Days, with days_after_claim; null with no_limit. Missing, null or 0 with days_after_claim hides the rule.', 'number or null'),
     },
 }
 SOURCES = [
@@ -207,7 +208,7 @@ SOURCES = [
     ('redemptions', 'mock/redemptions.json', 'default', 'Redemption history — `fetchPage(\'redemptions\')` (list) and `fetchOrder(ref)` (one order, shape of `details[]`)'),
     ('store', 'mock/store.json', 'default', 'Reward Store and its reward page — `fetchPage(\'store\')`: the whole catalog (spec §59)'),
     ('newbie', 'mock/newbie.json', 'default', 'Newbie tasks — `fetchPage(\'newbie\')`: newbieTask/get or guest/newbieTask/get read by `toNewbie` (Newbie spec, Story 9)'),
-    ('checkin', 'mock/checkin.json', 'default', 'Daily check-in — `fetchCheckIn()` (checkinTask/getList) and `fetchPage(\'checkin\')` (the fixed rules), spec §101'),
+    ('checkin', 'mock/checkin.json', 'default', 'Daily check-in — `fetchCheckIn()` (checkinTask/getList), spec §101'),
 ]
 TYPES = {'str': 'string', 'int': 'number', 'float': 'number', 'bool': 'boolean', 'NoneType': 'null', 'list': 'array', 'dict': 'object'}
 

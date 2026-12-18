@@ -13,7 +13,7 @@ if (!CHECKIN_ON) {
   location.replace(`trading-task.html${location.search}`);
   await new Promise(() => {});
 }
-const { common, page, ui } = await load('checkin');
+const { common, ui } = await load('checkin');
 const app = document.getElementById('app');
 initTracking('checkin', common);
 const header = appHeader(ui, { tabs: earnTabs(ui, common, 'checkin') });
@@ -37,22 +37,22 @@ function progressCard(view, { busy = false, retry = false, grew = false } = {}) 
     </section>`;
 }
 
-// The rules in plain words. The coins' expiry and the T&C address are fixed text for the campaign, not from getList
-// (brief: "chữ tĩnh, giá trị báo sau").
+// The rules in plain words. The coins' expiry and the T&C document come from getList (the task's config in CRM, Nemo
+// 18 Dec 2026): days_after_claim + N days, or no_limit; no termsUrl hides the button.
 // How it works and History share one card, switched by tabs, as on Trade to Earn (owner, 17 Dec): the same tabs, labels
 // (tt.rules, tt.history) and tab event; How it works first, or History with ?tab=history.
 let tab = new URLSearchParams(location.search).get('tab') === 'history' ? 'history' : 'rules';
 function rulesBody(view) {
-  const { rules } = page;
   const items = [
     ui.t('checkin.rule.once'),
     ui.t('checkin.rule.miss'),
     ui.t('checkin.rule.after', { n: ui.num(view.n) }),
     ui.t('checkin.rule.credit'),
-    rules.expiryDays ? ui.md('nb.rule.expiry', { days: ui.num(rules.expiryDays) }) : '',
+    view.expiryDays ? ui.md('nb.rule.expiry', { days: ui.num(view.expiryDays) }) : '',
+    view.noExpiry ? ui.t('checkin.rule.noExpiry') : '',
   ].filter(Boolean);
-  const terms = rules.termsUrl
-    ? `<button class="text-btn" type="button" data-intent="terms" data-url="${ui.esc(rules.termsUrl)}" data-track="loyalty_terms_open">${ui.t('tt.terms')}${ui.icon('right', 'icon--sm')}</button>`
+  const terms = view.termsUrl
+    ? `<button class="text-btn" type="button" data-intent="terms" data-url="${ui.esc(view.termsUrl)}" data-track="loyalty_terms_open">${ui.t('tt.terms')}${ui.icon('right', 'icon--sm')}</button>`
     : '';
   return `<ul class="rules">${items.map((text) => `<li><span>${text}</span></li>`).join('')}</ul>${terms}`;
 }

@@ -378,6 +378,7 @@
   "checkin.rule.miss": "Terlewat sehari, hitungan mulai lagi dari Hari 1.",
   "checkin.rule.after": "Setelah Hari {n}, hari berikutnya mulai lagi dari Hari 1.",
   "checkin.rule.credit": "Koin langsung masuk ke saldo saat kamu check-in.",
+  "checkin.rule.noExpiry": "Koin dari check-in tidak kedaluwarsa.",
   "checkin.history.empty": "Belum ada check-in. Nanti muncul di sini.",
   "checkin.history.all": "Semua riwayat koin",
   "checkin.guest.title": "Check-in tiap hari, kumpulkan koin",
